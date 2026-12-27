@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIIP 마스터 써니쌤 · 오늘의 미니 퀴즈 &amp; 구술 자기소개 3문장</title>
+<meta name="description" content="KIIP 마스터 써니쌤 — 오늘의 미니 퀴즈 3문항, 구술 자기소개 3문장 따라 말하기, 2027-01-03 라이브 특강·전자책 신청 안내 (한국어 · বাংলা · नेपाली)">
+<style>
+  :root{
+    --navy:#1B365D;
+    --navy-deep:#142a49;
+    --teal:#007A87;
+    --teal-deep:#00646f;
+    --sky:#EAF4F8;
+    --sky-2:#f5fafc;
+    --ink:#13253a;
+    --muted:#516478;
+    --line:#c9dde6;
+    --white:#ffffff;
+    --ok:#0e7a4a;
+    --ok-bg:#e7f6ee;
+    --bad:#b23a3a;
+    --bad-bg:#fdeeee;
+    --amber:#9a6410;
+    --amber-bg:#fff5e0;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(27,54,93,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:var(--sky-2);
+    font-family:"Pretendard","Noto Sans KR","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+    line-height:1.65;
+    font-size:16px;
+    -webkit-text-size-adjust:100%;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--teal-deep)}
+  h1,h2,.q-prompt,.sec-head p,.lead,.tip p,.steps li,.price p,.sentences p{word-break:keep-all}
+  .wrap{width:min(1080px,92vw);margin:0 auto}
+  section[id]{scroll-margin-top:86px}
+
+  /* Header */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;letter-spacing:-.01em}
+  .brand-mark{
+    width:36px;height:36px;border-radius:50%;flex:0 0 auto;
+    display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);
+    box-shadow:0 4px 10px rgba(0,122,135,.25);
+  }
+  .brand small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--navy);font-weight:700;font-size:.92rem;padding:7px 11px;border-radius:999px}
+  .nav-links a:hover{background:var(--sky)}
+  .lang{display:flex;gap:4px;background:var(--sky);padding:4px;border-radius:999px}
+  .lang button{
+    border:0;background:transparent;color:var(--navy);font-weight:800;font-size:.88rem;
+    padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;
+  }
+  .lang button.active{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(27,54,93,.25)}
+  .lang button:focus-visible,.btn:focus-visible,.opt:focus-visible,button:focus-visible{outline:3px solid #7cc6d0;outline-offset:2px}
+
+  /* Hero */
+  .hero{background:
+      radial-gradient(1100px 420px at 88% -10%, #d5edf4 0%, rgba(234,244,248,0) 60%),
+      linear-gradient(180deg,var(--sky) 0%, #f7fbfd 100%);
+    padding:46px 0 52px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--navy);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+  .hero h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.25;margin:14px 0 12px;color:var(--navy);letter-spacing:-.02em}
+  .hero p.lead{font-size:1.06rem;color:#33485e;margin:0 0 22px;max-width:56ch}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:.84rem;padding:4px 12px;border-radius:999px}
+  .hero-photo{position:relative;justify-self:center;width:min(360px,80vw)}
+  .hero-photo::before{content:"";position:absolute;inset:-16px -14px auto auto;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #bfe6ee, rgba(0,122,135,.15));z-index:0}
+  .hero-photo img{position:relative;z-index:1;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;border:5px solid #fff;box-shadow:0 18px 44px rgba(27,54,93,.22)}
+  .photo-tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-12px;z-index:2;background:var(--navy);color:#fff;font-size:.74rem;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(27,54,93,.3)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:.98rem;text-decoration:none;padding:12px 20px;border-radius:14px;transition:transform .08s ease, box-shadow .15s ease, background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--teal) 0%,#0b93a0 100%);color:#fff;box-shadow:0 8px 20px rgba(0,122,135,.28)}
+  .btn.primary:hover{background:linear-gradient(135deg,var(--teal-deep) 0%,var(--teal) 100%)}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.ghost:hover{background:var(--sky)}
+  .btn.small{padding:8px 14px;font-size:.86rem;border-radius:11px}
+
+  /* Sections */
+  .section{padding:52px 0}
+  .section.alt{background:linear-gradient(180deg,#eef7fa 0%, var(--sky-2) 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:760px;margin-bottom:22px}
+  .kicker{display:inline-block;font-size:.74rem;font-weight:900;letter-spacing:.12em;color:var(--teal-deep)}
+  .sec-head h2{font-size:clamp(1.45rem,3vw,2rem);color:var(--navy);margin:4px 0 8px;letter-spacing:-.02em;line-height:1.3}
+  .sec-head p{margin:0;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+
+  /* Quiz */
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .score{font-weight:800;color:var(--navy)}
+  .q{padding:18px 0 6px;border-top:1px dashed var(--line)}
+  .q:first-child{border-top:0}
+  .q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .q-tag{font-size:.78rem;font-weight:800;color:var(--teal-deep);background:var(--sky);padding:3px 10px;border-radius:999px}
+  .q-no{font-weight:900;color:var(--navy);font-size:.86rem;letter-spacing:.04em}
+  .q-prompt{margin:6px 0 12px;font-size:1.06rem;font-weight:600;color:var(--ink)}
+  .notice{display:block;margin-top:8px;padding:10px 14px;background:#f3f8fb;border-left:4px solid var(--teal);border-radius:8px;font-weight:500;font-size:.98rem;line-height:1.7}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{display:flex;align-items:flex-start;gap:9px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;font-family:inherit;font-size:.98rem;cursor:pointer;color:var(--ink);transition:border-color .12s ease, background .12s ease}
+  .opt:hover:not(:disabled){border-color:var(--teal);background:#f6fbfc}
+  .opt:disabled{cursor:default}
+  .opt-num{font-weight:800;color:var(--teal-deep);flex:0 0 auto}
+  .opt-txt b{font-weight:700}
+  .gloss{display:block;font-size:.86rem;color:var(--muted);font-weight:500}
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+  .opt.correct .opt-num{color:var(--ok)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .opt.wrong .opt-num{color:var(--bad)}
+  .opt.dim{opacity:.55}
+  .feedback{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font-size:.95rem}
+  .feedback.ok{background:var(--ok-bg);border-left:4px solid var(--ok)}
+  .feedback.no{background:var(--bad-bg);border-left:4px solid var(--bad)}
+  .fb-title{margin:0 0 4px;font-weight:800}
+  .feedback.ok .fb-title{color:var(--ok)}
+  .feedback.no .fb-title{color:var(--bad)}
+  .fb-ex{margin:0;color:#2c3e50}
+  .fb-label{display:inline-block;font-weight:800;color:var(--navy);margin-right:4px}
+
+  /* Speak */
+  .speak-card{display:grid;gap:18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:.86rem;font-weight:800;color:var(--navy)}
+  .field input{font-family:inherit;font-size:1rem;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,122,135,.15)}
+  .chips-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px}
+  .chips-row .label{font-size:.8rem;font-weight:800;color:var(--muted)}
+  .chip{border:1.5px solid var(--line);background:#f7fbfd;color:var(--navy);font-family:inherit;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:var(--teal);background:var(--sky)}
+  .sentences{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+  .sentences li{display:flex;gap:12px;align-items:flex-start;background:#f7fbfd;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+  .stepno{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:900}
+  .sentences small{display:block;font-size:.79rem;font-weight:800;color:var(--teal-deep);margin-bottom:2px}
+  .sentences p{margin:0;font-size:clamp(1.06rem,2.2vw,1.28rem);font-weight:700;color:var(--navy);line-height:1.5;word-break:keep-all}
+  .speak-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.5rem;color:var(--navy);background:var(--sky);border-radius:12px;padding:4px 14px;min-width:92px;text-align:center}
+  .timer.hot{background:#fff3d6;color:var(--amber)}
+  .checks{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;color:var(--ink)}
+  .checks label{display:flex;align-items:center;gap:7px;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px}
+  .checks input{width:18px;height:18px;accent-color:var(--teal)}
+  .note{font-size:.85rem;color:var(--muted);margin:0}
+  .tips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tip{border-radius:14px;padding:14px 16px;font-size:.94rem}
+  .tip h3{margin:0 0 4px;font-size:.92rem;font-weight:900}
+  .tip p{margin:0}
+  .tip.teal{background:var(--sky);border-left:4px solid var(--teal)}
+  .tip.teal h3{color:var(--teal-deep)}
+  .tip.amber{background:var(--amber-bg);border-left:4px solid #e0a53a}
+  .tip.amber h3{color:var(--amber)}
+
+  /* Apply */
+  .apply-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .meta-pill{background:var(--navy);color:#fff;font-weight:800;font-size:.9rem;padding:8px 14px;border-radius:12px}
+  .meta-pill.alt{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .meta-pill.deadline{background:var(--amber-bg);color:var(--amber);border:1.5px solid #e9c57f}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+  .price{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+  .price.featured{border:2.5px solid var(--teal);background:linear-gradient(180deg,#f3fbfc 0%, #fff 60%)}
+  .price .badge-hot{position:absolute;top:-12px;left:16px;background:var(--teal);color:#fff;font-size:.74rem;font-weight:900;padding:3px 11px;border-radius:999px}
+  .price h3{margin:0;font-size:1.02rem;color:var(--navy)}
+  .price .amount{font-size:1.7rem;font-weight:900;color:var(--navy);letter-spacing:-.01em}
+  .price p{margin:0;font-size:.88rem;color:var(--muted)}
+  .apply-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:step}
+  .steps li{position:relative;padding-left:46px;min-height:34px;font-size:.96rem;color:#2b3e52}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--navy);font-weight:900;display:grid;place-items:center;border:1.5px solid var(--line)}
+  .steps-title{margin:0 0 14px;font-size:1.05rem;color:var(--navy)}
+  .cta-card{background:linear-gradient(150deg,var(--navy) 0%, #1f4a6e 55%, var(--teal-deep) 100%);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 14px 34px rgba(27,54,93,.28)}
+  .cta-card h3{margin:0 0 6px;font-size:1.05rem}
+  .cta-card .acct{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 13px;font-weight:800;letter-spacing:.01em;word-break:keep-all;margin:6px 0 12px}
+  .cta-card .acct small{display:block;font-weight:700;font-size:.76rem;opacity:.85;letter-spacing:.04em}
+  .cta-card .btn{background:#fff;color:var(--navy);width:100%;font-size:1.02rem;padding:14px 18px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  .cta-card .btn:hover{background:var(--sky)}
+  .cta-card .link-line{display:block;text-align:center;font-size:.86rem;color:#d6eef2;margin-top:8px;word-break:break-all}
+  .cta-card .cta-note{font-size:.8rem;color:#cfe7ec;margin:8px 0 0;text-align:center}
+  .disclaimer{margin-top:18px;font-size:.82rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+
+  /* Footer */
+  footer{background:var(--navy-deep);color:#cfe0ea;padding:26px 0 34px;font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  footer strong{color:#fff}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-photo{order:-1;width:min(260px,68vw)}
+    .price-grid{grid-template-columns:1fr}
+    .apply-grid{grid-template-columns:1fr}
+    .tips{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .opts{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .topbar .wrap{justify-content:space-between}
+    .section{padding:38px 0}
+    .card{padding:18px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="KIIP 마스터 써니쌤">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><span data-i18n="brand">KIIP 마스터 써니쌤</span><small data-i18n="brand.sub">KIIP Master Sunny Ssam</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#quiz" data-i18n="nav.quiz">오늘의 퀴즈</a>
+      <a href="#speak" data-i18n="nav.speak">말하기 연습</a>
+      <a href="#apply" data-i18n="nav.apply">신청 안내</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" class="active" lang="ko">한국어</button>
+      <button type="button" data-lang="bn" lang="bn">বাংলা</button>
+      <button type="button" data-lang="ne" lang="ne">नेपाली</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">KIIP 사전평가 · 구술 · 온라인 특강</span>
+        <h1 data-i18n="hero.title">한국어로 KIIP, 써니쌤과 함께 쉬워져요!</h1>
+        <p class="lead" data-i18n="hero.desc">매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · বাংলা · नेपाली로 안내해 드려요.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#quiz" data-i18n="hero.btnQuiz">오늘의 퀴즈 풀기</a>
+          <a class="btn ghost" href="#speak" data-i18n="hero.btnSpeak">자기소개 3문장 연습</a>
+        </div>
+        <div class="badges">
+          <span class="badge" data-i18n="hero.badge1">한국어 기본</span>
+          <span class="badge" lang="bn">বাংলা</span>
+          <span class="badge" lang="ne">नेपाली</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="data:image/jpeg;base64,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" alt="KIIP 마스터 써니쌤" data-i18n-aria="hero.photoAlt" width="380" height="380">
+        <span class="photo-tag" data-i18n="hero.photoTag">가상 강사 캐릭터 · AI 음성</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="quiz.kicker">TODAY'S MINI QUIZ</span>
+        <h2 data-i18n="quiz.title">오늘의 미니 퀴즈 3문항</h2>
+        <p data-i18n="quiz.desc">보기를 누르면 바로 채점돼요. 틀려도 괜찮아요 — 해설을 꼭 읽어 보세요.</p>
+      </div>
+      <div class="card">
+        <div class="quiz-top">
+          <div id="scoreText" class="score" aria-live="polite"></div>
+          <button type="button" id="resetQuiz" class="btn ghost small" data-i18n="quiz.reset">다시 풀기</button>
+        </div>
+        <div id="quizList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="speak">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="speak.kicker">SPEAKING PRACTICE</span>
+        <h2 data-i18n="speak.title">구술 자기소개 3문장 따라 말하기</h2>
+        <p data-i18n="speak.desc">구술 시험은 완벽한 문장보다 '한 문장이라도 말하기'가 중요해요. 아래 빈칸을 내 이야기로 채우고, 30초 동안 소리 내어 3번 말해 보세요.</p>
+      </div>
+      <div class="card speak-card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="inName" data-i18n="speak.name">이름</label>
+            <input id="inName" type="text" value="라흐만" data-i18n-ph="speak.namePh" placeholder="예: 라흐만" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="inCountry" data-i18n="speak.country">출신 나라</label>
+            <input id="inCountry" type="text" value="방글라데시" data-i18n-ph="speak.countryPh" placeholder="예: 방글라데시" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="inJob" data-i18n="speak.job">지금 하는 일</label>
+            <input id="inJob" type="text" value="회사원" data-i18n-ph="speak.jobPh" placeholder="예: 회사원" autocomplete="off">
+            <div class="chips-row"><span class="label" data-i18n="speak.quick">빠른 선택:</span><span id="jobChips" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+          </div>
+          <div class="field">
+            <label for="inWish" data-i18n="speak.wish">바라는 것 (한국에서 하고 싶은 일)</label>
+            <input id="inWish" type="text" value="오래 살" data-i18n-ph="speak.wishPh" placeholder="예: 오래 살" autocomplete="off">
+            <div class="chips-row"><span class="label" data-i18n="speak.quick">빠른 선택:</span><span id="wishChips" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+          </div>
+        </div>
+
+        <ol class="sentences">
+          <li>
+            <span class="stepno" aria-hidden="true">1</span>
+            <div style="min-width:0"><small data-i18n="speak.s1label">1문장 — 인사 + 이름 + 나라</small><p id="s1"></p></div>
+          </li>
+          <li>
+            <span class="stepno" aria-hidden="true">2</span>
+            <div style="min-width:0"><small data-i18n="speak.s2label">2문장 — 지금 하는 일</small><p id="s2"></p></div>
+          </li>
+          <li>
+            <span class="stepno" aria-hidden="true">3</span>
+            <div style="min-width:0"><small data-i18n="speak.s3label">3문장 — 바라는 것 (한 문장 더)</small><p id="s3"></p></div>
+          </li>
+        </ol>
+
+        <div class="speak-actions">
+          <button type="button" id="listenBtn" class="btn primary">🔊 <span data-i18n="speak.listen">모범 문장 듣기 (AI 음성)</span></button>
+          <button type="button" id="timerBtn" class="btn ghost">⏱ <span id="timerBtnText" data-i18n="speak.timerStart">30초 타이머 시작</span></button>
+          <span id="timerDisplay" class="timer" aria-live="off">00:30</span>
+          <button type="button" id="timerReset" class="btn ghost small" data-i18n="speak.timerReset">초기화</button>
+        </div>
+        <p id="ttsNote" class="note" aria-live="polite"></p>
+
+        <div class="checks">
+          <label><input type="checkbox" id="chk1"> <span data-i18n="speak.check1">1번 따라 말했어요</span></label>
+          <label><input type="checkbox" id="chk2"> <span data-i18n="speak.check2">2번 따라 말했어요</span></label>
+          <label><input type="checkbox" id="chk3"> <span data-i18n="speak.check3">3번 따라 말했어요</span></label>
+        </div>
+
+        <div class="tips">
+          <div class="tip teal">
+            <h3 data-i18n="speak.tipTitle">써니쌤의 팁</h3>
+            <p data-i18n="speak.tip">질문의 단어를 그대로 살려서 대답하세요. 그리고 마지막에 이유나 바람을 한 문장 더하면 돼요!</p>
+          </div>
+          <div class="tip amber">
+            <h3 data-i18n="speak.warnTitle">꼭 기억하세요</h3>
+            <p data-i18n="speak.warn">구술 점수가 3점 미만이면 필기 점수와 상관없이 0단계가 돼요. 모르는 질문이 나와도 침묵하지 말고, '죄송하지만 다시 한 번 말씀해 주시겠어요?' 하고 되묻고, 아는 단어로 꼭 한 문장을 말하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="apply.kicker">LIVE CLASS &amp; E-BOOK</span>
+        <h2 data-i18n="apply.title">2027년 1월 3일(일) 라이브 특강 · 전자책 신청</h2>
+        <p data-i18n="apply.desc">KIIP 사전평가 · 중간평가 · 종합평가를 준비하는 모든 분께 — 하루 라이브 특강과 직전 핵심 전자책.</p>
+      </div>
+
+      <div class="apply-meta">
+        <span class="meta-pill" data-i18n="apply.date">2027. 1. 3.(일) · 1부 사전평가 14:00~15:30 · 2부 중간·종합 19:00~20:30 (KST)</span>
+        <span class="meta-pill deadline" data-i18n="apply.deadline">신청 마감: 2027년 1월 2일(토) 18:00</span>
+      </div>
+
+      <div class="price-grid">
+        <div class="price">
+          <h3 data-i18n="apply.p1name">전자책 단독 (PDF)</h3>
+          <div class="amount" data-i18n="apply.p1price">9,900원</div>
+          <p data-i18n="apply.p1desc">『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』</p>
+        </div>
+        <div class="price featured">
+          <span class="badge-hot" data-i18n="apply.p2badge">가장 인기</span>
+          <h3 data-i18n="apply.p2name">메인 패키지</h3>
+          <div class="amount" data-i18n="apply.p2price">29,000원</div>
+          <p data-i18n="apply.p2desc">라이브 특강 + 전자책 · 2인 동반 각 25,000원</p>
+        </div>
+        <div class="price">
+          <h3 data-i18n="apply.p3name">프리미엄</h3>
+          <div class="amount" data-i18n="apply.p3price">59,000원</div>
+          <p data-i18n="apply.p3desc">라이브 특강 + 전자책 + 구술/작문 1:1 첨삭 1회</p>
+        </div>
+      </div>
+
+      <div class="apply-grid">
+        <div class="card">
+          <h3 class="steps-title" data-i18n="apply.stepsTitle">신청 3단계</h3>
+          <ol class="steps">
+            <li data-i18n="apply.step1">카카오 오픈채팅방에 입장하세요.</li>
+            <li data-i18n="apply.step2">3줄을 남겨 주세요: 이름 / 국적 / 원하는 상품·파트</li>
+            <li data-i18n="apply.step3">안내받은 금액을 아래 계좌로 입금 → 입금 확인 후 Zoom 링크와 전자책을 보내 드려요.</li>
+          </ol>
+        </div>
+        <div class="cta-card">
+          <h3 data-i18n="apply.account">입금 안내</h3>
+          <div class="acct"><small>KakaoTalk Open Chat</small><span data-i18n="apply.accountValue">카카오 오픈채팅에서 입금 계좌를 안내해 드려요</span></div>
+          <a class="btn" href="https://open.kakao.com/o/scqk392i" target="_blank" rel="noopener">💬 <span data-i18n="apply.cta">카카오 오픈채팅으로 신청하기</span></a>
+          <span class="link-line">https://open.kakao.com/o/scqk392i</span>
+          <p class="cta-note" data-i18n="apply.ctaNote">버튼을 누르면 카카오톡 오픈채팅방(open.kakao.com/o/scqk392i)으로 이동해요.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer" data-i18n="apply.disclaimer">※ 이 특강과 전자책은 법무부·한국이민재단과 무관한 독립 강의·자료이며, 합격이나 점수를 보장하지 않습니다. ※ 써니쌤은 AI로 만든 가상의 강사 캐릭터이고, 음성도 AI로 생성했습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong data-i18n="brand">KIIP 마스터 써니쌤</strong> · <span data-i18n="footer.rights">© 2026 KIIP 마스터 써니쌤 · 샘플 학습 페이지</span></span>
+    <span data-i18n="footer.demo">이 페이지는 샘플(데모) 학습 페이지입니다. 퀴즈 3문항은 새로 만든 연습용 문항입니다.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const NUMS = ["①","②","③","④"];
+
+  const I18N = {
+    ko: {
+      "brand": "KIIP 마스터 써니쌤",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP 마스터 써니쌤 · 오늘의 미니 퀴즈 & 구술 자기소개 3문장",
+      "nav.quiz": "오늘의 퀴즈",
+      "nav.speak": "말하기 연습",
+      "nav.apply": "신청 안내",
+      "hero.eyebrow": "KIIP 사전평가 · 구술 · 온라인 특강",
+      "hero.title": "한국어로 KIIP, 써니쌤과 함께 쉬워져요!",
+      "hero.desc": "매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · বাংলা · नेपाली로 안내해 드려요.",
+      "hero.btnQuiz": "오늘의 퀴즈 풀기",
+      "hero.btnSpeak": "자기소개 3문장 연습",
+      "hero.badge1": "한국어 기본",
+      "hero.photoTag": "가상 강사 캐릭터 · AI 음성",
+      "hero.photoAlt": "KIIP 마스터 써니쌤 캐릭터 이미지",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "오늘의 미니 퀴즈 3문항",
+      "quiz.desc": "보기를 누르면 바로 채점돼요. 틀려도 괜찮아요 — 해설을 꼭 읽어 보세요.",
+      "quiz.reset": "다시 풀기",
+      "quiz.scoreEmpty": "아직 푼 문제가 없어요 — 3문항에 도전해 보세요!",
+      "quiz.scorePart": "3문항 중 {a}문항 풀이 완료 · 정답 {s}개",
+      "quiz.scoreDone": "3문항 모두 풀이 완료! 정답 {s} / 3",
+      "quiz.correct": "정답이에요! ✓",
+      "quiz.wrong": "아쉬워요! 정답은 {n}예요.",
+      "quiz.explain": "해설",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "구술 자기소개 3문장 따라 말하기",
+      "speak.desc": "구술 시험은 완벽한 문장보다 '한 문장이라도 말하기'가 중요해요. 아래 빈칸을 내 이야기로 채우고, 30초 동안 소리 내어 3번 말해 보세요.",
+      "speak.name": "이름",
+      "speak.namePh": "예: 라흐만",
+      "speak.country": "출신 나라",
+      "speak.countryPh": "예: 방글라데시",
+      "speak.job": "지금 하는 일",
+      "speak.jobPh": "예: 회사원",
+      "speak.wish": "바라는 것 (한국에서 하고 싶은 일)",
+      "speak.wishPh": "예: 오래 살",
+      "speak.quick": "빠른 선택:",
+      "speak.s1label": "1문장 — 인사 + 이름 + 나라",
+      "speak.s2label": "2문장 — 지금 하는 일",
+      "speak.s3label": "3문장 — 바라는 것 (한 문장 더)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "모범 문장 듣기 (AI 음성)",
+      "speak.timerStart": "30초 타이머 시작",
+      "speak.timerStop": "타이머 멈춤",
+      "speak.timerResume": "계속하기",
+      "speak.timerReset": "초기화",
+      "speak.timerDone": "시간 종료!",
+      "speak.check1": "1번 따라 말했어요",
+      "speak.check2": "2번 따라 말했어요",
+      "speak.check3": "3번 따라 말했어요",
+      "speak.tipTitle": "써니쌤의 팁",
+      "speak.tip": "질문의 단어를 그대로 살려서 대답하세요. 그리고 마지막에 이유나 바람을 한 문장 더하면 돼요!",
+      "speak.warnTitle": "꼭 기억하세요",
+      "speak.warn": "구술 점수가 3점 미만이면 필기 점수와 상관없이 0단계가 돼요. 모르는 질문이 나와도 침묵하지 말고, '죄송하지만 다시 한 번 말씀해 주시겠어요?' 하고 되묻고, 아는 단어로 꼭 한 문장을 말하세요.",
+      "speak.ttsUnsupported": "이 브라우저에서는 AI 음성 듣기를 지원하지 않아요. 문장을 소리 내어 직접 읽어 보세요.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "2027년 1월 3일(일) 라이브 특강 · 전자책 신청",
+      "apply.desc": "KIIP 사전평가 · 중간평가 · 종합평가를 준비하는 모든 분께 — 하루 라이브 특강과 직전 핵심 전자책.",
+      "apply.date": "2027. 1. 3.(일) · 1부 사전평가 14:00~15:30 · 2부 중간·종합 19:00~20:30 (KST)",
+      "apply.deadline": "신청 마감: 2027년 1월 2일(토) 18:00",
+      "apply.p1name": "전자책 단독 (PDF)",
+      "apply.p1price": "9,900원",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』",
+      "apply.p2badge": "가장 인기",
+      "apply.p2name": "메인 패키지",
+      "apply.p2price": "29,000원",
+      "apply.p2desc": "라이브 특강 + 전자책 · 2인 동반 각 25,000원",
+      "apply.p3name": "프리미엄",
+      "apply.p3price": "59,000원",
+      "apply.p3desc": "라이브 특강 + 전자책 + 구술/작문 1:1 첨삭 1회",
+      "apply.stepsTitle": "신청 3단계",
+      "apply.step1": "카카오 오픈채팅방에 입장하세요.",
+      "apply.step2": "3줄을 남겨 주세요: 이름 / 국적 / 원하는 상품·파트",
+      "apply.step3": "안내받은 금액을 입금 → 입금 확인 후 Zoom 링크와 전자책을 보내 드려요. (계좌는 카카오 오픈채팅에서 안내해 드려요.)",
+      "apply.account": "입금 안내",
+      "apply.accountValue": "카카오 오픈채팅에서 입금 계좌를 안내해 드려요",
+      "apply.cta": "카카오 오픈채팅으로 신청하기",
+      "apply.ctaNote": "버튼을 누르면 카카오톡 오픈채팅방(open.kakao.com/o/scqk392i)으로 이동해요.",
+      "apply.disclaimer": "※ 이 특강과 전자책은 법무부·한국이민재단과 무관한 독립 강의·자료이며, 합격이나 점수를 보장하지 않습니다. ※ 써니쌤은 AI로 만든 가상의 강사 캐릭터이고, 음성도 AI로 생성했습니다.",
+      "footer.rights": "© 2026 KIIP 마스터 써니쌤 · 샘플 학습 페이지",
+      "footer.demo": "이 페이지는 샘플(데모) 학습 페이지입니다. 퀴즈 3문항은 새로 만든 연습용 문항입니다."
+    },
+    bn: {
+      "brand": "KIIP মাস্টার সানি স্যাম",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP মাস্টার সানি স্যাম · আজকের মিনি কুইজ ও নিজের পরিচয়ের ৩ বাক্য",
+      "nav.quiz": "আজকের কুইজ",
+      "nav.speak": "বলা অভ্যাস",
+      "nav.apply": "নিবন্ধন",
+      "hero.eyebrow": "KIIP প্রাক-মূল্যায়ন · মৌখিক · অনলাইন লাইভ ক্লাস",
+      "hero.title": "কোরিয়ান ভাষায় KIIP — সানি স্যামের সঙ্গে সহজ!",
+      "hero.desc": "প্রতিদিন ৫ মিনিট! আজকের ৩টি মিনি কুইজ প্রশ্নের উত্তর দিন, আর মৌখিক পরীক্ষার জন্য নিজের পরিচয়ের ৩টি বাক্য জোরে জোরে বলুন। কোরিয়ান (মূল) · বাংলা · नेपाली ভাষায় সহায়তা।",
+      "hero.btnQuiz": "আজকের কুইজ শুরু করুন",
+      "hero.btnSpeak": "পরিচয়ের ৩ বাক্য অনুশীলন",
+      "hero.badge1": "কোরিয়ান (মূল)",
+      "hero.photoTag": "কাল্পনিক AI শিক্ষক চরিত্র · AI কণ্ঠ",
+      "hero.photoAlt": "KIIP মাস্টার সানি স্যাম চরিত্রের ছবি",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "আজকের মিনি কুইজ — ৩টি প্রশ্ন",
+      "quiz.desc": "উত্তর বেছে নিলেই সঙ্গে সঙ্গে মূল্যায়ন হবে। ভুল হলেও সমস্যা নেই — ব্যাখ্যাটি অবশ্যই পড়ুন।",
+      "quiz.reset": "আবার চেষ্টা করুন",
+      "quiz.scoreEmpty": "এখনো কোনো প্রশ্নের উত্তর দেননি — ৩টি প্রশ্নের চেষ্টা করুন!",
+      "quiz.scorePart": "৩টির মধ্যে {a}টি উত্তর দেওয়া হয়েছে · সঠিক {s}টি",
+      "quiz.scoreDone": "৩টি প্রশ্নের উত্তর সম্পন্ন! সঠিক {s}/৩",
+      "quiz.correct": "সঠিক! ✓",
+      "quiz.wrong": "ভুল হয়েছে! সঠিক উত্তর: {n}",
+      "quiz.explain": "ব্যাখ্যা",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "মৌখিক পরীক্ষা: নিজের পরিচয়ের ৩টি বাক্য",
+      "speak.desc": "মৌখিক পরীক্ষায় নিখুঁত বাক্যের চেয়ে 'অন্তত একটি বাক্য বলা' বেশি জরুরি। নিচের শূন্যস্থানে নিজের তথ্য ভরে ৩০ সেকেন্ড জোরে জোরে ৩ বার বলুন।",
+      "speak.name": "নাম",
+      "speak.namePh": "যেমন: রাহমান",
+      "speak.country": "দেশ",
+      "speak.countryPh": "যেমন: বাংলাদেশ",
+      "speak.job": "এখন কী করেন",
+      "speak.jobPh": "যেমন: 회사원 (কোম্পানির কর্মী)",
+      "speak.wish": "ইচ্ছা (কোরিয়ায় কী করতে চান)",
+      "speak.wishPh": "যেমন: 오래 살",
+      "speak.quick": "দ্রুত বাছাই:",
+      "speak.s1label": "১ম বাক্য — শুভেচ্ছা + নাম + দেশ",
+      "speak.s2label": "২য় বাক্য — এখনকার কাজ",
+      "speak.s3label": "৩য় বাক্য — ইচ্ছা (আরও একটি বাক্য)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "নমুনা বাক্য শুনুন (AI কণ্ঠ)",
+      "speak.timerStart": "৩০ সেকেন্ড টাইমার শুরু",
+      "speak.timerStop": "টাইমার থামান",
+      "speak.timerResume": "চালিয়ে যান",
+      "speak.timerReset": "রিসেট",
+      "speak.timerDone": "সময় শেষ!",
+      "speak.check1": "১ বার বলেছি",
+      "speak.check2": "২ বার বলেছি",
+      "speak.check3": "৩ বার বলেছি",
+      "speak.tipTitle": "সানি স্যামের টিপস",
+      "speak.tip": "প্রশ্নে আসা শব্দটিই রেখে পুরো বাক্যে উত্তর দিন। শেষে কারণ বা ইচ্ছা আরও একটি বাক্য যোগ করুন।",
+      "speak.warnTitle": "মনে রাখবেন",
+      "speak.warn": "মৌখিক নম্বর ৩ পয়েন্টের কম হলে লিখিত নম্বর যাই হোক, আপনি ০ স্তরে পড়বেন। না জানলেও চুপ থাকবেন না — '죄송하지만 다시 한 번 말씀해 주시겠어요?' বলে আবার জিজ্ঞেস করুন, আর জানা শব্দ দিয়ে হলেও একটি বাক্য বলুন।",
+      "speak.ttsUnsupported": "এই ব্রাউজারে AI কণ্ঠ শোনার সুবিধা নেই। বাক্যগুলো জোরে জোরে নিজে পড়ুন।",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "৩ জানুয়ারি ২০২৭ (রবিবার) লাইভ ক্লাস · ই-বুক নিবন্ধন",
+      "apply.desc": "KIIP প্রাক-মূল্যায়ন · মধ্যম · সমন্বিত মূল্যায়নের প্রস্তুতি নিচ্ছেন সবার জন্য — একদিনের লাইভ ক্লাস ও পরীক্ষার ঠিক আগের 핵심 ই-বুক।",
+      "apply.date": "২০২৭. ১. ৩.(রবিবার) · ১ম অংশ 사전평가 ১৪:০০~১৫:৩০ · ২য় অংশ 중간·종합 ১৯:০০~২০:৩০ (KST)",
+      "apply.deadline": "শেষ সময়: ২০২৭ সালের ২ জানুয়ারি (শনিবার) সন্ধ্যা ৬টা (KST)",
+      "apply.p1name": "শুধু ই-বুক (PDF)",
+      "apply.p1price": "৯,৯০০ ওন",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』",
+      "apply.p2badge": "সবচেয়ে জনপ্রিয়",
+      "apply.p2name": "মেইন প্যাকেজ",
+      "apply.p2price": "২৯,০০০ ওন",
+      "apply.p2desc": "লাইভ ক্লাস + ই-বুক · দুইজন একসাথে হলে প্রতিজন ২৫,০০০ ওন",
+      "apply.p3name": "প্রিমিয়াম",
+      "apply.p3price": "৫৯,০০০ ওন",
+      "apply.p3desc": "লাইভ ক্লাস + ই-বুক + মৌখিক/লিখন ১:১ ফিডব্যাক ১ বার",
+      "apply.stepsTitle": "নিবন্ধনের ৩টি ধাপ",
+      "apply.step1": "কাকাও ওপেন চ্যাটে যোগ দিন।",
+      "apply.step2": "৩ লাইন লিখুন: নাম / জাতীয়তা / যে পণ্য ও অংশ চান",
+      "apply.step3": "কাকাও ওপেন চ্যাটে জানানো অ্যাকাউন্টে ফি পাঠান → টাকা পৌঁছালে আমরা জুম লিংক ও ই-বুক পাঠিয়ে দেব।",
+      "apply.account": "টাকা পাঠানোর নিয়ম",
+      "apply.accountValue": "অ্যাকাউন্ট নম্বর কাকাও ওপেন চ্যাটে জানিয়ে দেওয়া হবে",
+      "apply.cta": "কাকাও ওপেন চ্যাটে আবেদন করুন",
+      "apply.ctaNote": "বোতামে চাপ দিলে কাকাও ওপেন চ্যাট ঘরে চলে যাবে (open.kakao.com/o/scqk392i)।",
+      "apply.disclaimer": "※ এই ক্লাস ও ই-বুক 법무부 বা 한국이민재단-এর সরকারি নয় — স্বাধীন ক্লাস ও উপকরণ; পাসের নিশ্চয়তা নেই। ※ সানি স্যাম AI দিয়ে তৈরি কাল্পনিক শিক্ষক চরিত্র; কণ্ঠস্বরও AI।",
+      "footer.rights": "© ২০২৬ KIIP মাস্টার সানি স্যাম · নমুনা শেখার পৃষ্ঠা",
+      "footer.demo": "এটি একটি নমুনা (ডেমো) শেখার পৃষ্ঠা। কুইজের ৩টি প্রশ্ন নতুনভাবে তৈরি অনুশীলনী।"
+    },
+    ne: {
+      "brand": "KIIP मास्टर सनी स्याम",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP मास्टर सनी स्याम · आजको मिनी क्विज र आफ्नो परिचयका ३ वाक्य",
+      "nav.quiz": "आजको क्विज",
+      "nav.speak": "बोल्ने अभ्यास",
+      "nav.apply": "दर्ता",
+      "hero.eyebrow": "KIIP पूर्व-मूल्याङ्कन · मौखिक · अनलाइन लाइभ कक्षा",
+      "hero.title": "कोरियाली भाषामा KIIP — सनी स्यामसँग सजिलो!",
+      "hero.desc": "दिनको ५ मिनेट! आजको ३ प्रश्नको मिनी क्विज खेल्नुहोस् र मौखिक परीक्षाका लागि आफ्नो परिचयका ३ वाक्य उच्च स्वरमा दोहोर्‍याउनुहोस्। कोरियाली (आधार) · বাংলা · नेपालीमा सहयोग।",
+      "hero.btnQuiz": "आजको क्विज सुरु गर्नुहोस्",
+      "hero.btnSpeak": "परिचयका ३ वाक्य अभ्यास",
+      "hero.badge1": "कोरियाली (आधार)",
+      "hero.photoTag": "काल्पनिक AI शिक्षक पात्र · AI स्वर",
+      "hero.photoAlt": "KIIP मास्टर सनी स्याम चरित्रको तस्बिर",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "आजको मिनी क्विज — ३ प्रश्न",
+      "quiz.desc": "विकल्प छान्ने बित्तिकै जाँच हुन्छ। गल्ती भए पनि हुन्छ — व्याख्या पक्कै पढ्नुहोस्।",
+      "quiz.reset": "फेरि प्रयास गर्नुहोस्",
+      "quiz.scoreEmpty": "अहिलेसम्म कुनै प्रश्नको उत्तर दिनुभएको छैन — ३ प्रश्नको प्रयास गर्नुहोस्!",
+      "quiz.scorePart": "३ मध्ये {a} उत्तर दिनुभयो · सही {s}",
+      "quiz.scoreDone": "तीनै प्रश्नको उत्तर पूरा! सही {s}/३",
+      "quiz.correct": "सही! ✓",
+      "quiz.wrong": "गल्ती भयो! सही उत्तर: {n}",
+      "quiz.explain": "व्याख्या",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "मौखिक परीक्षा: आफ्नो परिचयका ३ वाक्य",
+      "speak.desc": "मौखिक परीक्षामा पूर्ण वाक्यभन्दा 'कम्तीमा एउटा वाक्य बोल्नु' बढी महत्त्वपूर्ण हुन्छ। तलका खाली ठाउँमा आफ्नो विवरण भरेर ३० सेकेन्ड उच्च स्वरमा ३ पटक बोल्नुहोस्।",
+      "speak.name": "नाम",
+      "speak.namePh": "जस्तै: रहमान",
+      "speak.country": "देश",
+      "speak.countryPh": "जस्तै: बंगलादेश",
+      "speak.job": "अहिले के गर्नुहुन्छ",
+      "speak.jobPh": "जस्तै: 회사원 (कम्पनीमा काम गर्ने)",
+      "speak.wish": "चाहना (कोरियामा के गर्न चाहनुहुन्छ?)",
+      "speak.wishPh": "जस्तै: 오래 살",
+      "speak.quick": "छिटो छनोट:",
+      "speak.s1label": "पहिलो वाक्य — अभिवादन + नाम + देश",
+      "speak.s2label": "दोस्रो वाक्य — अहिलेको काम",
+      "speak.s3label": "तेस्रो वाक्य — चाहना (अर्को एउटा वाक्य)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "नमुना वाक्य सुन्नुहोस् (AI स्वर)",
+      "speak.timerStart": "३० सेकेन्ड टाइमर सुरु",
+      "speak.timerStop": "टाइमर रोक्नुहोस्",
+      "speak.timerResume": "जारी राख्नुहोस्",
+      "speak.timerReset": "रिसेट",
+      "speak.timerDone": "समय सकियो!",
+      "speak.check1": "१ पटक बोलें",
+      "speak.check2": "२ पटक बोलें",
+      "speak.check3": "३ पटक बोलें",
+      "speak.tipTitle": "सनी स्यामको सुझाव",
+      "speak.tip": "प्रश्नमा आएको शब्द नै राखेर पूरा वाक्यमा उत्तर दिनुहोस्। अनि अन्त्यमा कारण वा चाहना अर्को एउटा वाक्य थप्नुहोस्।",
+      "speak.warnTitle": "पक्कै याद राख्नुहोस्",
+      "speak.warn": "मौखिक अंक ३ पोइन्टभन्दा कम भए लिखित अंक जति नै भए पनि ० तहमा पर्नुहुन्छ। नजानेको प्रश्न आए पनि चुप लाग्नु हुँदैन — '죄송하지만 다시 한 번 말씀해 주시겠어요?' भनेर फेरि सोध्नुहोस्, र जानेको शब्दले भए पनि एउटा वाक्य पक्कै बोल्नुहोस्।",
+      "speak.ttsUnsupported": "यो ब्राउजरमा AI स्वर सुन्ने सुविधा छैन। वाक्यहरू उच्च स्वरमा आफै पढ्नुहोस्।",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "२०२७ जनवरी ३ (आइतबार) लाइभ कक्षा · ई-बुक दर्ता",
+      "apply.desc": "KIIP पूर्व-मूल्याङ्कन · मध्य · समग्र मूल्याङ्कनको तयारी गर्ने सबैका लागि — एक दिनको लाइभ कक्षा र परीक्षाअघिको 핵심 ई-बुक।",
+      "apply.date": "२०२७. १. ३. (आइतबार) · भाग १ 사전평가 १४:००~१५:३० · भाग २ 중간·종합 १९:००~२०:३० (KST)",
+      "apply.deadline": "अन्तिम म्याद: २०२७ जनवरी २ (शनिबार) साँझ ६ बजे (KST)",
+      "apply.p1name": "ई-बुक मात्र (PDF)",
+      "apply.p1price": "९,९०० वोन",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』",
+      "apply.p2badge": "सबैभन्दा लोकप्रिय",
+      "apply.p2name": "मेन प्याकेज",
+      "apply.p2price": "२९,००० वोन",
+      "apply.p2desc": "लाइभ कक्षा + ई-बुक · दुई जना सँगै भए प्रतिव्यक्ति २५,००० वोन",
+      "apply.p3name": "प्रिमियम",
+      "apply.p3price": "५९,००० वोन",
+      "apply.p3desc": "लाइभ कक्षा + ई-बुक + मौखिक/लेखन १:१ फिडब्याक १ पटक",
+      "apply.stepsTitle": "दर्ताका ३ चरण",
+      "apply.step1": "काकाओ ओपन च्याटमा प्रवेश गर्नुहोस्।",
+      "apply.step2": "३ लाइन लेख्नुहोस्: नाम / राष्ट्रियता / चाहेको सामान र भाग",
+      "apply.step3": "काकाओ ओपन च्याटमा बताइएको खातामा शुल्क पठाउनुहोस् → रकम पुगेपछि जुम लिंक र ई-बुक पठाइन्छ।",
+      "apply.account": "शुल्क पठाउने तरिका",
+      "apply.accountValue": "खाता नम्बर काकाओ ओपन च्याटमा बताइन्छ",
+      "apply.cta": "काकाओ ओपन च्याटबाट दर्ता गर्नुहोस्",
+      "apply.ctaNote": "बटन थिच्दा काकाओ ओपन च्याट कोठामा जान्छ (open.kakao.com/o/scqk392i)।",
+      "apply.disclaimer": "※ यो कक्षा र ई-बुक 법무부 वा 한국이민재단 को सरकारी होइन — स्वतन्त्र कक्षा र सामग्री; पासको ग्यारेन्टी छैन। ※ सनी स्याम AI ले बनाएको काल्पनिक शिक्षक पात्र हो; स्वर पनि AI हो।",
+      "footer.rights": "© २०२६ KIIP मास्टर सनी स्याम · नमुना सिकाइ पृष्ठ",
+      "footer.demo": "यो नमुना (डेमो) सिकाइ पृष्ठ हो। क्विजका ३ प्रश्न नयाँ बनाइएका अभ्यास प्रश्न हुन्।"
+    }
+  };
+
+  const QUIZ = {
+    ko: [
+      {
+        tag: "어휘 · 1단계",
+        prompt: "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>빈칸에 알맞은 말을 고르세요.",
+        opts: ["은행", "극장", "병원", "시장"],
+        ans: 1,
+        ex: "'영화를 보는 곳'은 극장이에요. 은행은 돈을 바꾸거나 송금하는 곳, 병원은 아플 때 가는 곳, 시장은 물건을 파는 곳이에요. → 장소와 그곳에서 하는 일을 짝으로 외워 두세요."
+      },
+      {
+        tag: "문법 · 2단계",
+        prompt: "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ).",
+        opts: ["안 마셔요", "안 마셔서", "마시지 마세요", "마시고 싶어요"],
+        ans: 0,
+        ex: "'아니요'라고 대답했으니 부정문 '안 마셔요'가 맞아요. '안 마셔서'는 이유, '마시지 마세요'는 금지, '마시고 싶어요'는 바람을 나타내요."
+      },
+      {
+        tag: "읽기 · 2~3단계",
+        prompt: "다음 안내문을 읽고 맞는 것을 고르세요.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        opts: ["도서관은 월요일에도 연다.", "수요일 오후 7시에 도서관에 갈 수 있다.", "토요일 오후 3시에 도서관에 갈 수 있다.", "도서관은 매일 같은 시간에 연다."],
+        ans: 2,
+        ex: "토요일에는 오전 9시부터 오후 5시까지 열어서 오후 3시에 갈 수 있어요(③). 월요일과 공휴일은 쉬어요(① 틀림). 수요일 오후 7시에는 문을 닫아요(② 틀림). 요일마다 여는 시간이 달라요(④ 틀림)."
+      }
+    ],
+    bn: [
+      {
+        tag: "শব্দভাণ্ডার · স্তর ১",
+        prompt: "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>খালি জায়গায় কোন শব্দটি বসবে?",
+        opts: ["은행 <span class=\"gloss\">ব্যাংক</span>", "극장 <span class=\"gloss\">সিনেমা হল</span>", "병원 <span class=\"gloss\">হাসপাতাল</span>", "시장 <span class=\"gloss\">বাজার</span>"],
+        ans: 1,
+        ex: "'সিনেমা দেখার জায়গা' হলো 극장 (সিনেমা হল)। 은행=ব্যাংক, 병원=হাসপাতাল, 시장=বাজার। → জায়গা আর সেখানে কী করা হয়, জোড়া মিলিয়ে মনে রাখুন।"
+      },
+      {
+        tag: "ব্যাকরণ · স্তর ২",
+        prompt: "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — খালি জায়গায় কোনটি বসবে?",
+        opts: ["안 마셔요 <span class=\"gloss\">খাই না</span>", "안 마셔서 <span class=\"gloss\">না খাওয়ায়</span>", "마시지 마세요 <span class=\"gloss\">খাবেন না (নিষেধ)</span>", "마시고 싶어요 <span class=\"gloss\">খেতে চাই</span>"],
+        ans: 0,
+        ex: "'아니요' (না) বলে উত্তর দেওয়া হয়েছে, তাই নেতিবাচক রূপ '안 마셔요' (খাই না) সঠিক। '안 마셔서'=কারণ, '마시지 마세요'=নিষেধ, '마시고 싶어요'=ইচ্ছা বোঝায়।"
+      },
+      {
+        tag: "পড়া · স্তর ২~৩",
+        prompt: "নিচের বিজ্ঞপ্তি পড়ে সঠিক কথাটি বেছে নিন।<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        opts: ["도서관은 월요일에도 연다. <span class=\"gloss\">সোমবারেও খোলা।</span>", "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">বুধবার সন্ধ্যা ৭টায় যাওয়া যাবে।</span>", "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">শনিবার দুপুর ৩টায় যাওয়া যাবে।</span>", "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">প্রতিদিন একই সময়ে খোলে।</span>"],
+        ans: 2,
+        ex: "শনিবার সকাল ৯টা থেকে বিকেল ৫টা পর্যন্ত খোলা, তাই বিকেল ৩টায় যাওয়া যায় (③)। সোমবার ও ছুটির দিনে বন্ধ (① ভুল)। বুধবার সন্ধ্যা ৭টায় দরজা বন্ধ হয় (② ভুল)। দিন অনুযায়ী সময় আলাদা (④ ভুল)।"
+      }
+    ],
+    ne: [
+      {
+        tag: "शब्दभण्डार · तह १",
+        prompt: "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>खाली ठाउँमा कुन शब्द मिल्छ?",
+        opts: ["은행 <span class=\"gloss\">बैंक</span>", "극장 <span class=\"gloss\">चलचित्र भवन</span>", "병원 <span class=\"gloss\">अस्पताल</span>", "시장 <span class=\"gloss\">बजार</span>"],
+        ans: 1,
+        ex: "'चलचित्र हेर्ने ठाउँ' 극장 (चलचित्र भवन) हो। 은행=बैंक, 병원=अस्पताल, 시장=बजार। → ठाउँ र त्यहाँ गरिने काम जोडी मिलाएर सम्झनुहोस्।"
+      },
+      {
+        tag: "व्याकरण · तह २",
+        prompt: "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — खाली ठाउँमा कुन मिल्छ?",
+        opts: ["안 마셔요 <span class=\"gloss\">पिँदिनँ</span>", "안 마셔서 <span class=\"gloss\">नपिएकोले</span>", "마시지 마세요 <span class=\"gloss\">नपिउनुहोस् (निषेध)</span>", "마시고 싶어요 <span class=\"gloss\">पिउन चाहन्छु</span>"],
+        ans: 0,
+        ex: "'아니요' (होइन) भनिएकोले नकारात्मक रूप '안 마셔요' (पिँदिनँ) मिल्छ। '안 마셔서'=कारण, '마시지 마세요'=निषेध, '마시고 싶어요'=इच्छा जनाउँछ।"
+      },
+      {
+        tag: "पढाइ · तह २~३",
+        prompt: "तलको सूचना पढेर मिल्ने कुरा छान्नुहोस्।<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        opts: ["도서관은 월요일에도 연다. <span class=\"gloss\">सोमबार पनि खुल्छ।</span>", "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">बुधबार बेलुका ७ बजे जान सकिन्छ।</span>", "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">शनिबार दिउँसो ३ बजे जान सकिन्छ।</span>", "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">हरेक दिन उही समय खुल्छ।</span>"],
+        ans: 2,
+        ex: "शनिबार बिहान ९ बजेदेखि बेलुका ५ बजेसम्म खुल्छ, त्यसैले दिउँसो ३ बजे जान सकिन्छ (③)। सोमबार र बिदाका दिन बन्द (① गलत)। बुधबार बेलुका ७ बजे बन्द हुन्छ (② गलत)। दिनअनुसार समय फरक हुन्छ (④ गलत)।"
+      }
+    ]
+  };
+
+  const CHIPS = {
+    ko: {
+      jobs: [["학생","학생"],["회사원","회사원"],["주부","주부"],["구직자","구직자"]],
+      wishes: [["오래 살","오래 살"],["한국어를 잘하","한국어를 잘하"],["친구를 많이 사귀","친구를 많이 사귀"],["좋은 직장에 다니","좋은 직장에 다니"]]
+    },
+    bn: {
+      jobs: [["학생","학생 · ছাত্র/ছাত্রী"],["회사원","회사원 · চাকরিজীবী"],["주부","주부 · গৃহিণী"],["구직자","구직자 · কাজ খুঁজছি"]],
+      wishes: [["오래 살","오래 살 · দীর্ঘদিন বাস করা"],["한국어를 잘하","한국어를 잘하 · ভালো কোরিয়ান শেখা"],["친구를 많이 사귀","친구를 많이 사귀 · অনেক বন্ধু বানানো"],["좋은 직장에 다니","좋은 직장에 다니 · ভালো চাকরি পাওয়া"]]
+    },
+    ne: {
+      jobs: [["학생","학생 · विद्यार्थी"],["회사원","회사원 · कम्पनी कर्मचारी"],["주부","주부 · गृहिणी"],["구직자","구직자 · काम खोज्दै"]],
+      wishes: [["오래 살","오래 살 · लामो समय बाँच्ने"],["한국어를 잘하","한국어를 잘하 · कोरियाली राम्रो बनाउने"],["친구를 많이 사귀","친구를 많이 사귀 · धेरै साथी बनाउने"],["좋은 직장에 다니","좋은 직장에 다니 · राम्रो जागिर पाउने"]]
+    }
+  };
+
+  let lang = "ko";
+  const answers = [null, null, null];
+
+  function t(key){
+    const d = I18N[lang] || I18N.ko;
+    return Object.prototype.hasOwnProperty.call(d, key) ? d[key] : key;
+  }
+  function fmt(str, map){
+    return str.replace(/\{(\w+)\}/g, function(m, k){ return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : m; });
+  }
+
+  /* ---------- Language ---------- */
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    try { localStorage.setItem("sunny_lang", l); } catch(e) {}
+    document.title = t("page.title");
+
+    document.querySelectorAll(".lang button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-lang") === l);
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+
+    renderQuiz();
+    renderChips();
+    updateSentences();
+    updateTtsNote();
+    updateTimerUI();
+  }
+
+  /* ---------- Quiz ---------- */
+  const quizList = document.getElementById("quizList");
+  const scoreText = document.getElementById("scoreText");
+
+  function renderQuiz(){
+    const items = QUIZ[lang] || QUIZ.ko;
+    let html = "";
+    items.forEach(function(q, qi){
+      const chosen = answers[qi];
+      const answered = chosen !== null;
+      html += '<div class="q">';
+      html += '<div class="q-head"><span class="q-tag">' + q.tag + '</span><span class="q-no">Q' + (qi + 1) + '</span></div>';
+      html += '<p class="q-prompt">' + q.prompt + '</p>';
+      html += '<div class="opts">';
+      q.opts.forEach(function(o, oi){
+        let cls = "opt";
+        if (answered){
+          if (oi === q.ans) cls += " correct";
+          else if (oi === chosen) cls += " wrong";
+          else cls += " dim";
+        }
+        html += '<button type="button" class="' + cls + '" data-qi="' + qi + '" data-oi="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
+                '<span class="opt-num">' + NUMS[oi] + '</span><span class="opt-txt">' + o + '</span></button>';
+      });
+      html += '</div>';
+      if (answered){
+        const ok = chosen === q.ans;
+        const title = ok ? t("quiz.correct") : fmt(t("quiz.wrong"), { n: NUMS[q.ans] });
+        html += '<div class="feedback ' + (ok ? 'ok' : 'no') + '">' +
+                '<p class="fb-title">' + title + '</p>' +
+                '<p class="fb-ex"><span class="fb-label">' + t("quiz.explain") + '</span>' + q.ex + '</p></div>';
+      }
+      html += '</div>';
+    });
+    quizList.innerHTML = html;
+    updateScore();
+  }
+
+  function updateScore(){
+    const items = QUIZ[lang] || QUIZ.ko;
+    let a = 0, s = 0;
+    answers.forEach(function(v, i){
+      if (v !== null){ a++; if (v === items[i].ans) s++; }
+    });
+    if (a === 0) scoreText.textContent = t("quiz.scoreEmpty");
+    else if (a < 3) scoreText.textContent = fmt(t("quiz.scorePart"), { a: a, s: s });
+    else scoreText.textContent = fmt(t("quiz.scoreDone"), { a: a, s: s });
+  }
+
+  quizList.addEventListener("click", function(e){
+    const btn = e.target.closest(".opt");
+    if (!btn || btn.disabled) return;
+    const qi = parseInt(btn.getAttribute("data-qi"), 10);
+    const oi = parseInt(btn.getAttribute("data-oi"), 10);
+    if (answers[qi] !== null) return;
+    answers[qi] = oi;
+    renderQuiz();
+    const block = quizList.children[qi];
+    if (block && block.scrollIntoView) {
+      // keep focus visible without jumping: focus the feedback title region only if needed
+    }
+  });
+
+  document.getElementById("resetQuiz").addEventListener("click", function(){
+    answers[0] = answers[1] = answers[2] = null;
+    renderQuiz();
+  });
+
+  /* ---------- Speaking practice ---------- */
+  const inName = document.getElementById("inName");
+  const inCountry = document.getElementById("inCountry");
+  const inJob = document.getElementById("inJob");
+  const inWish = document.getElementById("inWish");
+
+  function renderChips(){
+    const conf = CHIPS[lang] || CHIPS.ko;
+    const build = function(container, list, targetId){
+      container.innerHTML = "";
+      list.forEach(function(pair){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = pair[1];
+        b.setAttribute("data-target", targetId);
+        b.setAttribute("data-value", pair[0]);
+        container.appendChild(b);
+      });
+    };
+    build(document.getElementById("jobChips"), conf.jobs, "inJob");
+    build(document.getElementById("wishChips"), conf.wishes, "inWish");
+  }
+
+  document.getElementById("speak").addEventListener("click", function(e){
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    const target = document.getElementById(chip.getAttribute("data-target"));
+    if (target){
+      target.value = chip.getAttribute("data-value");
+      updateSentences();
+    }
+  });
+
+  function val(input){
+    const v = (input.value || "").trim();
+    return v === "" ? "___" : v;
+  }
+  function currentSentences(){
+    return [
+      fmt(t("speak.sentence1"), { c: val(inCountry), n: val(inName) }),
+      fmt(t("speak.sentence2"), { j: val(inJob) }),
+      fmt(t("speak.sentence3"), { w: val(inWish) })
+    ];
+  }
+  function updateSentences(){
+    const s = currentSentences();
+    document.getElementById("s1").textContent = s[0];
+    document.getElementById("s2").textContent = s[1];
+    document.getElementById("s3").textContent = s[2];
+  }
+  [inName, inCountry, inJob, inWish].forEach(function(el){
+    el.addEventListener("input", updateSentences);
+  });
+
+  /* TTS */
+  let koVoice = null;
+  const hasTTS = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  function pickVoice(){
+    if (!hasTTS) return;
+    try {
+      const vs = window.speechSynthesis.getVoices() || [];
+      koVoice = vs.find(function(v){ return v.lang && v.lang.toLowerCase().indexOf("ko") === 0; }) || null;
+    } catch(e) { koVoice = null; }
+  }
+  if (hasTTS){
+    pickVoice();
+    if (typeof window.speechSynthesis.onvoiceschanged !== "undefined"){
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+  }
+  function updateTtsNote(){
+    const note = document.getElementById("ttsNote");
+    if (!hasTTS) note.textContent = t("speak.ttsUnsupported");
+  }
+  document.getElementById("listenBtn").addEventListener("click", function(){
+    if (!hasTTS){ updateTtsNote(); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const text = currentSentences().join(" ");
+      const u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 0.92;
+      if (koVoice) u.voice = koVoice;
+      window.speechSynthesis.speak(u);
+    } catch(err){
+      document.getElementById("ttsNote").textContent = t("speak.ttsUnsupported");
+    }
+  });
+
+  /* 30-second timer */
+  let timerId = null;
+  let remaining = 30;
+  const timerDisplay = document.getElementById("timerDisplay");
+  const timerBtnText = document.getElementById("timerBtnText");
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function updateTimerUI(){
+    timerDisplay.textContent = "00:" + pad(remaining);
+    timerDisplay.classList.toggle("hot", timerId !== null || remaining === 0);
+    if (timerId !== null) timerBtnText.textContent = t("speak.timerStop");
+    else if (remaining === 30) timerBtnText.textContent = t("speak.timerStart");
+    else if (remaining > 0) timerBtnText.textContent = t("speak.timerResume");
+    else timerBtnText.textContent = t("speak.timerDone");
+  }
+  function stopTimer(){
+    if (timerId !== null){ clearInterval(timerId); timerId = null; }
+  }
+  document.getElementById("timerBtn").addEventListener("click", function(){
+    if (timerId !== null){
+      stopTimer();
+      updateTimerUI();
+      return;
+    }
+    if (remaining <= 0) remaining = 30;
+    timerId = setInterval(function(){
+      remaining--;
+      if (remaining <= 0){
+        remaining = 0;
+        stopTimer();
+      }
+      updateTimerUI();
+    }, 1000);
+    updateTimerUI();
+  });
+  document.getElementById("timerReset").addEventListener("click", function(){
+    stopTimer();
+    remaining = 30;
+    updateTimerUI();
+  });
+
+  /* Language buttons */
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){
+      applyLang(b.getAttribute("data-lang"));
+    });
+  });
+
+  /* Init */
+  let saved = null;
+  try { saved = localStorage.getItem("sunny_lang"); } catch(e) {}
+  if (saved && I18N[saved]) lang = saved;
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>
