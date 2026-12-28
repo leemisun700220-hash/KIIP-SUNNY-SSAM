@@ -162,13 +162,15 @@
   .fb-label{display:inline-block;font-weight:800;color:var(--navy);margin-right:4px}
 
   /* Speak */
-  .speak-card{display:grid;gap:18px}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .field{display:flex;flex-direction:column;gap:6px}
+  .speak-card{display:grid;gap:18px;min-width:0}
+  .speak-card > *{min-width:0}
+  .form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field label{font-size:.86rem;font-weight:800;color:var(--navy)}
-  .field input{font-family:inherit;font-size:1rem;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .field input{font-family:inherit;font-size:1rem;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;min-width:0;max-width:100%}
   .field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,122,135,.15)}
-  .chips-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px}
+  .chips-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px;min-width:0}
+  .chips-row > span{min-width:0;max-width:100%}
   .chips-row .label{font-size:.8rem;font-weight:800;color:var(--muted)}
   .chip{border:1.5px solid var(--line);background:#f7fbfd;color:var(--navy);font-family:inherit;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;cursor:pointer}
   .chip:hover{border-color:var(--teal);background:var(--sky)}
@@ -220,6 +222,57 @@
   .cta-card .cta-note{font-size:.8rem;color:#cfe7ec;margin:8px 0 0;text-align:center}
   .disclaimer{margin-top:18px;font-size:.82rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
 
+  /* 2027 Annual calendar */
+  .cal-rule{display:inline-flex;align-items:flex-start;gap:8px;max-width:100%;margin:0 0 24px;background:var(--navy);color:#fff;font-weight:800;font-size:.9rem;padding:9px 15px;border-radius:12px;line-height:1.5}
+  .cal-next-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0 0 24px}
+  .cal-next{position:relative;background:#fff;border:2px solid var(--teal);border-radius:var(--radius);padding:20px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;min-width:0}
+  .cal-next-tag{position:absolute;top:-12px;left:16px;background:var(--teal);color:#fff;font-size:.74rem;font-weight:900;padding:3px 11px;border-radius:999px;line-height:1.4}
+  .cal-next-date{font-size:1.05rem;font-weight:900;color:var(--navy);line-height:1.4;overflow-wrap:anywhere}
+  .cal-next-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 0;min-width:0}
+  .cal-next-name h3{margin:0;font-size:1.2rem;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}
+  .cal-next-meta{margin:2px 0 0;font-size:.9rem;color:var(--muted);font-weight:600;line-height:1.55}
+  .cal-next-meta span{display:inline}
+  .cal-next .btn{align-self:flex-start;margin-top:8px;max-width:100%;white-space:normal;text-align:center;line-height:1.4;padding:9px 14px}
+  .cal-badge{display:inline-flex;align-items:center;font-size:.76rem;font-weight:900;padding:3px 10px;border-radius:999px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .cal-badge.pre{background:#dff2f5;color:#00555e}
+  .cal-badge.mid{background:#fff1d6;color:#825300}
+  .cal-badge.final{background:#e9e7fb;color:#3b3191}
+  .cal-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .cal-filter{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-family:inherit;font-weight:800;font-size:.9rem;padding:8px 14px;border-radius:999px;cursor:pointer;line-height:1.35}
+  .cal-filter .cal-count{font-weight:900;font-size:.8rem;background:var(--sky);color:var(--teal-deep);padding:1px 8px;border-radius:999px}
+  .cal-filter:hover{border-color:var(--teal);background:#f6fbfc}
+  .cal-filter.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(27,54,93,.22)}
+  .cal-filter.active .cal-count{background:rgba(255,255,255,.2);color:#fff}
+  .cal-filter:focus-visible{outline:3px solid #7cc6d0;outline-offset:2px}
+  .cal-table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .cal-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9rem}
+  .cal-table thead th{background:var(--navy);color:#fff;text-align:left;font-size:.8rem;font-weight:800;padding:11px 12px;line-height:1.4;vertical-align:middle}
+  .cal-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink);overflow-wrap:anywhere;line-height:1.5}
+  .cal-table tbody tr:nth-child(even){background:#f7fbfd}
+  .cal-table td.cal-td-date .cal-val{font-weight:800;color:var(--navy)}
+  .cal-table td.cal-td-exam .cal-val{font-weight:700}
+  .cal-table td.cal-td-name .cal-name{display:inline-block;font-weight:800;color:var(--navy);margin-left:5px}
+  .cal-table td.cal-td-note{font-size:.84rem;color:var(--muted)}
+  .cal-note-confirm{display:inline-block;font-size:.76rem;font-weight:900;color:var(--ok);background:var(--ok-bg);padding:3px 9px;border-radius:999px;line-height:1.4}
+  .cal-holiday{margin:14px 0 0;padding:11px 15px;background:var(--amber-bg);border-left:4px solid #e0a53a;border-radius:10px;font-size:.88rem;color:#5a4216;line-height:1.65}
+  .cal-source{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.65}
+  .cal-source span{display:block}
+  #calendar p{overflow-wrap:anywhere}
+  @media (max-width:860px){
+    .cal-next-grid{grid-template-columns:1fr}
+    .cal-table-wrap{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+    .cal-table, .cal-table tbody, .cal-table tr, .cal-table td{display:block;width:100%}
+    .cal-table colgroup, .cal-table thead{display:none}
+    .cal-table tbody tr{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(27,54,93,.06);margin:0 0 10px;padding:4px 0}
+    .cal-table tbody tr:nth-child(even){background:#fff}
+    .cal-table td{border-top:0;border-bottom:1px dashed var(--line);display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:8px 13px;text-align:right}
+    .cal-table tr td:last-child{border-bottom:0}
+    .cal-table td::before{content:attr(data-label);flex:0 0 36%;max-width:36%;text-align:left;font-size:.78rem;font-weight:800;color:var(--muted);line-height:1.55}
+    .cal-table td .cal-val{flex:1 1 auto;min-width:0}
+    .cal-table td.is-empty{display:none}
+    .cal-table td.cal-td-name .cal-name{margin-left:4px}
+  }
+
   /* Footer */
   footer{background:var(--navy-deep);color:#cfe0ea;padding:26px 0 34px;font-size:.85rem}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
@@ -234,7 +287,7 @@
   }
   @media (max-width:560px){
     .opts{grid-template-columns:1fr}
-    .form-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:minmax(0,1fr)}
     .nav-links{display:none}
     .section{padding:38px 0}
     .card{padding:18px}
@@ -255,6 +308,7 @@
         <a href="#quiz" data-i18n="nav.quiz">오늘의 퀴즈</a>
         <a href="#speak" data-i18n="nav.speak">말하기 연습</a>
         <a href="#apply" data-i18n="nav.apply">신청 안내</a>
+        <a href="#calendar" data-i18n="nav.calendar">연간 일정</a>
       </nav>
     </div>
     <div class="lang" role="group" aria-label="Language / 언어">
@@ -443,6 +497,40 @@
       <p class="disclaimer" data-i18n="apply.disclaimer">※ 이 특강과 전자책은 법무부·한국이민재단과 무관한 독립 강의·자료이며, 합격이나 점수를 보장하지 않습니다. ※ 써니쌤은 AI로 만든 가상의 강사 캐릭터이고, 음성도 AI로 생성했습니다.</p>
     </div>
   </section>
+  <section class="section alt" id="calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="cal.kicker">2027 ANNUAL CALENDAR</span>
+        <h2 data-i18n="cal.title">2027 연간 특강 캘린더 (총 18회)</h2>
+        <p data-i18n="cal.desc">KIIP 평가 18회 일정에 맞춰, 모든 시험 1주일 전 저녁 19:00~20:00(KST, 1시간)에 온라인 라이브 특강을 열어요. 1차 사전평가 특강은 2027년 1월 3일(일) 19:00~20:00에 확정됐어요.</p>
+      </div>
+      <div class="cal-rule">📌 <span data-i18n="cal.rule">모든 시험 1주일 전 · 저녁 19:00~20:00 (KST, 1시간)</span></div>
+      <div class="cal-next-grid" id="calNext"></div>
+      <div class="cal-filters" role="group" aria-label="일정 유형 필터" data-i18n-aria="cal.filterAria">
+        <button type="button" class="cal-filter active" data-cal-filter="all" aria-pressed="true"><span data-i18n="cal.filter.all">전체</span><span class="cal-count">18</span></button>
+        <button type="button" class="cal-filter" data-cal-filter="pre" aria-pressed="false"><span data-i18n="cal.type.pre">사전평가</span><span class="cal-count">7</span></button>
+        <button type="button" class="cal-filter" data-cal-filter="mid" aria-pressed="false"><span data-i18n="cal.type.mid">중간평가</span><span class="cal-count">5</span></button>
+        <button type="button" class="cal-filter" data-cal-filter="final" aria-pressed="false"><span data-i18n="cal.type.final">종합평가</span><span class="cal-count">6</span></button>
+      </div>
+      <div class="cal-table-wrap">
+        <table class="cal-table">
+          <colgroup><col style="width:21%"><col style="width:28%"><col style="width:19%"><col style="width:17%"><col style="width:15%"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="cal.col.date">특강일 (19:00~20:00)</th>
+              <th scope="col" data-i18n="cal.col.name">특강명</th>
+              <th scope="col" data-i18n="cal.col.exam">시험일</th>
+              <th scope="col" data-i18n="cal.col.reg">접수기간</th>
+              <th scope="col" data-i18n="cal.col.note">비고</th>
+            </tr>
+          </thead>
+          <tbody id="calBody"></tbody>
+        </table>
+      </div>
+      <p class="cal-holiday" data-i18n="cal.holidayNote">※ 2027. 10. 9.(토) 특강은 한글날, 2028. 1. 1.(토) 특강은 신정 공휴일이에요. 2028. 1. 1. 특강은 1/2(일)로 조정을 검토 중이에요.</p>
+      <p class="cal-source"><span data-i18n="cal.source">출처: 법무부 · 한국이민재단 공지 187 (kiiptest.org)</span><span data-i18n="cal.disclaimer">평가 일정은 응시 수요 등에 따라 변경·추가될 수 있어요. 상시 CBT는 별도 운영돼요(광명·대전·서울센터).</span></p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -466,6 +554,7 @@
       "nav.quiz": "오늘의 퀴즈",
       "nav.speak": "말하기 연습",
       "nav.apply": "신청 안내",
+      "nav.calendar": "연간 일정",
       "hero.eyebrow": "KIIP 사전평가 · 구술 · 온라인 특강",
       "hero.title": "한국어로 KIIP, 써니쌤과 함께 쉬워져요!",
       "hero.desc": "매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — 12개 언어로 안내해 드려요.",
@@ -544,7 +633,31 @@
       "apply.ctaNote": "버튼을 누르면 카카오톡 오픈채팅방(open.kakao.com/o/scqk392i)으로 이동해요.",
       "apply.disclaimer": "※ 이 특강과 전자책은 법무부·한국이민재단과 무관한 독립 강의·자료이며, 합격이나 점수를 보장하지 않습니다. ※ 써니쌤은 AI로 만든 가상의 강사 캐릭터이고, 음성도 AI로 생성했습니다.",
       "footer.rights": "© 2026 KIIP 마스터 써니쌤 · 샘플 학습 페이지",
-      "footer.demo": "이 페이지는 샘플(데모) 학습 페이지입니다. 퀴즈 3문항은 새로 만든 연습용 문항입니다."
+      "footer.demo": "이 페이지는 샘플(데모) 학습 페이지입니다. 퀴즈 3문항은 새로 만든 연습용 문항입니다.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "2027 연간 특강 캘린더 (총 18회)",
+      "cal.desc": "KIIP 평가 18회 일정에 맞춰, 모든 시험 1주일 전 저녁 19:00~20:00(KST, 1시간)에 온라인 라이브 특강을 열어요. 1차 사전평가 특강은 2027년 1월 3일(일) 19:00~20:00에 확정됐어요.",
+      "cal.rule": "모든 시험 1주일 전 · 저녁 19:00~20:00 (KST, 1시간)",
+      "cal.nextTag": "곧 열리는 특강",
+      "cal.type.pre": "사전평가",
+      "cal.type.mid": "중간평가",
+      "cal.type.final": "종합평가",
+      "cal.round": "{n}차 특강",
+      "cal.examOn": "시험 {d}",
+      "cal.regOn": "접수 {d}",
+      "cal.col.date": "특강일 (19:00~20:00)",
+      "cal.col.name": "특강명",
+      "cal.col.exam": "시험일",
+      "cal.col.reg": "접수기간",
+      "cal.col.note": "비고",
+      "cal.note.confirmed": "확정",
+      "cal.note.hangul": "공휴일(한글날)",
+      "cal.note.newyear": "공휴일(신정) → 1/2(일) 조정 검토",
+      "cal.holidayNote": "※ 2027. 10. 9.(토) 특강은 한글날, 2028. 1. 1.(토) 특강은 신정 공휴일이에요. 2028. 1. 1. 특강은 1/2(일)로 조정을 검토 중이에요.",
+      "cal.source": "출처: 법무부 · 한국이민재단 공지 187 (kiiptest.org)",
+      "cal.disclaimer": "평가 일정은 응시 수요 등에 따라 변경·추가될 수 있어요. 상시 CBT는 별도 운영돼요(광명·대전·서울센터).",
+      "cal.filter.all": "전체",
+      "cal.filterAria": "일정 유형 필터"
     },
     "en": {
       "brand": "KIIP Master Sunny Ssam",
@@ -553,6 +666,7 @@
       "nav.quiz": "Today's Quiz",
       "nav.speak": "Speaking Practice",
       "nav.apply": "How to Apply",
+      "nav.calendar": "Calendar",
       "hero.eyebrow": "KIIP Pre-evaluation · Speaking · Online Live Class",
       "hero.title": "KIIP in Korean — easier with Sunny Ssam!",
       "hero.desc": "Just 5 minutes a day! Solve today's 3-question mini quiz and say your 3-sentence self-introduction out loud. Guidance available in 12 languages: 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -631,7 +745,31 @@
       "apply.ctaNote": "Tapping the button opens the KakaoTalk Open Chat room (open.kakao.com/o/scqk392i).",
       "apply.disclaimer": "※ This class and e-book are independent materials unrelated to the Ministry of Justice or the Korea Immigration Foundation, and do not guarantee a pass or a score. ※ Sunny Ssam is a fictional instructor character created with AI, and the voice is also AI-generated.",
       "footer.rights": "© 2026 KIIP Master Sunny Ssam · Sample learning page",
-      "footer.demo": "This page is a sample (demo) learning page. The 3 quiz questions are newly made practice questions."
+      "footer.demo": "This page is a sample (demo) learning page. The 3 quiz questions are newly made practice questions.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "2027 Annual Live Class Calendar (18 sessions)",
+      "cal.desc": "Following the 18 KIIP evaluation dates, live online classes are held one week before every exam, 19:00–20:00 (KST, 1 hour). The first pre-evaluation class is confirmed for Sun, Jan 3, 2027, 19:00–20:00.",
+      "cal.rule": "One week before every exam · 19:00–20:00 evening (KST, 1 hour)",
+      "cal.nextTag": "Upcoming class",
+      "cal.type.pre": "Pre-evaluation",
+      "cal.type.mid": "Mid-term evaluation",
+      "cal.type.final": "Comprehensive evaluation",
+      "cal.round": "Live Class {n}",
+      "cal.examOn": "Exam: {d}",
+      "cal.regOn": "Registration: {d}",
+      "cal.col.date": "Class date (19:00–20:00)",
+      "cal.col.name": "Class",
+      "cal.col.exam": "Exam date",
+      "cal.col.reg": "Registration period",
+      "cal.col.note": "Note",
+      "cal.note.confirmed": "Confirmed",
+      "cal.note.hangul": "Public holiday (Hangeul Day)",
+      "cal.note.newyear": "Public holiday (New Year's Day) → Jan 2 (Sun) under review",
+      "cal.holidayNote": "※ The Oct 9, 2027 (Sat) class falls on Hangeul Day, and the Jan 1, 2028 (Sat) class falls on New Year's Day. Moving the Jan 1, 2028 class to Jan 2 (Sun) is under review.",
+      "cal.source": "Source: Ministry of Justice · Korea Immigration Foundation notice 187 (kiiptest.org)",
+      "cal.disclaimer": "Evaluation dates may change or be added depending on demand. Regular CBT is operated separately (Gwangmyeong · Daejeon · Seoul centers).",
+      "cal.filter.all": "All",
+      "cal.filterAria": "Filter by class type"
     },
     "bn": {
       "brand": "KIIP মাস্টার সানি স্যাম",
@@ -640,6 +778,7 @@
       "nav.quiz": "আজকের কুইজ",
       "nav.speak": "বলা অভ্যাস",
       "nav.apply": "নিবন্ধন",
+      "nav.calendar": "ক্যালেন্ডার",
       "hero.eyebrow": "KIIP প্রাক-মূল্যায়ন · মৌখিক · অনলাইন লাইভ ক্লাস",
       "hero.title": "কোরিয়ান ভাষায় KIIP — সানি স্যামের সঙ্গে সহজ!",
       "hero.desc": "প্রতিদিন ৫ মিনিট! আজকের ৩টি মিনি কুইজ প্রশ্নের উত্তর দিন, আর মৌখিক পরীক্ষার জন্য নিজের পরিচয়ের ৩টি বাক্য জোরে জোরে বলুন। 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — ১২টি ভাষায় সহায়তা।",
@@ -718,7 +857,31 @@
       "apply.ctaNote": "বোতামে চাপ দিলে কাকাও ওপেন চ্যাট ঘরে চলে যাবে (open.kakao.com/o/scqk392i)।",
       "apply.disclaimer": "※ এই ক্লাস ও ই-বুক 법무부 বা 한국이민재단-এর সরকারি নয় — স্বাধীন ক্লাস ও উপকরণ; পাসের নিশ্চয়তা নেই। ※ সানি স্যাম AI দিয়ে তৈরি কাল্পনিক শিক্ষক চরিত্র; কণ্ঠস্বরও AI।",
       "footer.rights": "© ২০২৬ KIIP মাস্টার সানি স্যাম · নমুনা শেখার পৃষ্ঠা",
-      "footer.demo": "এটি একটি নমুনা (ডেমো) শেখার পৃষ্ঠা। কুইজের ৩টি প্রশ্ন নতুনভাবে তৈরি অনুশীলনী।"
+      "footer.demo": "এটি একটি নমুনা (ডেমো) শেখার পৃষ্ঠা। কুইজের ৩টি প্রশ্ন নতুনভাবে তৈরি অনুশীলনী।",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "২০২৭ বার্ষিক লাইভ ক্লাস ক্যালেন্ডার (মোট ১৮টি)",
+      "cal.desc": "KIIP মূল্যায়নের ১৮টি তারিখ অনুযায়ী, প্রতি পরীক্ষার এক সপ্তাহ আগে সন্ধ্যা ১৯:০০~২০:০০ (KST, ১ ঘণ্টা) অনলাইন লাইভ ক্লাস হয়। ১ম প্রাক-মূল্যায়ন ক্লাস ২০২৭ সালের ৩ জানুয়ারি (রবিবার) ১৯:০০~২০:০০-এ নিশ্চিত হয়েছে।",
+      "cal.rule": "প্রতি পরীক্ষার এক সপ্তাহ আগে · সন্ধ্যা ১৯:০০~২০:০০ (KST, ১ ঘণ্টা)",
+      "cal.nextTag": "আসন্ন ক্লাস",
+      "cal.type.pre": "প্রাক-মূল্যায়ন",
+      "cal.type.mid": "মধ্যবর্তী মূল্যায়ন",
+      "cal.type.final": "সমন্বিত মূল্যায়ন",
+      "cal.round": "লাইভ ক্লাস {n}",
+      "cal.examOn": "পরীক্ষা: {d}",
+      "cal.regOn": "নিবন্ধন: {d}",
+      "cal.col.date": "ক্লাসের তারিখ (১৯:০০~২০:০০)",
+      "cal.col.name": "ক্লাস",
+      "cal.col.exam": "পরীক্ষার তারিখ",
+      "cal.col.reg": "নিবন্ধনের সময়",
+      "cal.col.note": "মন্তব্য",
+      "cal.note.confirmed": "নিশ্চিত",
+      "cal.note.hangul": "ছুটির দিন (হাঙ্গুল দিবস)",
+      "cal.note.newyear": "ছুটির দিন (নববর্ষ) → ২ জানুয়ারি (রবিবার) সমন্বয়ের পর্যালোচনা",
+      "cal.holidayNote": "※ ২০২৭ সালের ৯ অক্টোবর (শনিবার) ক্লাসটি হাঙ্গুল দিবসে এবং ২০২৮ সালের ১ জানুয়ারি (শনিবার) ক্লাসটি নববর্ষের ছুটিতে পড়েছে। ১ জানুয়ারির ক্লাস ২ জানুয়ারি (রবিবার) সমন্বয়ের বিষয়টি পর্যালোচনাধীন।",
+      "cal.source": "সূত্র: বিচার মন্ত্রণালয় · কোরিয়া ইমিগ্রেশন ফাউন্ডেশন বিজ্ঞপ্তি ১৮৭ (kiiptest.org)",
+      "cal.disclaimer": "পরীক্ষার তারিখ চাহিদা অনুযায়ী পরিবর্তন বা যোগ হতে পারে। নিয়মিত CBT আলাদাভাবে পরিচালিত হয় (গোয়াংমিয়ং · দেজন · সিউল সেন্টার)।",
+      "cal.filter.all": "সব",
+      "cal.filterAria": "ক্লাসের ধরন অনুযায়ী ফিল্টার"
     },
     "ne": {
       "brand": "KIIP मास्टर सनी स्याम",
@@ -727,6 +890,7 @@
       "nav.quiz": "आजको क्विज",
       "nav.speak": "बोल्ने अभ्यास",
       "nav.apply": "दर्ता",
+      "nav.calendar": "क्यालेन्डर",
       "hero.eyebrow": "KIIP पूर्व-मूल्याङ्कन · मौखिक · अनलाइन लाइभ कक्षा",
       "hero.title": "कोरियाली भाषामा KIIP — सनी स्यामसँग सजिलो!",
       "hero.desc": "दिनको ५ मिनेट! आजको ३ प्रश्नको मिनी क्विज खेल्नुहोस् र मौखिक परीक्षाका लागि आफ्नो परिचयका ३ वाक्य उच्च स्वरमा दोहोर्‍याउनुहोस्। 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — १२ भाषामा सहयोग।",
@@ -805,7 +969,31 @@
       "apply.ctaNote": "बटन थिच्दा काकाओ ओपन च्याट कोठामा जान्छ (open.kakao.com/o/scqk392i)।",
       "apply.disclaimer": "※ यो कक्षा र ई-बुक 법무부 वा 한국이민재단 को सरकारी होइन — स्वतन्त्र कक्षा र सामग्री; पासको ग्यारेन्टी छैन। ※ सनी स्याम AI ले बनाएको काल्पनिक शिक्षक पात्र हो; स्वर पनि AI हो।",
       "footer.rights": "© २०२६ KIIP मास्टर सनी स्याम · नमुना सिकाइ पृष्ठ",
-      "footer.demo": "यो नमुना (डेमो) सिकाइ पृष्ठ हो। क्विजका ३ प्रश्न नयाँ बनाइएका अभ्यास प्रश्न हुन्।"
+      "footer.demo": "यो नमुना (डेमो) सिकाइ पृष्ठ हो। क्विजका ३ प्रश्न नयाँ बनाइएका अभ्यास प्रश्न हुन्।",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "२०२७ वार्षिक लाइभ कक्षा क्यालेन्डर (जम्मा १८)",
+      "cal.desc": "KIIP मूल्याङ्कनका १८ मितिअनुसार, हरेक परीक्षाको एक हप्ता अघि साँझ १९:००~२०:०० (KST, १ घण्टा) अनलाइन लाइभ कक्षा हुन्छ। पहिलो पूर्व-मूल्याङ्कन कक्षा २०२७ जनवरी ३ (आइतबार) १९:००~२०:०० मा निश्चित भएको छ।",
+      "cal.rule": "हरेक परीक्षाको एक हप्ता अघि · साँझ १९:००~२०:०० (KST, १ घण्टा)",
+      "cal.nextTag": "आउँदै गरेको कक्षा",
+      "cal.type.pre": "पूर्व-मूल्याङ्कन",
+      "cal.type.mid": "मध्य मूल्याङ्कन",
+      "cal.type.final": "समग्र मूल्याङ्कन",
+      "cal.round": "लाइभ कक्षा {n}",
+      "cal.examOn": "परीक्षा: {d}",
+      "cal.regOn": "दर्ता: {d}",
+      "cal.col.date": "कक्षा मिति (१९:००~२०:००)",
+      "cal.col.name": "कक्षा",
+      "cal.col.exam": "परीक्षा मिति",
+      "cal.col.reg": "दर्ता अवधि",
+      "cal.col.note": "टिप्पणी",
+      "cal.note.confirmed": "निश्चित",
+      "cal.note.hangul": "सार्वजनिक बिदा (हान्गुल दिवस)",
+      "cal.note.newyear": "सार्वजनिक बिदा (नयाँ वर्ष) → २ जनवरी (आइतबार) समायोजन विचाराधीन",
+      "cal.holidayNote": "※ २०२७ अक्टोबर ९ (शनिबार) कक्षा हान्गुल दिवस र २०२८ जनवरी १ (शनिबार) कक्षा नयाँ वर्षको बिदामा पर्छ। जनवरी १ को कक्षा जनवरी २ (आइतबार) मा सार्ने विषय विचाराधीन छ।",
+      "cal.source": "स्रोत: न्याय मन्त्रालय · कोरिया आप्रवासन फाउन्डेसन सूचना १८७ (kiiptest.org)",
+      "cal.disclaimer": "परीक्षा मिति सहभागीको मागअनुसार परिवर्तन वा थप हुन सक्छ। नियमित CBT छुट्टै सञ्चालन हुन्छ (ग्वाङम्योङ · दाइजोन · सोल केन्द्र)।",
+      "cal.filter.all": "सबै",
+      "cal.filterAria": "कक्षाको प्रकार अनुसार फिल्टर"
     },
     "vi": {
       "brand": "KIIP Master Sunny Ssam",
@@ -814,6 +1002,7 @@
       "nav.quiz": "Quiz hôm nay",
       "nav.speak": "Luyện nói",
       "nav.apply": "Cách đăng ký",
+      "nav.calendar": "Lịch",
       "hero.eyebrow": "KIIP Đánh giá sơ bộ · Thi nói · Lớp trực tuyến",
       "hero.title": "KIIP bằng tiếng Hàn — dễ hơn cùng Sunny Ssam!",
       "hero.desc": "Mỗi ngày chỉ 5 phút! Làm 3 câu mini quiz hôm nay và đọc to 3 câu tự giới thiệu của mình. Hỗ trợ 12 ngôn ngữ: 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -892,7 +1081,31 @@
       "apply.ctaNote": "Nhấn nút để mở phòng chat mở KakaoTalk (open.kakao.com/o/scqk392i).",
       "apply.disclaimer": "※ Lớp học và sách điện tử này là tài liệu độc lập, không liên quan đến Bộ Tư pháp hay Quỹ Nhập cư Hàn Quốc, và không bảo đảm đỗ hay điểm số. ※ Sunny Ssam là nhân vật giảng viên hư cấu được tạo bằng AI, giọng nói cũng do AI tạo.",
       "footer.rights": "© 2026 KIIP Master Sunny Ssam · Trang học mẫu",
-      "footer.demo": "Đây là trang học mẫu (demo). 3 câu quiz là câu luyện tập mới soạn."
+      "footer.demo": "Đây là trang học mẫu (demo). 3 câu quiz là câu luyện tập mới soạn.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "Lịch lớp trực tuyến cả năm 2027 (tổng 18 buổi)",
+      "cal.desc": "Theo 18 lịch đánh giá KIIP, lớp trực tuyến diễn ra một tuần trước mỗi kỳ thi, tối 19:00–20:00 (KST, 1 giờ). Lớp Đánh giá sơ bộ lần 1 đã chốt ngày 3/1/2027 (CN) 19:00–20:00.",
+      "cal.rule": "Trước mỗi kỳ thi 1 tuần · tối 19:00–20:00 (KST, 1 giờ)",
+      "cal.nextTag": "Lớp sắp tới",
+      "cal.type.pre": "Đánh giá sơ bộ",
+      "cal.type.mid": "Đánh giá giữa kỳ",
+      "cal.type.final": "Đánh giá tổng hợp",
+      "cal.round": "Lớp trực tuyến {n}",
+      "cal.examOn": "Thi: {d}",
+      "cal.regOn": "Đăng ký: {d}",
+      "cal.col.date": "Ngày học (19:00–20:00)",
+      "cal.col.name": "Lớp học",
+      "cal.col.exam": "Ngày thi",
+      "cal.col.reg": "Thời gian đăng ký",
+      "cal.col.note": "Ghi chú",
+      "cal.note.confirmed": "Đã chốt",
+      "cal.note.hangul": "Ngày lễ (Ngày Hangeul)",
+      "cal.note.newyear": "Ngày lễ (Tết Dương lịch) → đang xem xét dời sang 2/1 (CN)",
+      "cal.holidayNote": "※ Lớp ngày 9/10/2027 (Thứ Bảy) trùng Ngày Hangeul, lớp ngày 1/1/2028 (Thứ Bảy) trùng Tết Dương lịch. Đang xem xét dời lớp 1/1/2028 sang 2/1 (CN).",
+      "cal.source": "Nguồn: Bộ Tư pháp · Thông báo 187 của Quỹ Nhập cư Hàn Quốc (kiiptest.org)",
+      "cal.disclaimer": "Lịch thi có thể thay đổi hoặc bổ sung tùy nhu cầu dự thi. CBT thường xuyên được vận hành riêng (trung tâm Gwangmyeong · Daejeon · Seoul).",
+      "cal.filter.all": "Tất cả",
+      "cal.filterAria": "Lọc theo loại lớp"
     },
     "km": {
       "brand": "KIIP Master Sunny Ssam",
@@ -901,6 +1114,7 @@
       "nav.quiz": "សំណួរថ្ងៃនេះ",
       "nav.speak": "អនុវត្តនិយាយ",
       "nav.apply": "របៀបចុះឈ្មោះ",
+      "nav.calendar": "ប្រតិទិន",
       "hero.eyebrow": "KIIP ការវាយតម្លៃបឋម · ការប្រឡងនិយាយ · ថ្នាក់អនឡាញ",
       "hero.title": "រៀន KIIP ជាភាសាកូរ៉េ — ងាយស្រួលជាមួយ Sunny Ssam!",
       "hero.desc": "ត្រឹមតែ ៥ នាទីក្នុងមួយថ្ងៃ! ធ្វើសំណួរខ្នាតតូច ៣ សំណួរថ្ងៃនេះ ហើយអានប្រយោគ ៣ ណែនាំខ្លួនឲ្យឮៗ។ មានជំនួយជា ១២ ភាសា៖ 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -979,7 +1193,31 @@
       "apply.ctaNote": "ចុចប៊ូតុងនឹងនាំទៅបន្ទប់ឆាតបើកចំហ Kakao (open.kakao.com/o/scqk392i)។",
       "apply.disclaimer": "※ ថ្នាក់ និងសៀវភៅអេឡិចត្រូនិកនេះជាឯកសារឯករាជ្យ មិនពាក់ព័ន្ធនឹងក្រសួងយុត្តិធម៌ ឬមូលនិធិអន្តោប្រវេសន៍កូរ៉េ ហើយមិនធានាភាពជោគជ័យ ឬពិន្ទុទេ។ ※ Sunny Ssam ជាតួអង្គគ្រូបង្រៀនបែបប្រឌិតបង្កើតដោយ AI ហើយសំឡេងក៏បង្កើតដោយ AI។",
       "footer.rights": "© ២០២៦ KIIP Master Sunny Ssam · ទំព័រសិក្សាគំរូ",
-      "footer.demo": "ទំព័រនេះជាទំព័រសិក្សាគំរូ (Demo)។ សំណួរ ៣ សំណួរជាសំណួរអនុវត្តថ្មី។"
+      "footer.demo": "ទំព័រនេះជាទំព័រសិក្សាគំរូ (Demo)។ សំណួរ ៣ សំណួរជាសំណួរអនុវត្តថ្មី។",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "ប្រតិទិនថ្នាក់ផ្សាយបន្តផ្ទាល់ប្រចាំឆ្នាំ ២០២៧ (សរុប ១៨ វគ្គ)",
+      "cal.desc": "តាមកាលវិភាគវាយតម្លៃ KIIP ១៨ ការប្រឡង ថ្នាក់ផ្សាយបន្តផ្ទាល់តាមអនឡាញប្រព្រឹត្តទៅមួយសប្តាហ៍មុនការប្រឡង ល្ងាច ១៩:០០~២០:០០ (KST, ១ ម៉ោង)។ ថ្នាក់វាយតម្លៃបឋមលើកទី១ បានកំណត់ថ្ងៃទី៣ មករា ២០២៧ (ថ្ងៃអាទិត្យ) ១៩:០០~២០:០០។",
+      "cal.rule": "មួយសប្តាហ៍មុនការប្រឡងរៀងរាល់លើក · ល្ងាច ១៩:០០~២០:០០ (KST, ១ ម៉ោង)",
+      "cal.nextTag": "ថ្នាក់ជិតចាប់ផ្តើម",
+      "cal.type.pre": "ការវាយតម្លៃបឋម",
+      "cal.type.mid": "ការវាយតម្លៃកណ្តាល",
+      "cal.type.final": "ការវាយតម្លៃរួម",
+      "cal.round": "ថ្នាក់ផ្សាយបន្តផ្ទាល់ {n}",
+      "cal.examOn": "ប្រឡង៖ {d}",
+      "cal.regOn": "ចុះឈ្មោះ៖ {d}",
+      "cal.col.date": "កាលបរិច្ឆេទថ្នាក់ (១៩:០០~២០:០០)",
+      "cal.col.name": "ថ្នាក់",
+      "cal.col.exam": "ថ្ងៃប្រឡង",
+      "cal.col.reg": "រយៈពេលចុះឈ្មោះ",
+      "cal.col.note": "កំណត់សម្គាល់",
+      "cal.note.confirmed": "បានកំណត់",
+      "cal.note.hangul": "ថ្ងៃឈប់សម្រាកសាធារណៈ (ទិវា Hangeul)",
+      "cal.note.newyear": "ថ្ងៃឈប់សម្រាក (ចូលឆ្នាំថ្មី) → កំពុងពិចារណាផ្លាស់ទៅ ២ មករា (ថ្ងៃអាទិត្យ)",
+      "cal.holidayNote": "※ ថ្នាក់ថ្ងៃទី៩ តុលា ២០២៧ (សៅរ៍) ត្រូវនឹងទិវា Hangeul ហើយថ្នាក់ថ្ងៃទី១ មករា ២០២៨ (សៅរ៍) ត្រូវនឹងថ្ងៃឈប់សម្រាកចូលឆ្នាំថ្មី។ កំពុងពិចារណាផ្លាស់ថ្នាក់ថ្ងៃទី១ មករា ទៅថ្ងៃទី២ មករា (ថ្ងៃអាទិត្យ)។",
+      "cal.source": "ប្រភព៖ ក្រសួងយុត្តិធម៌ · សេចក្តីជូនដំណឹង ១៨៧ របស់មូលនិធិអន្តោប្រវេសន៍កូរ៉េ (kiiptest.org)",
+      "cal.disclaimer": "កាលវិភាគប្រឡងអាចផ្លាស់ប្តូរ ឬបន្ថែមអាស្រ័យលើតម្រូវការអ្នកប្រឡង។ CBT ជាប្រចាំដំណើរការដោយឡែក (មណ្ឌល Gwangmyeong · Daejeon · Seoul)។",
+      "cal.filter.all": "ទាំងអស់",
+      "cal.filterAria": "ចម្រោះតាមប្រភេទថ្នាក់"
     },
     "my": {
       "brand": "KIIP Master Sunny Ssam",
@@ -988,6 +1226,7 @@
       "nav.quiz": "ယနေ့ ဉာဏ်စမ်း",
       "nav.speak": "ပြောစကား လေ့ကျင့်ရန်",
       "nav.apply": "လျှောက်ထားနည်း",
+      "nav.calendar": "ပြက္ခဒိန်",
       "hero.eyebrow": "KIIP အကြိုအကဲဖြတ် · နှုတ်ဖြေ · အွန်လိုင်း Live သင်တန်း",
       "hero.title": "ကိုရီးယားဘာသာဖြင့် KIIP — Sunny Ssam နှင့်အတူ ပိုလွယ်ကူ!",
       "hero.desc": "တစ်ရက်လျှင် ၅ မိနစ်သာ! ယနေ့ မီနီဉာဏ်စမ်း ၃ ပုဒ်ကို ဖြေပြီး ကိုယ်ရေးနိဒါန်း ၃ ကြောင်းကို အသံထွက်ဖတ်ပါ။ ဘာသာစကား ၁၂ မျိုးဖြင့် ကူညီပေးပါသည် — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -1066,7 +1305,31 @@
       "apply.ctaNote": "ခလုတ်ကို နှိပ်ပါက ကာကာအို Open Chat အခန်း (open.kakao.com/o/scqk392i) သို့ ရောက်သွားပါမည်။",
       "apply.disclaimer": "※ ဤသင်တန်းနှင့် အီးဘုတ်သည် တရားရေးဝန်ကြီးဌာန သို့မဟုတ် ကိုရီးယားလူဝင်မှုကြီးကြပ်ရေးဖောင်ဒေးရှင်းနှင့် မသက်ဆိုင်သော သီးခြားသင်တန်း/စာရွက်စာတမ်းဖြစ်ပြီး အောင်မြင်မှု သို့မဟုတ် အမှတ်ကို အာမမခံပါ။ ※ Sunny Ssam သည် AI ဖြင့် ဖန်တီးထားသော စိတ်ကူးယဉ် ဆရာဇာတ်ကောင်ဖြစ်ပြီး အသံကိုလည်း AI ဖြင့် ဖန်တီးထားပါသည်။",
       "footer.rights": "© ၂၀၂၆ KIIP Master Sunny Ssam · နမူနာသင်ယူရေးစာမျက်နှာ",
-      "footer.demo": "ဤစာမျက်နှာသည် နမူနာ (Demo) သင်ယူရေးစာမျက်နှာဖြစ်ပါသည်။ ဉာဏ်စမ်းမေးခွန်း ၃ ပုဒ်သည် အသစ်ဖန်တီးထားသော လေ့ကျင့်ခန်းမေးခွန်းများဖြစ်ပါသည်။"
+      "footer.demo": "ဤစာမျက်နှာသည် နမူနာ (Demo) သင်ယူရေးစာမျက်နှာဖြစ်ပါသည်။ ဉာဏ်စမ်းမေးခွန်း ၃ ပုဒ်သည် အသစ်ဖန်တီးထားသော လေ့ကျင့်ခန်းမေးခွန်းများဖြစ်ပါသည်။",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "၂၀၂၇ နှစ်စဉ် Live သင်တန်း ပြက္ခဒိန် (စုစုပေါင်း ၁၈ ကြိမ်)",
+      "cal.desc": "KIIP အကဲဖြတ်ရက် ၁၈ ရက်နှင့် အညီ စာမေးပွဲတိုင်းမတိုင်မီ ရက်သတ္တပတ် ၁ ပတ် ညနေ ၁၉:၀၀~၂၀:၀၀ (KST, ၁ နာရီ) အွန်လိုင်း Live သင်တန်း ကျင်းပသည်။ ပထမ အကြိုအကဲဖြတ် သင်တန်းကို ၂၀၂၇ ခုနှစ် ဇန်နဝါရီ ၃ ရက် (တနင်္ဂနွေ) ၁၉:၀၀~၂၀:၀၀ ဟု အတည်ပြုပြီးဖြစ်သည်။",
+      "cal.rule": "စာမေးပွဲတိုင်းမတိုင်မီ ရက်သတ္တပတ် ၁ ပတ် · ညနေ ၁၉:၀၀~၂၀:၀၀ (KST, ၁ နာရီ)",
+      "cal.nextTag": "မကြာမီ သင်တန်း",
+      "cal.type.pre": "အကြိုအကဲဖြတ်",
+      "cal.type.mid": "အလယ်အကဲဖြတ်",
+      "cal.type.final": "ဘက်စုံအကဲဖြတ်",
+      "cal.round": "Live သင်တန်း {n}",
+      "cal.examOn": "စာမေးပွဲ- {d}",
+      "cal.regOn": "လျှောက်ထားရန်- {d}",
+      "cal.col.date": "သင်တန်းရက် (၁၉:၀၀~၂၀:၀၀)",
+      "cal.col.name": "သင်တန်း",
+      "cal.col.exam": "စာမေးပွဲရက်",
+      "cal.col.reg": "လျှောက်ထားရမည့် ကာလ",
+      "cal.col.note": "မှတ်ချက်",
+      "cal.note.confirmed": "အတည်ပြုပြီး",
+      "cal.note.hangul": "ရုံးပိတ်ရက် (Hangeul နေ့)",
+      "cal.note.newyear": "ရုံးပိတ်ရက် (နှစ်သစ်ကူး) → ဇန်နဝါရီ ၂ (တနင်္ဂနွေ) သို့ ပြောင်းရန် စဉ်းစားနေသည်",
+      "cal.holidayNote": "※ ၂၀၂၇ ခုနှစ် အောက်တိုဘာ ၉ ရက် (စနေ) သင်တန်းသည် Hangeul နေ့နှင့်၊ ၂၀၂၈ ခုနှစ် ဇန်နဝါရီ ၁ ရက် (စနေ) သင်တန်းသည် နှစ်သစ်ကူးရုံးပိတ်ရက်နှင့် ထပ်နေသည်။ ဇန်နဝါရီ ၁ ရက် သင်တန်းကို ဇန်နဝါရီ ၂ ရက် (တနင်္ဂနွေ) သို့ ပြောင်းရန် စဉ်းစားနေသည်။",
+      "cal.source": "ရင်းမြစ်- တရားရေးဝန်ကြီးဌာန · ကိုရီးယားလူဝင်မှုကြီးကြပ်ရေးဖောင်ဒေးရှင်း အသိပေးစာ ၁၈၇ (kiiptest.org)",
+      "cal.disclaimer": "စာမေးပွဲရက်များသည် ဖြေဆိုလိုသူ အရေအတွက်ပေါ် မူတည်၍ ပြောင်းလဲ သို့မဟုတ် ထပ်တိုးနိုင်သည်။ ပုံမှန် CBT ကို သီးခြား ကျင်းပသည် (Gwangmyeong · Daejeon · Seoul စင်တာများ)။",
+      "cal.filter.all": "အားလုံး",
+      "cal.filterAria": "သင်တန်းအမျိုးအစားအလိုက် စစ်ထုတ်ရန်"
     },
     "si": {
       "brand": "KIIP Master Sunny Ssam",
@@ -1075,6 +1338,7 @@
       "nav.quiz": "අද ක්විස්",
       "nav.speak": "කථන පුහුණුව",
       "nav.apply": "අයදුම් කරන ආකාරය",
+      "nav.calendar": "දින දර්ශනය",
       "hero.eyebrow": "KIIP පූර්ව ඇගයීම · වාචික · මාර්ගගත සජීවී පන්තිය",
       "hero.title": "කොරියානු භාෂාවෙන් KIIP — Sunny Ssam සමඟ පහසු වේ!",
       "hero.desc": "දිනකට මිනිත්තු 5ක් පමණයි! අද මිනි ක්විස් ප්‍රශ්න 3ක් විසඳා ස්වයං හැඳින්වීමේ වාක්‍ය 3 උස් හඬින් කියවන්න. භාෂා 12කින් මඟපෙන්වීම — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -1153,7 +1417,31 @@
       "apply.ctaNote": "බොත්තම ඔබන විට කැකාඕ විවෘත චැට් කාමරය (open.kakao.com/o/scqk392i) වෙත යයි.",
       "apply.disclaimer": "※ මෙම පන්තිය සහ ඊ-පොත අධිකරණ අමාත්‍යාංශය හෝ කොරියානු ආගමන පදනම සමඟ සම්බන්ධ නොවන ස්වාධීන පන්තියක්/ද්‍රව්‍යයකි; සමත්වීම හෝ ලකුණු සහතික නොවේ. ※ Sunny Ssam යනු AI මගින් නිර්මිත ප්‍රකල්පිත ගුරු චරිතයකි; හඬ ද AI මගින් නිර්මාණය කර ඇත.",
       "footer.rights": "© 2026 KIIP Master Sunny Ssam · නියැදි ඉගෙනුම් පිටුව",
-      "footer.demo": "මෙය නියැදි (Demo) ඉගෙනුම් පිටුවකි. ක්විස් ප්‍රශ්න 3 අලුතින් සකසන ලද පුහුණු ප්‍රශ්න වේ."
+      "footer.demo": "මෙය නියැදි (Demo) ඉගෙනුම් පිටුවකි. ක්විස් ප්‍රශ්න 3 අලුතින් සකසන ලද පුහුණු ප්‍රශ්න වේ.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "2027 වාර්ෂික සජීවී පන්ති දින දර්ශනය (මුළු 18ක්)",
+      "cal.desc": "KIIP ඇගයීම් දින 18 ට අනුව, සෑම විභාගයකටම සතියකට පෙර සවස 19:00~20:00 (KST, පැය 1) මාර්ගගත සජීවී පන්තිය පැවැත්වේ. පළමු පූර්ව ඇගයීම් පන්තිය 2027 ජනවාරි 3 (ඉරිදා) 19:00~20:00 ලෙස තහවුරු කර ඇත.",
+      "cal.rule": "සෑම විභාගයකටම සතියකට පෙර · සවස 19:00~20:00 (KST, පැය 1)",
+      "cal.nextTag": "ඉදිරියට එන පන්තිය",
+      "cal.type.pre": "පූර්ව ඇගයීම",
+      "cal.type.mid": "මධ්‍ය ඇගයීම",
+      "cal.type.final": "සමස්ත ඇගයීම",
+      "cal.round": "සජීවී පන්තිය {n}",
+      "cal.examOn": "විභාගය: {d}",
+      "cal.regOn": "අයදුම්: {d}",
+      "cal.col.date": "පන්ති දිනය (19:00~20:00)",
+      "cal.col.name": "පන්තිය",
+      "cal.col.exam": "විභාග දිනය",
+      "cal.col.reg": "අයදුම් කාලය",
+      "cal.col.note": "සටහන",
+      "cal.note.confirmed": "තහවුරුයි",
+      "cal.note.hangul": "රජයේ නිවාඩු දිනය (හන්ගුල් දිනය)",
+      "cal.note.newyear": "රජයේ නිවාඩු දිනය (නව වසර) → ජනවාරි 2 (ඉරිදා) ලෙස වෙනස් කිරීම සලකා බලයි",
+      "cal.holidayNote": "※ 2027 ඔක්තෝබර් 9 (සෙනසුරාදා) පන්තිය හන්ගුල් දිනයේ සහ 2028 ජනවාරි 1 (සෙනසුරාදා) පන්තිය නව වසර නිවාඩු දිනයේ වැටේ. ජනවාරි 1 පන්තිය ජනවාරි 2 (ඉරිදා) ලෙස වෙනස් කිරීම සලකා බලයි.",
+      "cal.source": "මූලාශ්‍රය: අධිකරණ අමාත්‍යාංශය · කොරියානු ආගමන පදනම දැන්වීම 187 (kiiptest.org)",
+      "cal.disclaimer": "විභාග දින ඉල්ලුම අනුව වෙනස් වීමට හෝ එකතු වීමට හැක. සාමාන්‍ය CBT වෙනම ක්‍රියාත්මක වේ (Gwangmyeong · Daejeon · Seoul මධ්‍යස්ථාන).",
+      "cal.filter.all": "සියල්ල",
+      "cal.filterAria": "පන්ති වර්ගය අනුව පෙරහන්"
     },
     "mn": {
       "brand": "KIIP Master Sunny Ssam",
@@ -1162,6 +1450,7 @@
       "nav.quiz": "Өнөөдрийн тест",
       "nav.speak": "Ярианы дасгал",
       "nav.apply": "Бүртгүүлэх заавар",
+      "nav.calendar": "Хуанли",
       "hero.eyebrow": "KIIP урьдчилсан үнэлгээ · Ярианы шалгалт · Онлайн шууд хичээл",
       "hero.title": "Солонгос хэлээр KIIP — Sunny Ssam-тай хамт хялбар!",
       "hero.desc": "Өдөрт ердөө 5 минут! Өнөөдрийн мини тестийн 3 асуултад хариулж, өөрийгөө танилцуулах 3 өгүүлбэрээ чангаар уншина уу. 12 хэлээр тусламж үзүүлнэ — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -1240,7 +1529,31 @@
       "apply.ctaNote": "Товчийг дарвал Какао нээлттэй чат (open.kakao.com/o/scqk392i) руу шилжинэ.",
       "apply.disclaimer": "※ Энэ хичээл болон цахим ном нь Хууль зүйн яам, Солонгосын цагаачлалын сантай холбоогүй бие даасан хичээл/материал бөгөөд тэнцэх эсвэл оноо авахыг баталгаажуулахгүй. ※ Sunny Ssam нь AI-аар бүтээсэн зохиомол багшийн дүр бөгөөд дуу нь ч AI-аар үүсгэгдсэн.",
       "footer.rights": "© 2026 KIIP Master Sunny Ssam · Жишээ сургалтын хуудас",
-      "footer.demo": "Энэ хуудас нь жишээ (демо) сургалтын хуудас юм. Тестийн 3 асуулт нь шинээр бэлтгэсэн дасгалын асуулт."
+      "footer.demo": "Энэ хуудас нь жишээ (демо) сургалтын хуудас юм. Тестийн 3 асуулт нь шинээр бэлтгэсэн дасгалын асуулт.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "2027 оны жилийн шууд хичээлийн хуанли (нийт 18 удаа)",
+      "cal.desc": "KIIP үнэлгээний 18 хуваарийн дагуу шалгалт бүрээс 1 долоо хоногийн өмнө орой 19:00~20:00 (KST, 1 цаг) онлайнаар шууд хичээл орно. 1-р урьдчилсан үнэлгээний хичээл 2027 оны 1-р сарын 3 (Ням гараг) 19:00~20:00 гэж тогтсон.",
+      "cal.rule": "Шалгалт бүрээс 1 долоо хоногийн өмнө · орой 19:00~20:00 (KST, 1 цаг)",
+      "cal.nextTag": "Удахгүй болох хичээл",
+      "cal.type.pre": "Урьдчилсан үнэлгээ",
+      "cal.type.mid": "Дунд үнэлгээ",
+      "cal.type.final": "Нийт үнэлгээ",
+      "cal.round": "Шууд хичээл {n}",
+      "cal.examOn": "Шалгалт: {d}",
+      "cal.regOn": "Бүртгэл: {d}",
+      "cal.col.date": "Хичээлийн өдөр (19:00~20:00)",
+      "cal.col.name": "Хичээл",
+      "cal.col.exam": "Шалгалтын өдөр",
+      "cal.col.reg": "Бүртгэлийн хугацаа",
+      "cal.col.note": "Тэмдэглэл",
+      "cal.note.confirmed": "Тогтсон",
+      "cal.note.hangul": "Нийгмийн амралтын өдөр (Хангыль өдөр)",
+      "cal.note.newyear": "Нийгмийн амралтын өдөр (Шинэ жил) → 1-р сарын 2 (Ням гараг) руу шилжүүлэхээр хэлэлцэж байна",
+      "cal.holidayNote": "※ 2027 оны 10-р сарын 9 (Бямба) хичээл Хангыль өдөр, 2028 оны 1-р сарын 1 (Бямба) хичээл Шинэ жилийн амралтын өдөр таарч байна. 1-р сарын 1-ний хичээлийг 1-р сарын 2 (Ням гараг) руу шилжүүлэхээр хэлэлцэж байна.",
+      "cal.source": "Эх сурвалж: Хууль зүйн яам · Солонгосын цагаачлалын сангийн мэдэгдэл 187 (kiiptest.org)",
+      "cal.disclaimer": "Шалгалтын хуваарь нь оролцогчдын хэрэгцээ зэргээс хамаарч өөрчлөгдөх, нэмэгдэх боломжтой. Байнгын CBT тусдаа ажилладаг (Гванмён · Дэжон · Сөүл төв).",
+      "cal.filter.all": "Бүгд",
+      "cal.filterAria": "Хичээлийн төрлөөр шүүх"
     },
     "zh": {
       "brand": "KIIP Sunny 老师",
@@ -1249,6 +1562,7 @@
       "nav.quiz": "今日测验",
       "nav.speak": "口语练习",
       "nav.apply": "报名方式",
+      "nav.calendar": "日程",
       "hero.eyebrow": "KIIP 预评估 · 口语 · 线上直播课",
       "hero.title": "用韩语学 KIIP，和 Sunny 老师一起变简单！",
       "hero.desc": "每天 5 分钟！完成今日 3 道迷你测验，并大声跟读口语自我介绍 3 句话。支持 12 种语言：한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский。",
@@ -1327,7 +1641,31 @@
       "apply.ctaNote": "点击按钮会进入 Kakao 开放式聊天室（open.kakao.com/o/scqk392i）。",
       "apply.disclaimer": "※ 本直播课与电子书是独立课程·资料，与法务部·韩国移民财团无关，不保证合格或分数。※ Sunny 老师是用 AI 制作的虚拟讲师形象，语音也由 AI 生成。",
       "footer.rights": "© 2026 KIIP Sunny 老师 · 示例学习页面",
-      "footer.demo": "本页面是示例（演示）学习页面。3 道测验题为新编写的练习题。"
+      "footer.demo": "本页面是示例（演示）学习页面。3 道测验题为新编写的练习题。",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "2027 年度直播课日历（共 18 次）",
+      "cal.desc": "按照 KIIP 评估的 18 次日程，每次考试前一周晚上 19:00~20:00（KST，1 小时）有线上直播课。第 1 次预评估直播课已确定在 2027 年 1 月 3 日（周日）19:00~20:00。",
+      "cal.rule": "每次考试前一周 · 晚上 19:00~20:00（KST，1 小时）",
+      "cal.nextTag": "即将开课",
+      "cal.type.pre": "预评估",
+      "cal.type.mid": "中间评估",
+      "cal.type.final": "综合评估",
+      "cal.round": "直播课 {n}",
+      "cal.examOn": "考试 {d}",
+      "cal.regOn": "报名 {d}",
+      "cal.col.date": "直播日（19:00~20:00）",
+      "cal.col.name": "直播课",
+      "cal.col.exam": "考试日",
+      "cal.col.reg": "报名时间",
+      "cal.col.note": "备注",
+      "cal.note.confirmed": "已确定",
+      "cal.note.hangul": "公休日（韩文日）",
+      "cal.note.newyear": "公休日（元旦）→ 考虑调整至 1/2（周日）",
+      "cal.holidayNote": "※ 2027 年 10 月 9 日（周六）直播课恰逢韩文日，2028 年 1 月 1 日（周六）直播课恰逢元旦公休日。正在考虑把 1 月 1 日的直播课调整到 1 月 2 日（周日）。",
+      "cal.source": "来源：法务部 · 韩国移民财团 公告 187（kiiptest.org）",
+      "cal.disclaimer": "评估日程可能根据报考需求等变更或追加。常设 CBT 另行运营（光明 · 大田 · 首尔中心）。",
+      "cal.filter.all": "全部",
+      "cal.filterAria": "按类型筛选"
     },
     "uz": {
       "brand": "KIIP Master Sunny Ssam",
@@ -1336,6 +1674,7 @@
       "nav.quiz": "Bugungi test",
       "nav.speak": "Gapirish mashqi",
       "nav.apply": "Ro‘yxatdan o‘tish",
+      "nav.calendar": "Kalendar",
       "hero.eyebrow": "KIIP dastlabki baholash · Og‘zaki imtihon · Onlayn jonli dars",
       "hero.title": "Koreys tilida KIIP — Sunny Ssam bilan osonroq!",
       "hero.desc": "Kuniga atigi 5 daqiqa! Bugungi 3 savolli mini testni yeching va 3 jumlada o‘zini tanishtirishni ovoz chiqarib takrorlang. 12 tilda yordam beramiz — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -1414,7 +1753,31 @@
       "apply.ctaNote": "Tugmani bosganda Kakao ochiq chat xonasiga (open.kakao.com/o/scqk392i) o‘tasiz.",
       "apply.disclaimer": "※ Ushbu dars va elektron kitob Adliya vazirligi hamda Koreya immigratsiya jamg‘armasiga aloqasi bo‘lmagan mustaqil dars/material bo‘lib, o‘tish yoki ball kafolatlanmaydi. ※ Sunny Ssam — AI yordamida yaratilgan xayoliy o‘qituvchi qahramoni, ovozi ham AI tomonidan yaratilgan.",
       "footer.rights": "© 2026 KIIP Master Sunny Ssam · Namunali o‘quv sahifasi",
-      "footer.demo": "Bu sahifa namunali (demo) o‘quv sahifasidir. 3 ta test savoli yangi tayyorlangan mashq savollaridir."
+      "footer.demo": "Bu sahifa namunali (demo) o‘quv sahifasidir. 3 ta test savoli yangi tayyorlangan mashq savollaridir.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "2027-yil yillik jonli darslar kalendari (jami 18 ta)",
+      "cal.desc": "KIIP baholashning 18 ta sanasiga mos ravishda har imtihondan 1 hafta oldin kechki 19:00–20:00 (KST, 1 soat) onlayn jonli dars o‘tkaziladi. 1-dastlabki baholash darsi 2027-yil 3-yanvar (yakshanba) 19:00–20:00 qilib tasdiqlangan.",
+      "cal.rule": "Har imtihondan 1 hafta oldin · kechki 19:00–20:00 (KST, 1 soat)",
+      "cal.nextTag": "Kutilayotgan dars",
+      "cal.type.pre": "Dastlabki baholash",
+      "cal.type.mid": "Oraliq baholash",
+      "cal.type.final": "Umumiy baholash",
+      "cal.round": "Jonli dars {n}",
+      "cal.examOn": "Imtihon: {d}",
+      "cal.regOn": "Ro‘yxat: {d}",
+      "cal.col.date": "Dars sanasi (19:00–20:00)",
+      "cal.col.name": "Dars",
+      "cal.col.exam": "Imtihon sanasi",
+      "cal.col.reg": "Ro‘yxatdan o‘tish muddati",
+      "cal.col.note": "Izoh",
+      "cal.note.confirmed": "Tasdiqlangan",
+      "cal.note.hangul": "Dam olish kuni (Hangeul kuni)",
+      "cal.note.newyear": "Dam olish kuni (Yangi yil) → 2-yanvar (yakshanba)ga ko‘chirish ko‘rilmoqda",
+      "cal.holidayNote": "※ 2027-yil 9-oktabr (shanba) darsi Hangeul kuni, 2028-yil 1-yanvar (shanba) darsi Yangi yil dam olish kuniga to‘g‘ri keladi. 1-yanvar darsini 2-yanvar (yakshanba)ga ko‘chirish ko‘rilmoqda.",
+      "cal.source": "Manba: Adliya vazirligi · Koreya immigratsiya jamg‘armasi 187-son xabari (kiiptest.org)",
+      "cal.disclaimer": "Baholash jadvali imtihon topshiruvchilar talabiga qarab o‘zgarishi yoki qo‘shilishi mumkin. Doimiy CBT alohida ishlaydi (Gwangmyeong · Daejeon · Seoul markazlari).",
+      "cal.filter.all": "Barchasi",
+      "cal.filterAria": "Dars turi bo‘yicha filtr"
     },
     "ru": {
       "brand": "KIIP Master Sunny Ssam",
@@ -1423,6 +1786,7 @@
       "nav.quiz": "Тест дня",
       "nav.speak": "Практика речи",
       "nav.apply": "Как записаться",
+      "nav.calendar": "Календарь",
       "hero.eyebrow": "KIIP · Предварительная оценка · Устный экзамен · Онлайн-урок",
       "hero.title": "KIIP на корейском — легче вместе с Sunny Ssam!",
       "hero.desc": "Всего 5 минут в день! Ответьте на 3 вопроса мини-теста и вслух проговорите самопрезентацию из 3 предложений. Доступно на 12 языках: 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
@@ -1501,7 +1865,31 @@
       "apply.ctaNote": "Нажмите кнопку, чтобы перейти в открытый чат Kakao (open.kakao.com/o/scqk392i).",
       "apply.disclaimer": "※ Этот урок и электронная книга — независимые материалы, не связанные с Министерством юстиции или Корейским иммиграционным фондом, и не гарантируют сдачу или баллы. ※ Sunny Ssam — вымышленный персонаж-преподаватель, созданный с помощью ИИ; голос также создан ИИ.",
       "footer.rights": "© 2026 KIIP Master Sunny Ssam · Демонстрационная учебная страница",
-      "footer.demo": "Это демонстрационная (примерная) учебная страница. 3 вопроса теста — новые тренировочные задания."
+      "footer.demo": "Это демонстрационная (примерная) учебная страница. 3 вопроса теста — новые тренировочные задания.",
+      "cal.kicker": "2027 ANNUAL CALENDAR",
+      "cal.title": "Календарь онлайн-уроков на 2027 год (всего 18)",
+      "cal.desc": "По 18 датам оценки KIIP онлайн-уроки проходят за неделю до каждого экзамена — вечером 19:00–20:00 (KST, 1 час). Первый урок предварительной оценки подтверждён на воскресенье, 3 января 2027 г., 19:00–20:00.",
+      "cal.rule": "За неделю до каждого экзамена · вечером 19:00–20:00 (KST, 1 час)",
+      "cal.nextTag": "Ближайший урок",
+      "cal.type.pre": "Предварительная оценка",
+      "cal.type.mid": "Промежуточная оценка",
+      "cal.type.final": "Комплексная оценка",
+      "cal.round": "Онлайн-урок {n}",
+      "cal.examOn": "Экзамен: {d}",
+      "cal.regOn": "Запись: {d}",
+      "cal.col.date": "Дата урока (19:00–20:00)",
+      "cal.col.name": "Урок",
+      "cal.col.exam": "Дата экзамена",
+      "cal.col.reg": "Период записи",
+      "cal.col.note": "Примечание",
+      "cal.note.confirmed": "Подтверждено",
+      "cal.note.hangul": "Праздник (День хангыля)",
+      "cal.note.newyear": "Праздник (Новый год) → рассматривается перенос на 2 января (вс)",
+      "cal.holidayNote": "※ Урок 9 октября 2027 г. (сб) приходится на День хангыля, а урок 1 января 2028 г. (сб) — на праздник Нового года. Перенос урока 1 января на 2 января (вс) рассматривается.",
+      "cal.source": "Источник: Министерство юстиции · Уведомление 187 Корейского иммиграционного фонда (kiiptest.org)",
+      "cal.disclaimer": "Расписание оценки может меняться или дополняться в зависимости от спроса. Постоянный CBT работает отдельно (центры Кванмён · Тэджон · Сеул).",
+      "cal.filter.all": "Все",
+      "cal.filterAria": "Фильтр по типу урока"
     }
   };
 
@@ -2423,6 +2811,131 @@
     }
   };
 
+  /* ---------- 2027 annual calendar (18 classes) ---------- */
+  const CAL = [
+    { date: "2027-01-03", type: "pre",   n: 1, exam: "2027-01-09", reg: ["2026-12-22", "2026-12-26"], note: "confirmed" },
+    { date: "2027-01-23", type: "final", n: 1, exam: "2027-01-30", reg: ["2027-01-12", "2027-01-16"], note: "confirmed", cardReg: true },
+    { date: "2027-02-13", type: "mid",   n: 1, exam: "2027-02-20", reg: ["2027-02-02", "2027-02-06"], note: "" },
+    { date: "2027-02-27", type: "pre",   n: 2, exam: "2027-03-06", reg: ["2027-02-16", "2027-02-20"], note: "" },
+    { date: "2027-03-20", type: "final", n: 2, exam: "2027-03-27", reg: ["2027-03-09", "2027-03-13"], note: "" },
+    { date: "2027-04-17", type: "pre",   n: 3, exam: "2027-04-24", reg: ["2027-04-06", "2027-04-10"], note: "" },
+    { date: "2027-05-15", type: "mid",   n: 2, exam: "2027-05-22", reg: ["2027-05-04", "2027-05-08"], note: "" },
+    { date: "2027-05-29", type: "final", n: 3, exam: "2027-06-05", reg: ["2027-05-18", "2027-05-22"], note: "" },
+    { date: "2027-06-12", type: "pre",   n: 4, exam: "2027-06-19", reg: ["2027-06-01", "2027-06-05"], note: "" },
+    { date: "2027-07-03", type: "mid",   n: 3, exam: "2027-07-10", reg: ["2027-06-22", "2027-06-26"], note: "" },
+    { date: "2027-07-24", type: "pre",   n: 5, exam: "2027-07-31", reg: ["2027-07-13", "2027-07-17"], note: "" },
+    { date: "2027-08-21", type: "mid",   n: 4, exam: "2027-08-28", reg: ["2027-08-10", "2027-08-14"], note: "" },
+    { date: "2027-09-18", type: "final", n: 4, exam: "2027-09-25", reg: ["2027-09-07", "2027-09-11"], note: "" },
+    { date: "2027-10-09", type: "pre",   n: 6, exam: "2027-10-16", reg: ["2027-09-28", "2027-10-02"], note: "hangul" },
+    { date: "2027-10-23", type: "final", n: 5, exam: "2027-10-30", reg: ["2027-10-12", "2027-10-16"], note: "" },
+    { date: "2027-11-06", type: "pre",   n: 7, exam: "2027-11-13", reg: ["2027-10-26", "2027-10-30"], note: "" },
+    { date: "2027-11-20", type: "final", n: 6, exam: "2027-11-27", reg: ["2027-11-09", "2027-11-13"], note: "" },
+    { date: "2028-01-01", type: "mid",   n: 5, exam: "2028-01-08", reg: ["2027-12-21", "2027-12-25"], note: "newyear" }
+  ];
+  let calFilter = "all";
+  const calNextEl = document.getElementById("calNext");
+  const calBodyEl = document.getElementById("calBody");
+  const calFilterEls = document.querySelectorAll(".cal-filter");
+
+  function calDigits(n){
+    var s = String(n);
+    if (lang === "bn") return s.replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯".charAt(+d); });
+    if (lang === "ne") return s.replace(/[0-9]/g, function(d){ return "०१२३४५६७८९".charAt(+d); });
+    if (lang === "my") return s.replace(/[0-9]/g, function(d){ return "၀၁၂၃၄၅၆၇၈၉".charAt(+d); });
+    if (lang === "km") return s.replace(/[0-9]/g, function(d){ return "០១២៣៤៥៦៧៨៩".charAt(+d); });
+    return s;
+  }
+  function calEsc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function calDateUTC(iso){
+    var p = iso.split("-");
+    return new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+  }
+  function calWeekday(iso){ return "일월화수목금토".charAt(calDateUTC(iso).getUTCDay()); }
+  function calLong(iso){
+    var p = iso.split("-");
+    if (lang === "ko") {
+      return parseInt(p[0], 10) + ". " + parseInt(p[1], 10) + ". " + parseInt(p[2], 10) + ".(" + calWeekday(iso) + ")";
+    }
+    return iso;
+  }
+  function calMd(iso){
+    var p = iso.split("-");
+    if (lang === "ko") {
+      return parseInt(p[1], 10) + "/" + parseInt(p[2], 10) + "(" + calWeekday(iso) + ")";
+    }
+    return iso;
+  }
+  function calShortRange(reg){
+    if (lang === "ko") {
+      var a = reg[0].split("-"), b = reg[1].split("-");
+      return parseInt(a[1], 10) + "/" + parseInt(a[2], 10) + "~" + parseInt(b[1], 10) + "/" + parseInt(b[2], 10);
+    }
+    return reg[0] + " ~ " + reg[1];
+  }
+  function calRange(reg, withYear){
+    var a = reg[0], b = reg[1];
+    if (lang === "ko") {
+      var f = function(iso){
+        var p = iso.split("-");
+        return parseInt(p[1], 10) + "." + parseInt(p[2], 10) + ".(" + calWeekday(iso) + ")";
+      };
+      return (withYear ? "'" + a.slice(2, 4) + "." : "") + f(a) + "~" + f(b);
+    }
+    return a + " ~ " + b;
+  }
+  function calTypeName(r){ return t("cal.type." + r.type); }
+  function calNameText(r){ return fmt(t("cal.round"), { n: calDigits(r.n) }); }
+
+  function calCardHtml(r){
+    var metaParts = ["<span>" + fmt(t("cal.examOn"), { d: calMd(r.exam) }) + "</span>"];
+    if (r.cardReg) metaParts.push("<span>" + fmt(t("cal.regOn"), { d: calShortRange(r.reg) }) + "</span>");
+    var meta = metaParts.join(" · ");
+    var when = calLong(r.date) + (lang === "ko" ? " 19:00~20:00" : " · 19:00~20:00 (KST)");
+    return '<article class="cal-next">' +
+      '<span class="cal-next-tag">' + t("cal.nextTag") + '</span>' +
+      '<div class="cal-next-date">' + when + '</div>' +
+      '<div class="cal-next-name"><span class="cal-badge ' + r.type + '">' + calTypeName(r) + '</span><h3>' + calNameText(r) + '</h3></div>' +
+      '<p class="cal-next-meta">' + meta + '</p>' +
+      '<a class="btn primary small" href="https://open.kakao.com/o/scqk392i" target="_blank" rel="noopener">💬 ' + t("apply.cta") + '</a>' +
+      '</article>';
+  }
+
+  function renderCalendar(){
+    if (!calNextEl || !calBodyEl) return;
+    calNextEl.innerHTML = calCardHtml(CAL[0]) + calCardHtml(CAL[1]);
+    var rows = CAL.filter(function(r){ return calFilter === "all" || r.type === calFilter; });
+    var body = "";
+    rows.forEach(function(r){
+      var withYear = r.reg[0].slice(0, 4) !== r.date.slice(0, 4);
+      var noteHtml = '<span class="cal-val">—</span>';
+      if (r.note === "confirmed") noteHtml = '<span class="cal-val"><span class="cal-note-confirm">' + t("cal.note.confirmed") + '</span></span>';
+      else if (r.note === "hangul") noteHtml = '<span class="cal-val"><span class="cal-badge mid">' + t("cal.note.hangul") + '</span></span>';
+      else if (r.note === "newyear") noteHtml = '<span class="cal-val"><span class="cal-badge final">' + t("cal.note.newyear") + '</span></span>';
+      body += '<tr>' +
+        '<td class="cal-td-date" data-label="' + calEsc(t("cal.col.date")) + '"><span class="cal-val">' + calLong(r.date) + '</span></td>' +
+        '<td class="cal-td-name" data-label="' + calEsc(t("cal.col.name")) + '"><span class="cal-val"><span class="cal-badge ' + r.type + '">' + calTypeName(r) + '</span> <span class="cal-name">' + calNameText(r) + '</span></span></td>' +
+        '<td class="cal-td-exam" data-label="' + calEsc(t("cal.col.exam")) + '"><span class="cal-val">' + calLong(r.exam) + '</span></td>' +
+        '<td class="cal-td-reg" data-label="' + calEsc(t("cal.col.reg")) + '"><span class="cal-val">' + calRange(r.reg, withYear) + '</span></td>' +
+        '<td class="cal-td-note' + (r.note ? "" : " is-empty") + '" data-label="' + calEsc(t("cal.col.note")) + '">' + noteHtml + '</td>' +
+        '</tr>';
+    });
+    calBodyEl.innerHTML = body;
+    calFilterEls.forEach(function(b){
+      var on = b.getAttribute("data-cal-filter") === calFilter;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  calFilterEls.forEach(function(b){
+    b.addEventListener("click", function(){
+      calFilter = b.getAttribute("data-cal-filter") || "all";
+      renderCalendar();
+    });
+  });
+
+
   const LANG_ATTR = {"ko": "ko", "en": "en", "bn": "bn", "ne": "ne", "vi": "vi", "km": "km", "my": "my", "si": "si", "mn": "mn", "zh": "zh-CN", "uz": "uz-Latn", "ru": "ru"};
 
   let lang = "ko";
@@ -2461,6 +2974,7 @@
     updateSentences();
     updateTtsNote();
     updateTimerUI();
+    renderCalendar();
   }
 
   /* ---------- Quiz ---------- */
