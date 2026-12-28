@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KIIP 마스터 써니쌤 · 오늘의 미니 퀴즈 &amp; 구술 자기소개 3문장</title>
-<meta name="description" content="KIIP 마스터 써니쌤 — 오늘의 미니 퀴즈 3문항, 구술 자기소개 3문장 따라 말하기, 2027-01-03 라이브 특강·전자책 신청 안내 (한국어 · বাংলা · नेपाली)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Sans+Bengali:wght@400;500;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700;800;900&family=Noto+Sans+Khmer:wght@400;500;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;800;900&family=Noto+Sans:wght@400;500;700;800;900&display=swap">
+<title>KIIP 마스터 써니쌤 · 오늘의 미니 퀴즈 &amp; 구술 자기소개 3문장 (12개 언어)</title>
+<meta name="description" content="KIIP 마스터 써니쌤 — 오늘의 미니 퀴즈 3문항, 구술 자기소개 3문장 따라 말하기, 2027-01-03 라이브 특강·전자책 신청 안내 (한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — 12개 언어)">
 <style>
   :root{
     --navy:#1B365D;
@@ -32,7 +35,7 @@
     margin:0;
     color:var(--ink);
     background:var(--sky-2);
-    font-family:"Pretendard","Noto Sans KR","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+    font-family:"Noto Sans","Noto Sans KR","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans Khmer","Noto Sans Myanmar","Noto Sans Sinhala","Noto Sans SC","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
     line-height:1.65;
     font-size:16px;
     -webkit-text-size-adjust:100%;
@@ -41,16 +44,17 @@
   a{color:var(--teal-deep)}
   h1,h2,.q-prompt,.sec-head p,.lead,.tip p,.steps li,.price p,.sentences p{word-break:keep-all}
   .wrap{width:min(1080px,92vw);margin:0 auto}
-  section[id]{scroll-margin-top:86px}
+  section[id]{scroll-margin-top:18px}
 
   /* Header */
   .topbar{
-    position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.92);
+    position:relative;z-index:50;
+    background:rgba(255,255,255,.94);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+  .topbar .wrap{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 0 12px}
+  .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;letter-spacing:-.01em}
   .brand-mark{
     width:36px;height:36px;border-radius:50%;flex:0 0 auto;
@@ -62,12 +66,32 @@
   .nav-links{display:flex;gap:4px;flex-wrap:wrap}
   .nav-links a{text-decoration:none;color:var(--navy);font-weight:700;font-size:.92rem;padding:7px 11px;border-radius:999px}
   .nav-links a:hover{background:var(--sky)}
-  .lang{display:flex;gap:4px;background:var(--sky);padding:4px;border-radius:999px}
+  /* 12-language switcher: 4x3 grid on desktop, 3x4 grid on mobile */
+  .lang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--sky);padding:6px;border-radius:16px}
   .lang button{
-    border:0;background:transparent;color:var(--navy);font-weight:800;font-size:.88rem;
-    padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    border:1.5px solid transparent;background:#fff;color:var(--navy);font-weight:800;font-size:.85rem;line-height:1.25;
+    padding:7px 6px;border-radius:10px;cursor:pointer;font-family:inherit;
   }
+  .lang button .flag{font-size:.95rem;line-height:1;flex:0 0 auto}
+  .lang button:hover{border-color:var(--teal);background:#f6fbfc}
   .lang button.active{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(27,54,93,.25)}
+  .lang button:focus-visible{outline:3px solid #7cc6d0;outline-offset:2px}
+  /* language-specific font stacks */
+  html[lang="ko"] body{font-family:"Pretendard","Noto Sans KR","Noto Sans",system-ui,sans-serif}
+  html[lang="bn"] body{font-family:"Noto Sans Bengali","Noto Sans","Noto Sans KR",sans-serif}
+  html[lang="ne"] body{font-family:"Noto Sans Devanagari","Noto Sans","Noto Sans KR",sans-serif}
+  html[lang="km"] body{font-family:"Noto Sans Khmer","Noto Sans","Noto Sans KR",sans-serif}
+  html[lang="my"] body{font-family:"Noto Sans Myanmar","Noto Sans","Noto Sans KR",sans-serif}
+  html[lang="si"] body{font-family:"Noto Sans Sinhala","Noto Sans","Noto Sans KR",sans-serif}
+  html[lang="zh-CN"] body{font-family:"Noto Sans SC","Noto Sans","Noto Sans KR",sans-serif}
+  html[lang="en"] body,html[lang="vi"] body,html[lang="uz-Latn"] body,html[lang="mn"] body,html[lang="ru"] body{font-family:"Noto Sans","Noto Sans KR",sans-serif}
+  @media (max-width:700px){
+    .lang{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
+    .lang button{font-size:.8rem;padding:6px 4px;gap:4px;border-radius:9px}
+  }
+  /* long translated tag must wrap instead of overflowing the 375px viewport */
+  .hero .photo-tag{max-width:min(88vw,360px);white-space:normal;text-align:center;line-height:1.35;border-radius:14px}
   .lang button:focus-visible,.btn:focus-visible,.opt:focus-visible,button:focus-visible{outline:3px solid #7cc6d0;outline-offset:2px}
 
   /* Hero */
@@ -211,7 +235,6 @@
     .opts{grid-template-columns:1fr}
     .form-grid{grid-template-columns:1fr}
     .nav-links{display:none}
-    .topbar .wrap{justify-content:space-between}
     .section{padding:38px 0}
     .card{padding:18px}
   }
@@ -222,19 +245,30 @@
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="KIIP 마스터 써니쌤">
-      <span class="brand-mark" aria-hidden="true">S</span>
-      <span><span data-i18n="brand">KIIP 마스터 써니쌤</span><small data-i18n="brand.sub">KIIP Master Sunny Ssam</small></span>
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#quiz" data-i18n="nav.quiz">오늘의 퀴즈</a>
-      <a href="#speak" data-i18n="nav.speak">말하기 연습</a>
-      <a href="#apply" data-i18n="nav.apply">신청 안내</a>
-    </nav>
+    <div class="topbar-row">
+      <a class="brand" href="#top" aria-label="KIIP 마스터 써니쌤">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><span data-i18n="brand">KIIP 마스터 써니쌤</span><small data-i18n="brand.sub">KIIP Master Sunny Ssam</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#quiz" data-i18n="nav.quiz">오늘의 퀴즈</a>
+        <a href="#speak" data-i18n="nav.speak">말하기 연습</a>
+        <a href="#apply" data-i18n="nav.apply">신청 안내</a>
+      </nav>
+    </div>
     <div class="lang" role="group" aria-label="Language / 언어">
-      <button type="button" data-lang="ko" class="active" lang="ko">한국어</button>
-      <button type="button" data-lang="bn" lang="bn">বাংলা</button>
-      <button type="button" data-lang="ne" lang="ne">नेपाली</button>
+      <button type="button" data-lang="ko" lang="ko" class="active"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+      <button type="button" data-lang="en" lang="en"><span class="flag" aria-hidden="true">🇺🇸</span>English</button>
+      <button type="button" data-lang="bn" lang="bn"><span class="flag" aria-hidden="true">🇧🇩</span>বাংলা</button>
+      <button type="button" data-lang="ne" lang="ne"><span class="flag" aria-hidden="true">🇳🇵</span>नेपाली</button>
+      <button type="button" data-lang="vi" lang="vi"><span class="flag" aria-hidden="true">🇻🇳</span>Tiếng Việt</button>
+      <button type="button" data-lang="km" lang="km"><span class="flag" aria-hidden="true">🇰🇭</span>ភាសាខ្មែរ</button>
+      <button type="button" data-lang="my" lang="my"><span class="flag" aria-hidden="true">🇲🇲</span>မြန်မာ</button>
+      <button type="button" data-lang="si" lang="si"><span class="flag" aria-hidden="true">🇱🇰</span>සිංහල</button>
+      <button type="button" data-lang="mn" lang="mn"><span class="flag" aria-hidden="true">🇲🇳</span>Монгол</button>
+      <button type="button" data-lang="zh" lang="zh-CN"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+      <button type="button" data-lang="uz" lang="uz-Latn"><span class="flag" aria-hidden="true">🇺🇿</span>Oʻzbekcha</button>
+      <button type="button" data-lang="ru" lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span>Русский</button>
     </div>
   </div>
 </header>
@@ -245,15 +279,14 @@
       <div>
         <span class="eyebrow" data-i18n="hero.eyebrow">KIIP 사전평가 · 구술 · 온라인 특강</span>
         <h1 data-i18n="hero.title">한국어로 KIIP, 써니쌤과 함께 쉬워져요!</h1>
-        <p class="lead" data-i18n="hero.desc">매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · বাংলা · नेपाली로 안내해 드려요.</p>
+        <p class="lead" data-i18n="hero.desc">매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — 12개 언어로 안내해 드려요.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#quiz" data-i18n="hero.btnQuiz">오늘의 퀴즈 풀기</a>
           <a class="btn ghost" href="#speak" data-i18n="hero.btnSpeak">자기소개 3문장 연습</a>
         </div>
         <div class="badges">
           <span class="badge" data-i18n="hero.badge1">한국어 기본</span>
-          <span class="badge" lang="bn">বাংলা</span>
-          <span class="badge" lang="ne">नेपाली</span>
+          <span class="badge" data-i18n="hero.badge2">12개 언어로 안내</span>
         </div>
       </div>
       <div class="hero-photo">
@@ -390,12 +423,12 @@
           <ol class="steps">
             <li data-i18n="apply.step1">카카오 오픈채팅방에 입장하세요.</li>
             <li data-i18n="apply.step2">3줄을 남겨 주세요: 이름 / 국적 / 원하는 상품·파트</li>
-            <li data-i18n="apply.step3">안내받은 금액을 아래 계좌로 입금 → 입금 확인 후 Zoom 링크와 전자책을 보내 드려요.</li>
+            <li data-i18n="apply.step3">안내받은 금액을 입금 → 입금 확인 후 Zoom 링크와 전자책을 보내 드려요. (입금 안내는 카카오 오픈채팅에서 해 드려요.)</li>
           </ol>
         </div>
         <div class="cta-card">
           <h3 data-i18n="apply.account">입금 안내</h3>
-          <div class="acct"><small>KakaoTalk Open Chat</small><span data-i18n="apply.accountValue">카카오 오픈채팅에서 입금 계좌를 안내해 드려요</span></div>
+          <div class="acct"><small>KakaoTalk Open Chat</small><span data-i18n="apply.accountValue">입금 안내는 카카오 오픈채팅에서 해 드려요</span></div>
           <a class="btn" href="https://open.kakao.com/o/scqk392i" target="_blank" rel="noopener">💬 <span data-i18n="apply.cta">카카오 오픈채팅으로 신청하기</span></a>
           <span class="link-line">https://open.kakao.com/o/scqk392i</span>
           <p class="cta-note" data-i18n="apply.ctaNote">버튼을 누르면 카카오톡 오픈채팅방(open.kakao.com/o/scqk392i)으로 이동해요.</p>
@@ -421,7 +454,7 @@
   const NUMS = ["①","②","③","④"];
 
   const I18N = {
-    ko: {
+    "ko": {
       "brand": "KIIP 마스터 써니쌤",
       "brand.sub": "KIIP Master Sunny Ssam",
       "page.title": "KIIP 마스터 써니쌤 · 오늘의 미니 퀴즈 & 구술 자기소개 3문장",
@@ -430,10 +463,11 @@
       "nav.apply": "신청 안내",
       "hero.eyebrow": "KIIP 사전평가 · 구술 · 온라인 특강",
       "hero.title": "한국어로 KIIP, 써니쌤과 함께 쉬워져요!",
-      "hero.desc": "매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · বাংলা · नेपाली로 안내해 드려요.",
+      "hero.desc": "매일 5분! 오늘의 미니 퀴즈 3문항을 풀고, 구술 자기소개 3문장을 소리 내어 따라 말해 보세요. 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — 12개 언어로 안내해 드려요.",
       "hero.btnQuiz": "오늘의 퀴즈 풀기",
       "hero.btnSpeak": "자기소개 3문장 연습",
       "hero.badge1": "한국어 기본",
+      "hero.badge2": "12개 언어로 안내",
       "hero.photoTag": "가상 강사 캐릭터 · AI 음성",
       "hero.photoAlt": "KIIP 마스터 써니쌤 캐릭터 이미지",
       "quiz.kicker": "TODAY'S MINI QUIZ",
@@ -496,16 +530,101 @@
       "apply.stepsTitle": "신청 3단계",
       "apply.step1": "카카오 오픈채팅방에 입장하세요.",
       "apply.step2": "3줄을 남겨 주세요: 이름 / 국적 / 원하는 상품·파트",
-      "apply.step3": "안내받은 금액을 입금 → 입금 확인 후 Zoom 링크와 전자책을 보내 드려요. (계좌는 카카오 오픈채팅에서 안내해 드려요.)",
+      "apply.step3": "안내받은 금액을 입금 → 입금 확인 후 Zoom 링크와 전자책을 보내 드려요. (입금 안내는 카카오 오픈채팅에서 해 드려요.)",
       "apply.account": "입금 안내",
-      "apply.accountValue": "카카오 오픈채팅에서 입금 계좌를 안내해 드려요",
+      "apply.accountValue": "입금 안내는 카카오 오픈채팅에서 해 드려요",
       "apply.cta": "카카오 오픈채팅으로 신청하기",
       "apply.ctaNote": "버튼을 누르면 카카오톡 오픈채팅방(open.kakao.com/o/scqk392i)으로 이동해요.",
       "apply.disclaimer": "※ 이 특강과 전자책은 법무부·한국이민재단과 무관한 독립 강의·자료이며, 합격이나 점수를 보장하지 않습니다. ※ 써니쌤은 AI로 만든 가상의 강사 캐릭터이고, 음성도 AI로 생성했습니다.",
       "footer.rights": "© 2026 KIIP 마스터 써니쌤 · 샘플 학습 페이지",
       "footer.demo": "이 페이지는 샘플(데모) 학습 페이지입니다. 퀴즈 3문항은 새로 만든 연습용 문항입니다."
     },
-    bn: {
+    "en": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · Today's Mini Quiz & 3-Sentence Self-Introduction",
+      "nav.quiz": "Today's Quiz",
+      "nav.speak": "Speaking Practice",
+      "nav.apply": "How to Apply",
+      "hero.eyebrow": "KIIP Pre-evaluation · Speaking · Online Live Class",
+      "hero.title": "KIIP in Korean — easier with Sunny Ssam!",
+      "hero.desc": "Just 5 minutes a day! Solve today's 3-question mini quiz and say your 3-sentence self-introduction out loud. Guidance available in 12 languages: 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "Take today's quiz",
+      "hero.btnSpeak": "Practice 3-sentence self-intro",
+      "hero.badge1": "Korean (base)",
+      "hero.badge2": "Available in 12 languages",
+      "hero.photoTag": "AI virtual instructor character · AI voice",
+      "hero.photoAlt": "KIIP Master Sunny Ssam character image",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "Today's 3-question mini quiz",
+      "quiz.desc": "Tap an option to see the answer right away. It's okay to make mistakes — read the explanation carefully.",
+      "quiz.reset": "Try again",
+      "quiz.scoreEmpty": "No answers yet — try the 3 questions!",
+      "quiz.scorePart": "{a} of 3 answered · {s} correct",
+      "quiz.scoreDone": "All 3 answered! Correct: {s} / 3",
+      "quiz.correct": "Correct! ✓",
+      "quiz.wrong": "Not quite! The answer is {n}.",
+      "quiz.explain": "Explanation",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "Say your 3-sentence self-introduction",
+      "speak.desc": "In the speaking test, 'saying at least one sentence' matters more than a perfect sentence. Fill in the blanks with your own story and say it aloud 3 times in 30 seconds.",
+      "speak.name": "Name",
+      "speak.namePh": "e.g. Rahman",
+      "speak.country": "Home country",
+      "speak.countryPh": "e.g. Bangladesh",
+      "speak.job": "What you do now",
+      "speak.jobPh": "e.g. 회사원 (office worker)",
+      "speak.wish": "What you hope for (what you want to do in Korea)",
+      "speak.wishPh": "e.g. 오래 살 (live a long time)",
+      "speak.quick": "Quick pick:",
+      "speak.s1label": "Sentence 1 — Greeting + name + country",
+      "speak.s2label": "Sentence 2 — What you do now",
+      "speak.s3label": "Sentence 3 — What you hope for (one more sentence)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "Listen to the model sentences (AI voice)",
+      "speak.timerStart": "Start 30-second timer",
+      "speak.timerStop": "Pause timer",
+      "speak.timerResume": "Resume",
+      "speak.timerReset": "Reset",
+      "speak.timerDone": "Time's up!",
+      "speak.check1": "I said it once",
+      "speak.check2": "I said it twice",
+      "speak.check3": "I said it 3 times",
+      "speak.tipTitle": "Sunny Ssam's Tip",
+      "speak.tip": "Answer using the exact words from the question. Then add one more sentence with a reason or a wish. That's it!",
+      "speak.warnTitle": "Remember",
+      "speak.warn": "If your speaking score is below 3 points, you will be placed in Level 0 regardless of your written score. If a question is unfamiliar, don't stay silent — ask again with '죄송하지만 다시 한 번 말씀해 주시겠어요?' (Sorry, could you say that again?) and say at least one sentence using words you know.",
+      "speak.ttsUnsupported": "This browser doesn't support AI voice playback. Please read the sentences out loud yourself.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "January 3, 2027 (Sun) Live Class · E-book Application",
+      "apply.desc": "For everyone preparing for the KIIP pre-evaluation, mid-term, and comprehensive evaluations — a one-day live class and a last-minute core e-book.",
+      "apply.date": "Jan 3, 2027 (Sun) · Part 1 Pre-evaluation 14:00–15:30 · Part 2 Mid-term & Comprehensive 19:00–20:30 (KST)",
+      "apply.deadline": "Application deadline: Jan 2, 2027 (Sat) 18:00",
+      "apply.p1name": "E-book only (PDF)",
+      "apply.p1price": "₩9,900",
+      "apply.p1desc": "“The Last 3 Hours Before You Enter the Exam Room — Essential Guide Just Before the KIIP Pre-evaluation”",
+      "apply.p2badge": "Most popular",
+      "apply.p2name": "Main Package",
+      "apply.p2price": "₩29,000",
+      "apply.p2desc": "Live class + e-book · 2 people together: ₩25,000 each",
+      "apply.p3name": "Premium",
+      "apply.p3price": "₩59,000",
+      "apply.p3desc": "Live class + e-book + one 1:1 feedback on speaking/writing",
+      "apply.stepsTitle": "3 steps to apply",
+      "apply.step1": "Join the KakaoTalk Open Chat room.",
+      "apply.step2": "Leave 3 lines: Name / Nationality / Product & part you want",
+      "apply.step3": "Pay the amount you are told → after we confirm payment, we send you the Zoom link and the e-book. (Payment details are provided in the Kakao Open Chat.)",
+      "apply.account": "Payment info",
+      "apply.accountValue": "Payment details are provided in the Kakao Open Chat",
+      "apply.cta": "Apply via Kakao Open Chat",
+      "apply.ctaNote": "Tapping the button opens the KakaoTalk Open Chat room (open.kakao.com/o/scqk392i).",
+      "apply.disclaimer": "※ This class and e-book are independent materials unrelated to the Ministry of Justice or the Korea Immigration Foundation, and do not guarantee a pass or a score. ※ Sunny Ssam is a fictional instructor character created with AI, and the voice is also AI-generated.",
+      "footer.rights": "© 2026 KIIP Master Sunny Ssam · Sample learning page",
+      "footer.demo": "This page is a sample (demo) learning page. The 3 quiz questions are newly made practice questions."
+    },
+    "bn": {
       "brand": "KIIP মাস্টার সানি স্যাম",
       "brand.sub": "KIIP Master Sunny Ssam",
       "page.title": "KIIP মাস্টার সানি স্যাম · আজকের মিনি কুইজ ও নিজের পরিচয়ের ৩ বাক্য",
@@ -514,10 +633,11 @@
       "nav.apply": "নিবন্ধন",
       "hero.eyebrow": "KIIP প্রাক-মূল্যায়ন · মৌখিক · অনলাইন লাইভ ক্লাস",
       "hero.title": "কোরিয়ান ভাষায় KIIP — সানি স্যামের সঙ্গে সহজ!",
-      "hero.desc": "প্রতিদিন ৫ মিনিট! আজকের ৩টি মিনি কুইজ প্রশ্নের উত্তর দিন, আর মৌখিক পরীক্ষার জন্য নিজের পরিচয়ের ৩টি বাক্য জোরে জোরে বলুন। কোরিয়ান (মূল) · বাংলা · नेपाली ভাষায় সহায়তা।",
+      "hero.desc": "প্রতিদিন ৫ মিনিট! আজকের ৩টি মিনি কুইজ প্রশ্নের উত্তর দিন, আর মৌখিক পরীক্ষার জন্য নিজের পরিচয়ের ৩টি বাক্য জোরে জোরে বলুন। 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — ১২টি ভাষায় সহায়তা।",
       "hero.btnQuiz": "আজকের কুইজ শুরু করুন",
       "hero.btnSpeak": "পরিচয়ের ৩ বাক্য অনুশীলন",
       "hero.badge1": "কোরিয়ান (মূল)",
+      "hero.badge2": "১২টি ভাষায় সহায়তা",
       "hero.photoTag": "কাল্পনিক AI শিক্ষক চরিত্র · AI কণ্ঠ",
       "hero.photoAlt": "KIIP মাস্টার সানি স্যাম চরিত্রের ছবি",
       "quiz.kicker": "TODAY'S MINI QUIZ",
@@ -540,7 +660,7 @@
       "speak.job": "এখন কী করেন",
       "speak.jobPh": "যেমন: 회사원 (কোম্পানির কর্মী)",
       "speak.wish": "ইচ্ছা (কোরিয়ায় কী করতে চান)",
-      "speak.wishPh": "যেমন: 오래 살",
+      "speak.wishPh": "যেমন: 오래 살 (দীর্ঘদিন বেঁচে থাকা)",
       "speak.quick": "দ্রুত বাছাই:",
       "speak.s1label": "১ম বাক্য — শুভেচ্ছা + নাম + দেশ",
       "speak.s2label": "২য় বাক্য — এখনকার কাজ",
@@ -564,12 +684,12 @@
       "speak.ttsUnsupported": "এই ব্রাউজারে AI কণ্ঠ শোনার সুবিধা নেই। বাক্যগুলো জোরে জোরে নিজে পড়ুন।",
       "apply.kicker": "LIVE CLASS & E-BOOK",
       "apply.title": "৩ জানুয়ারি ২০২৭ (রবিবার) লাইভ ক্লাস · ই-বুক নিবন্ধন",
-      "apply.desc": "KIIP প্রাক-মূল্যায়ন · মধ্যম · সমন্বিত মূল্যায়নের প্রস্তুতি নিচ্ছেন সবার জন্য — একদিনের লাইভ ক্লাস ও পরীক্ষার ঠিক আগের 핵심 ই-বুক।",
-      "apply.date": "২০২৭. ১. ৩.(রবিবার) · ১ম অংশ 사전평가 ১৪:০০~১৫:৩০ · ২য় অংশ 중간·종합 ১৯:০০~২০:৩০ (KST)",
+      "apply.desc": "KIIP প্রাক-মূল্যায়ন · মধ্যম · সমন্বিত মূল্যায়নের প্রস্তুতি নিচ্ছেন সবার জন্য — একদিনের লাইভ ক্লাস ও পরীক্ষার ঠিক আগের মূল ই-বুক।",
+      "apply.date": "২০২৭. ১. ৩. (রবিবার) · ১ম অংশ প্রাক-মূল্যায়ন ১৪:০০~১৫:৩০ · ২য় অংশ মধ্যবর্তী ও সমন্বিত ১৯:০০~২০:৩০ (KST)",
       "apply.deadline": "শেষ সময়: ২০২৭ সালের ২ জানুয়ারি (শনিবার) সন্ধ্যা ৬টা (KST)",
       "apply.p1name": "শুধু ই-বুক (PDF)",
       "apply.p1price": "৯,৯০০ ওন",
-      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』 (পরীক্ষার হলে ঢোকার আগে শেষ ৩ ঘণ্টা — KIIP প্রাক-মূল্যায়নের ঠিক আগের মূল গাইড)",
       "apply.p2badge": "সবচেয়ে জনপ্রিয়",
       "apply.p2name": "মেইন প্যাকেজ",
       "apply.p2price": "২৯,০০০ ওন",
@@ -580,16 +700,16 @@
       "apply.stepsTitle": "নিবন্ধনের ৩টি ধাপ",
       "apply.step1": "কাকাও ওপেন চ্যাটে যোগ দিন।",
       "apply.step2": "৩ লাইন লিখুন: নাম / জাতীয়তা / যে পণ্য ও অংশ চান",
-      "apply.step3": "কাকাও ওপেন চ্যাটে জানানো অ্যাকাউন্টে ফি পাঠান → টাকা পৌঁছালে আমরা জুম লিংক ও ই-বুক পাঠিয়ে দেব।",
-      "apply.account": "টাকা পাঠানোর নিয়ম",
-      "apply.accountValue": "অ্যাকাউন্ট নম্বর কাকাও ওপেন চ্যাটে জানিয়ে দেওয়া হবে",
+      "apply.step3": "কাকাও ওপেন চ্যাটে জানানো নিয়মে ফি পাঠান → টাকা পৌঁছালে আমরা জুম লিংক ও ই-বুক পাঠিয়ে দেব। (ফি পাঠানোর নিয়ম কাকাও ওপেন চ্যাটে জানানো হবে।)",
+      "apply.account": "ফি পাঠানোর নিয়ম",
+      "apply.accountValue": "ফি পাঠানোর নিয়ম কাকাও ওপেন চ্যাটে জানিয়ে দেওয়া হবে",
       "apply.cta": "কাকাও ওপেন চ্যাটে আবেদন করুন",
       "apply.ctaNote": "বোতামে চাপ দিলে কাকাও ওপেন চ্যাট ঘরে চলে যাবে (open.kakao.com/o/scqk392i)।",
       "apply.disclaimer": "※ এই ক্লাস ও ই-বুক 법무부 বা 한국이민재단-এর সরকারি নয় — স্বাধীন ক্লাস ও উপকরণ; পাসের নিশ্চয়তা নেই। ※ সানি স্যাম AI দিয়ে তৈরি কাল্পনিক শিক্ষক চরিত্র; কণ্ঠস্বরও AI।",
       "footer.rights": "© ২০২৬ KIIP মাস্টার সানি স্যাম · নমুনা শেখার পৃষ্ঠা",
       "footer.demo": "এটি একটি নমুনা (ডেমো) শেখার পৃষ্ঠা। কুইজের ৩টি প্রশ্ন নতুনভাবে তৈরি অনুশীলনী।"
     },
-    ne: {
+    "ne": {
       "brand": "KIIP मास्टर सनी स्याम",
       "brand.sub": "KIIP Master Sunny Ssam",
       "page.title": "KIIP मास्टर सनी स्याम · आजको मिनी क्विज र आफ्नो परिचयका ३ वाक्य",
@@ -598,10 +718,11 @@
       "nav.apply": "दर्ता",
       "hero.eyebrow": "KIIP पूर्व-मूल्याङ्कन · मौखिक · अनलाइन लाइभ कक्षा",
       "hero.title": "कोरियाली भाषामा KIIP — सनी स्यामसँग सजिलो!",
-      "hero.desc": "दिनको ५ मिनेट! आजको ३ प्रश्नको मिनी क्विज खेल्नुहोस् र मौखिक परीक्षाका लागि आफ्नो परिचयका ३ वाक्य उच्च स्वरमा दोहोर्‍याउनुहोस्। कोरियाली (आधार) · বাংলা · नेपालीमा सहयोग।",
+      "hero.desc": "दिनको ५ मिनेट! आजको ३ प्रश्नको मिनी क्विज खेल्नुहोस् र मौखिक परीक्षाका लागि आफ्नो परिचयका ३ वाक्य उच्च स्वरमा दोहोर्‍याउनुहोस्। 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский — १२ भाषामा सहयोग।",
       "hero.btnQuiz": "आजको क्विज सुरु गर्नुहोस्",
       "hero.btnSpeak": "परिचयका ३ वाक्य अभ्यास",
       "hero.badge1": "कोरियाली (आधार)",
+      "hero.badge2": "१२ भाषामा सहयोग",
       "hero.photoTag": "काल्पनिक AI शिक्षक पात्र · AI स्वर",
       "hero.photoAlt": "KIIP मास्टर सनी स्याम चरित्रको तस्बिर",
       "quiz.kicker": "TODAY'S MINI QUIZ",
@@ -624,7 +745,7 @@
       "speak.job": "अहिले के गर्नुहुन्छ",
       "speak.jobPh": "जस्तै: 회사원 (कम्पनीमा काम गर्ने)",
       "speak.wish": "चाहना (कोरियामा के गर्न चाहनुहुन्छ?)",
-      "speak.wishPh": "जस्तै: 오래 살",
+      "speak.wishPh": "जस्तै: 오래 살 (लामो समय बाँच्ने)",
       "speak.quick": "छिटो छनोट:",
       "speak.s1label": "पहिलो वाक्य — अभिवादन + नाम + देश",
       "speak.s2label": "दोस्रो वाक्य — अहिलेको काम",
@@ -648,12 +769,12 @@
       "speak.ttsUnsupported": "यो ब्राउजरमा AI स्वर सुन्ने सुविधा छैन। वाक्यहरू उच्च स्वरमा आफै पढ्नुहोस्।",
       "apply.kicker": "LIVE CLASS & E-BOOK",
       "apply.title": "२०२७ जनवरी ३ (आइतबार) लाइभ कक्षा · ई-बुक दर्ता",
-      "apply.desc": "KIIP पूर्व-मूल्याङ्कन · मध्य · समग्र मूल्याङ्कनको तयारी गर्ने सबैका लागि — एक दिनको लाइभ कक्षा र परीक्षाअघिको 핵심 ई-बुक।",
-      "apply.date": "२०२७. १. ३. (आइतबार) · भाग १ 사전평가 १४:००~१५:३० · भाग २ 중간·종합 १९:००~२०:३० (KST)",
+      "apply.desc": "KIIP पूर्व-मूल्याङ्कन · मध्य · समग्र मूल्याङ्कनको तयारी गर्ने सबैका लागि — एक दिनको लाइभ कक्षा र परीक्षाअघिको मूल ई-बुक।",
+      "apply.date": "२०२७. १. ३. (आइतबार) · भाग १ पूर्व-मूल्याङ्कन १४:००~१५:३० · भाग २ मध्य र समग्र १९:००~२०:३० (KST)",
       "apply.deadline": "अन्तिम म्याद: २०२७ जनवरी २ (शनिबार) साँझ ६ बजे (KST)",
       "apply.p1name": "ई-बुक मात्र (PDF)",
       "apply.p1price": "९,९०० वोन",
-      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』 (परीक्षा हलमा छिर्नुअघि अन्तिम ३ घण्टा — KIIP पूर्व-मूल्याङ्कनको ठीक अघिको मूल गाइड)",
       "apply.p2badge": "सबैभन्दा लोकप्रिय",
       "apply.p2name": "मेन प्याकेज",
       "apply.p2price": "२९,००० वोन",
@@ -664,103 +785,1616 @@
       "apply.stepsTitle": "दर्ताका ३ चरण",
       "apply.step1": "काकाओ ओपन च्याटमा प्रवेश गर्नुहोस्।",
       "apply.step2": "३ लाइन लेख्नुहोस्: नाम / राष्ट्रियता / चाहेको सामान र भाग",
-      "apply.step3": "काकाओ ओपन च्याटमा बताइएको खातामा शुल्क पठाउनुहोस् → रकम पुगेपछि जुम लिंक र ई-बुक पठाइन्छ।",
+      "apply.step3": "काकाओ ओपन च्याटमा बताइएको तरिकाले शुल्क पठाउनुहोस् → रकम पुगेपछि जुम लिंक र ई-बुक पठाइन्छ। (शुल्क पठाउने तरिका काकाओ ओपन च्याटमा बताइन्छ।)",
       "apply.account": "शुल्क पठाउने तरिका",
-      "apply.accountValue": "खाता नम्बर काकाओ ओपन च्याटमा बताइन्छ",
+      "apply.accountValue": "शुल्क पठाउने तरिका काकाओ ओपन च्याटमा बताइन्छ",
       "apply.cta": "काकाओ ओपन च्याटबाट दर्ता गर्नुहोस्",
       "apply.ctaNote": "बटन थिच्दा काकाओ ओपन च्याट कोठामा जान्छ (open.kakao.com/o/scqk392i)।",
       "apply.disclaimer": "※ यो कक्षा र ई-बुक 법무부 वा 한국이민재단 को सरकारी होइन — स्वतन्त्र कक्षा र सामग्री; पासको ग्यारेन्टी छैन। ※ सनी स्याम AI ले बनाएको काल्पनिक शिक्षक पात्र हो; स्वर पनि AI हो।",
       "footer.rights": "© २०२६ KIIP मास्टर सनी स्याम · नमुना सिकाइ पृष्ठ",
       "footer.demo": "यो नमुना (डेमो) सिकाइ पृष्ठ हो। क्विजका ३ प्रश्न नयाँ बनाइएका अभ्यास प्रश्न हुन्।"
+    },
+    "vi": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · Mini quiz hôm nay & 3 câu tự giới thiệu",
+      "nav.quiz": "Quiz hôm nay",
+      "nav.speak": "Luyện nói",
+      "nav.apply": "Cách đăng ký",
+      "hero.eyebrow": "KIIP Đánh giá sơ bộ · Thi nói · Lớp trực tuyến",
+      "hero.title": "KIIP bằng tiếng Hàn — dễ hơn cùng Sunny Ssam!",
+      "hero.desc": "Mỗi ngày chỉ 5 phút! Làm 3 câu mini quiz hôm nay và đọc to 3 câu tự giới thiệu của mình. Hỗ trợ 12 ngôn ngữ: 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "Làm quiz hôm nay",
+      "hero.btnSpeak": "Luyện 3 câu tự giới thiệu",
+      "hero.badge1": "Tiếng Hàn (cơ bản)",
+      "hero.badge2": "Hỗ trợ 12 ngôn ngữ",
+      "hero.photoTag": "Nhân vật giảng viên ảo AI · giọng AI",
+      "hero.photoAlt": "Hình nhân vật KIIP Master Sunny Ssam",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "Mini quiz hôm nay — 3 câu",
+      "quiz.desc": "Chọn đáp án là chấm ngay. Sai cũng không sao — nhớ đọc kỹ phần giải thích nhé.",
+      "quiz.reset": "Làm lại",
+      "quiz.scoreEmpty": "Chưa làm câu nào — thử 3 câu nhé!",
+      "quiz.scorePart": "Đã làm {a}/3 câu · đúng {s} câu",
+      "quiz.scoreDone": "Đã làm xong cả 3 câu! Đúng {s}/3",
+      "quiz.correct": "Đúng rồi! ✓",
+      "quiz.wrong": "Chưa đúng! Đáp án là {n}.",
+      "quiz.explain": "Giải thích",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "Đọc to 3 câu tự giới thiệu",
+      "speak.desc": "Trong phần thi nói, 'nói được ít nhất một câu' quan trọng hơn câu hoàn hảo. Điền thông tin của bạn vào chỗ trống rồi nói to 3 lần trong 30 giây.",
+      "speak.name": "Họ tên",
+      "speak.namePh": "Ví dụ: Rahman",
+      "speak.country": "Quốc gia",
+      "speak.countryPh": "Ví dụ: Bangladesh",
+      "speak.job": "Công việc hiện tại",
+      "speak.jobPh": "Ví dụ: 회사원 (nhân viên công ty)",
+      "speak.wish": "Điều mong ước (điều muốn làm ở Hàn Quốc)",
+      "speak.wishPh": "Ví dụ: 오래 살 (sống lâu)",
+      "speak.quick": "Chọn nhanh:",
+      "speak.s1label": "Câu 1 — Chào + tên + quốc gia",
+      "speak.s2label": "Câu 2 — Công việc hiện tại",
+      "speak.s3label": "Câu 3 — Điều mong ước (thêm một câu)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "Nghe câu mẫu (giọng AI)",
+      "speak.timerStart": "Bắt đầu 30 giây",
+      "speak.timerStop": "Tạm dừng",
+      "speak.timerResume": "Tiếp tục",
+      "speak.timerReset": "Đặt lại",
+      "speak.timerDone": "Hết giờ!",
+      "speak.check1": "Tôi đã nói 1 lần",
+      "speak.check2": "Tôi đã nói 2 lần",
+      "speak.check3": "Tôi đã nói 3 lần",
+      "speak.tipTitle": "Mẹo của Sunny Ssam",
+      "speak.tip": "Hãy trả lời giữ nguyên từ ngữ trong câu hỏi. Rồi thêm một câu nữa về lý do hoặc mong ước ở cuối.",
+      "speak.warnTitle": "Hãy nhớ",
+      "speak.warn": "Nếu điểm nói dưới 3 điểm, dù điểm viết thế nào bạn cũng sẽ bị xếp vào Bậc 0. Gặp câu hỏi không biết cũng đừng im lặng — hãy hỏi lại '죄송하지만 다시 한 번 말씀해 주시겠어요?' và nói ít nhất một câu bằng những từ bạn biết.",
+      "speak.ttsUnsupported": "Trình duyệt này không hỗ trợ nghe giọng AI. Hãy tự đọc to các câu.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "Lớp trực tuyến & sách điện tử ngày 3/1/2027 (CN)",
+      "apply.desc": "Dành cho tất cả những ai chuẩn bị cho Đánh giá sơ bộ · giữa kỳ · tổng hợp KIIP — một ngày lớp trực tuyến và sách điện tử cô đọng sát ngày thi.",
+      "apply.date": "3/1/2027 (CN) · Phần 1 Đánh giá sơ bộ 14:00–15:30 · Phần 2 Giữa kỳ & Tổng hợp 19:00–20:30 (KST)",
+      "apply.deadline": "Hạn đăng ký: 2/1/2027 (Thứ Bảy) 18:00",
+      "apply.p1name": "Chỉ sách điện tử (PDF)",
+      "apply.p1price": "9.900 won",
+      "apply.p1desc": "“3 giờ cuối trước khi vào phòng thi — Hướng dẫn cốt lõi ngay trước kỳ Đánh giá sơ bộ KIIP”",
+      "apply.p2badge": "Phổ biến nhất",
+      "apply.p2name": "Gói chính",
+      "apply.p2price": "29.000 won",
+      "apply.p2desc": "Lớp trực tuyến + sách điện tử · 2 người cùng đăng ký: 25.000 won/người",
+      "apply.p3name": "Cao cấp (Premium)",
+      "apply.p3price": "59.000 won",
+      "apply.p3desc": "Lớp trực tuyến + sách điện tử + 1 lần nhận xét 1:1 phần nói/viết",
+      "apply.stepsTitle": "3 bước đăng ký",
+      "apply.step1": "Vào phòng chat mở KakaoTalk.",
+      "apply.step2": "Để lại 3 dòng: Họ tên / Quốc tịch / Gói & phần muốn tham gia",
+      "apply.step3": "Chuyển số tiền được hướng dẫn → sau khi xác nhận, chúng tôi gửi link Zoom và sách điện tử. (Thông tin chuyển khoản được hướng dẫn trong chat mở Kakao.)",
+      "apply.account": "Hướng dẫn thanh toán",
+      "apply.accountValue": "Hướng dẫn thanh toán được gửi trong chat mở Kakao",
+      "apply.cta": "Đăng ký qua chat mở Kakao",
+      "apply.ctaNote": "Nhấn nút để mở phòng chat mở KakaoTalk (open.kakao.com/o/scqk392i).",
+      "apply.disclaimer": "※ Lớp học và sách điện tử này là tài liệu độc lập, không liên quan đến Bộ Tư pháp hay Quỹ Nhập cư Hàn Quốc, và không bảo đảm đỗ hay điểm số. ※ Sunny Ssam là nhân vật giảng viên hư cấu được tạo bằng AI, giọng nói cũng do AI tạo.",
+      "footer.rights": "© 2026 KIIP Master Sunny Ssam · Trang học mẫu",
+      "footer.demo": "Đây là trang học mẫu (demo). 3 câu quiz là câu luyện tập mới soạn."
+    },
+    "km": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · សំណួរខ្នាតតូចថ្ងៃនេះ & ប្រយោគ ៣ ណែនាំខ្លួន",
+      "nav.quiz": "សំណួរថ្ងៃនេះ",
+      "nav.speak": "អនុវត្តនិយាយ",
+      "nav.apply": "របៀបចុះឈ្មោះ",
+      "hero.eyebrow": "KIIP ការវាយតម្លៃបឋម · ការប្រឡងនិយាយ · ថ្នាក់អនឡាញ",
+      "hero.title": "រៀន KIIP ជាភាសាកូរ៉េ — ងាយស្រួលជាមួយ Sunny Ssam!",
+      "hero.desc": "ត្រឹមតែ ៥ នាទីក្នុងមួយថ្ងៃ! ធ្វើសំណួរខ្នាតតូច ៣ សំណួរថ្ងៃនេះ ហើយអានប្រយោគ ៣ ណែនាំខ្លួនឲ្យឮៗ។ មានជំនួយជា ១២ ភាសា៖ 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "ធ្វើសំណួរថ្ងៃនេះ",
+      "hero.btnSpeak": "អនុវត្តប្រយោគ ៣ ណែនាំខ្លួន",
+      "hero.badge1": "ភាសាកូរ៉េ (មូលដ្ឋាន)",
+      "hero.badge2": "មានជា ១២ ភាសា",
+      "hero.photoTag": "តួអង្គគ្រូបង្រៀនបង្កើតដោយ AI · សំឡេង AI",
+      "hero.photoAlt": "រូបតួអង្គ KIIP Master Sunny Ssam",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "សំណួរខ្នាតតូចថ្ងៃនេះ — ៣ សំណួរ",
+      "quiz.desc": "ចុចជម្រើសហើយនឹងដាក់ពិន្ទុភ្លាម។ ខុសក៏មិនអី — សូមអានការពន្យល់ឲ្យបានច្បាស់។",
+      "quiz.reset": "ធ្វើម្ដងទៀត",
+      "quiz.scoreEmpty": "មិនទាន់បានឆ្លើយសំណួរណាមួយ — សាកល្បង ៣ សំណួរនេះ!",
+      "quiz.scorePart": "បានឆ្លើយ {a} ក្នុងចំណោម ៣ · ត្រូវ {s}",
+      "quiz.scoreDone": "ឆ្លើយរួចទាំង ៣ សំណួរ! ត្រូវ {s}/៣",
+      "quiz.correct": "ត្រូវហើយ! ✓",
+      "quiz.wrong": "មិនទាន់ត្រូវទេ! ចម្លើយត្រឹមត្រូវគឺ {n}។",
+      "quiz.explain": "ការពន្យល់",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "អានប្រយោគ ៣ ណែនាំខ្លួនឲ្យឮៗ",
+      "speak.desc": "ក្នុងការប្រឡងនិយាយ 'និយាយបានយ៉ាងតិចមួយប្រយោគ' សំខាន់ជាងប្រយោគដ៏ល្អឥតខ្ចោះ។ បំពេញចន្លោះខាងក្រោមដោយព័ត៌មានរបស់អ្នក ហើយនិយាយឲ្យឮ ៣ ដងក្នុងរយៈពេល ៣០ វិនាទី។",
+      "speak.name": "ឈ្មោះ",
+      "speak.namePh": "ឧទាហរណ៍៖ Rahman",
+      "speak.country": "ប្រទេសកំណើត",
+      "speak.countryPh": "ឧទាហរណ៍៖ បង់ក្លាដែស",
+      "speak.job": "ការងារបច្ចុប្បន្ន",
+      "speak.jobPh": "ឧទាហរណ៍៖ 회사원 (បុគ្គលិកក្រុមហ៊ុន)",
+      "speak.wish": "បំណងប្រាថ្នា (អ្វីដែលចង់ធ្វើនៅកូរ៉េ)",
+      "speak.wishPh": "ឧទាហរណ៍៖ 오래 살 (រស់បានយូរ)",
+      "speak.quick": "ជ្រើសរហ័ស៖",
+      "speak.s1label": "ប្រយោគ ១ — សំរាប់ + ឈ្មោះ + ប្រទេស",
+      "speak.s2label": "ប្រយោគ ២ — ការងារបច្ចុប្បន្ន",
+      "speak.s3label": "ប្រយោគ ៣ — បំណងប្រាថ្នា (មួយប្រយោគបន្ថែម)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "ស្ដាប់ប្រយោគគំរូ (សំឡេង AI)",
+      "speak.timerStart": "ចាប់ផ្ដើមកម្មវិធីកំណត់ពេល ៣០ វិនាទី",
+      "speak.timerStop": "ផ្អាកម៉ោងកំណត់ពេល",
+      "speak.timerResume": "បន្ត",
+      "speak.timerReset": "កំណត់ឡើងវិញ",
+      "speak.timerDone": "អស់ពេលហើយ!",
+      "speak.check1": "ខ្ញុំបាននិយាយ ១ ដង",
+      "speak.check2": "ខ្ញុំបាននិយាយ ២ ដង",
+      "speak.check3": "ខ្ញុំបាននិយាយ ៣ ដង",
+      "speak.tipTitle": "គន្លឹះពី Sunny Ssam",
+      "speak.tip": "ឆ្លើយដោយរក្សាពាក្យក្នុងសំណួរដដែល។ បន្ទាប់មកបន្ថែមប្រយោគមួយទៀតស្ដីពីមូលហេតុ ឬបំណងប្រាថ្នានៅចុងបញ្ចប់។",
+      "speak.warnTitle": "ចងចាំឲ្យបាន",
+      "speak.warn": "បើពិន្ទុនិយាយតិចជាង ៣ ពិន្ទុ ទោះពិន្ទុសរសេរយ៉ាងណាក៏ដោយ អ្នកនឹងត្រូវចាត់ចូលថ្នាក់ទី ០។ បើជួបសំណួរមិនដឹងក៏ឈប់ស្ងាត់ចុះ — សូមសួរឡើងវិញថា '죄송하지만 다시 한 번 말씀해 주시겠어요?' ហើយនិយាយយ៉ាងតិចមួយប្រយោគដោយពាក្យដែលអ្នកដឹង។",
+      "speak.ttsUnsupported": "កម្មវិធីរុករកនេះមិនគាំទ្រការស្ដាប់សំឡេង AI ទេ។ សូមអានប្រយោគដោយខ្លួនឯងឲ្យឮៗ។",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "ថ្នាក់ផ្សាយបន្តផ្ទាល់ ៣ មករា ២០២៧ (ថ្ងៃអាទិត្យ) · ចុះឈ្មោះសៀវភៅអេឡិចត្រូនិក",
+      "apply.desc": "សម្រាប់អ្នកទាំងអស់ដែលកំពុងរៀបចំការវាយតម្លៃបឋម · កណ្តាល · រួម KIIP — ថ្នាក់ផ្សាយបន្តផ្ទាល់មួយថ្ងៃ និងសៀវភៅអេឡិចត្រូនិកសង្ខេបសំខាន់មុនប្រឡង។",
+      "apply.date": "៣. ១. ២០២៧ (ថ្ងៃអាទិត្យ) · វគ្គ ១ ការវាយតម្លៃបឋម ១៤:០០~១៥:៣០ · វគ្គ ២ កណ្តាល & រួម ១៩:០០~២០:៣០ (KST)",
+      "apply.deadline": "ផុតកំណត់ចុះឈ្មោះ៖ ២ មករា ២០២៧ (ថ្ងៃសៅរ៍) ១៨:០០",
+      "apply.p1name": "សៀវភៅអេឡិចត្រូនិកតែប៉ុណ្ណោះ (PDF)",
+      "apply.p1price": "៩,៩០០ វ៉ុន",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』 (៣ ម៉ោងចុងក្រោយមុនចូលបន្ទប់ប្រឡង — មគ្គុទ្ទេសក៍សំខាន់មុនការវាយតម្លៃបឋម KIIP)",
+      "apply.p2badge": "ពេញនិយមបំផុត",
+      "apply.p2name": "កញ្ចប់មេ",
+      "apply.p2price": "២៩,០០០ វ៉ុន",
+      "apply.p2desc": "ថ្នាក់ផ្សាយបន្តផ្ទាល់ + សៀវភៅអេឡិចត្រូនិក · ពីរនាក់មកជាមួយគ្នា ម្នាក់ៗ ២៥,០០០ វ៉ុន",
+      "apply.p3name": "ពិសេស (Premium)",
+      "apply.p3price": "៥៩,០០០ វ៉ុន",
+      "apply.p3desc": "ថ្នាក់ផ្សាយបន្តផ្ទាល់ + សៀវភៅអេឡិចត្រូនិក + មតិយោបល់ ១:១ លើការនិយាយ/សរសេរ ១ ដង",
+      "apply.stepsTitle": "ជំហានចុះឈ្មោះ ៣ ជំហាន",
+      "apply.step1": "ចូលបន្ទប់ឆាតបើកចំហ Kakao។",
+      "apply.step2": "សរសេរ ៣ បន្ទាត់៖ ឈ្មោះ / សញ្ជាតិ / កញ្ចប់ និងវគ្គដែលចង់បាន",
+      "apply.step3": "បង់ប្រាក់តាមចំនួនដែលបានប្រាប់ → បន្ទាប់ពីបញ្ជាក់ការបង់ប្រាក់ យើងនឹងផ្ញើតំណ Zoom និងសៀវភៅអេឡិចត្រូនិក។ (ការណែនាំការបង់ប្រាក់នឹងប្រាប់នៅក្នុងឆាតបើកចំហ Kakao។)",
+      "apply.account": "ការណែនាំការបង់ប្រាក់",
+      "apply.accountValue": "ការណែនាំការបង់ប្រាក់នឹងប្រាប់នៅក្នុងឆាតបើកចំហ Kakao",
+      "apply.cta": "ចុះឈ្មោះតាមឆាតបើកចំហ Kakao",
+      "apply.ctaNote": "ចុចប៊ូតុងនឹងនាំទៅបន្ទប់ឆាតបើកចំហ Kakao (open.kakao.com/o/scqk392i)។",
+      "apply.disclaimer": "※ ថ្នាក់ និងសៀវភៅអេឡិចត្រូនិកនេះជាឯកសារឯករាជ្យ មិនពាក់ព័ន្ធនឹងក្រសួងយុត្តិធម៌ ឬមូលនិធិអន្តោប្រវេសន៍កូរ៉េ ហើយមិនធានាភាពជោគជ័យ ឬពិន្ទុទេ។ ※ Sunny Ssam ជាតួអង្គគ្រូបង្រៀនបែបប្រឌិតបង្កើតដោយ AI ហើយសំឡេងក៏បង្កើតដោយ AI។",
+      "footer.rights": "© ២០២៦ KIIP Master Sunny Ssam · ទំព័រសិក្សាគំរូ",
+      "footer.demo": "ទំព័រនេះជាទំព័រសិក្សាគំរូ (Demo)។ សំណួរ ៣ សំណួរជាសំណួរអនុវត្តថ្មី។"
+    },
+    "my": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · ယနေ့ မီနီဉာဏ်စမ်း & ကိုယ်ရေးနိဒါန်း ၃ ကြောင်း",
+      "nav.quiz": "ယနေ့ ဉာဏ်စမ်း",
+      "nav.speak": "ပြောစကား လေ့ကျင့်ရန်",
+      "nav.apply": "လျှောက်ထားနည်း",
+      "hero.eyebrow": "KIIP အကြိုအကဲဖြတ် · နှုတ်ဖြေ · အွန်လိုင်း Live သင်တန်း",
+      "hero.title": "ကိုရီးယားဘာသာဖြင့် KIIP — Sunny Ssam နှင့်အတူ ပိုလွယ်ကူ!",
+      "hero.desc": "တစ်ရက်လျှင် ၅ မိနစ်သာ! ယနေ့ မီနီဉာဏ်စမ်း ၃ ပုဒ်ကို ဖြေပြီး ကိုယ်ရေးနိဒါန်း ၃ ကြောင်းကို အသံထွက်ဖတ်ပါ။ ဘာသာစကား ၁၂ မျိုးဖြင့် ကူညီပေးပါသည် — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "ယနေ့ ဉာဏ်စမ်း ဖြေမည်",
+      "hero.btnSpeak": "ကိုယ်ရေးနိဒါန်း ၃ ကြောင်း လေ့ကျင့်မည်",
+      "hero.badge1": "ကိုရီးယား (အခြေခံ)",
+      "hero.badge2": "ဘာသာစကား ၁၂ မျိုးဖြင့်",
+      "hero.photoTag": "AI ဖန်တီးထားသော စိတ်ကူးယဉ် ဆရာဇာတ်ကောင် · AI အသံ",
+      "hero.photoAlt": "KIIP Master Sunny Ssam ဇာတ်ကောင် ပုံ",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "ယနေ့ မီနီဉာဏ်စမ်း — မေးခွန်း ၃ ပုဒ်",
+      "quiz.desc": "အဖြေရွေးလိုက်သည်နှင့် ချက်ချင်း အမှတ်ပေးပါမည်။ မှားလည်း ပြဿနာမရှိပါ — ရှင်းလင်းချက်ကို သေချာဖတ်ပါ။",
+      "quiz.reset": "ထပ်ဖြေမည်",
+      "quiz.scoreEmpty": "ဒီအထိ မေးခွန်းမဖြေရသေးပါ — မေးခွန်း ၃ ပုဒ်ကို စမ်းကြည့်ပါ!",
+      "quiz.scorePart": "မေးခွန်း ၃ ပုဒ်အနက် {a} ပုဒ်ဖြေပြီး · အဖြေမှန် {s} ပုဒ်",
+      "quiz.scoreDone": "မေးခွန်း ၃ ပုဒ်လုံး ဖြေပြီးပါပြီ! အဖြေမှန် {s} / ၃",
+      "quiz.correct": "မှန်ပါတယ်! ✓",
+      "quiz.wrong": "မှားနေပါတယ်! အဖြေမှန်က {n} ဖြစ်ပါတယ်။",
+      "quiz.explain": "ရှင်းလင်းချက်",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "ကိုယ်ရေးနိဒါန်း ၃ ကြောင်းကို အသံထွက်ဖတ်ပါ",
+      "speak.desc": "နှုတ်ဖြေစာမေးပွဲတွင် ပြီးပြည့်စုံသော စာကြောင်းထက် 'အနည်းဆုံး တစ်ကြောင်း ပြောနိုင်ခြင်း' က ပိုအရေးကြီးပါသည်။ အောက်ပါ ကွက်လပ်များကို မိမိ၏ အချက်အလက်ဖြင့် ဖြည့်ပြီး စက္ကန့် ၃၀ အတွင်း အသံထွက် ၃ ကြိမ် ပြောပါ။",
+      "speak.name": "အမည်",
+      "speak.namePh": "ဥပမာ − Rahman",
+      "speak.country": "မွေးရပ်နိုင်ငံ",
+      "speak.countryPh": "ဥပမာ − ဘင်္ဂလားဒေ့ရှ်",
+      "speak.job": "လက်ရှိအလုပ်",
+      "speak.jobPh": "ဥပမာ − 회사원 (ကုမ္ပဏီဝန်ထမ်း)",
+      "speak.wish": "ဆန္ဒ (ကိုရီးယားတွင် လုပ်လိုသည့်အရာ)",
+      "speak.wishPh": "ဥပမာ − 오래 살 (အသက်ရှည်ရှည်နေရန်)",
+      "speak.quick": "အမြန်ရွေးချယ်ရန်:",
+      "speak.s1label": "စာကြောင်း ၁ — နှုတ်ဆက်ခြင်း + အမည် + နိုင်ငံ",
+      "speak.s2label": "စာကြောင်း ၂ — လက်ရှိအလုပ်",
+      "speak.s3label": "စာကြောင်း ၃ — ဆန္ဒ (နောက်ထပ် တစ်ကြောင်း)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "စံပြစာကြောင်းများ နားထောင်ရန် (AI အသံ)",
+      "speak.timerStart": "စက္ကန့် ၃၀ အချိန်တိုင်း စတင်ရန်",
+      "speak.timerStop": "အချိန်တိုင်း ရပ်ရန်",
+      "speak.timerResume": "ဆက်လုပ်ရန်",
+      "speak.timerReset": "ပြန်လည်သတ်မှတ်ရန်",
+      "speak.timerDone": "အချိန်ပြည့်ပါပြီ!",
+      "speak.check1": "၁ ကြိမ် ပြောပြီးပါပြီ",
+      "speak.check2": "၂ ကြိမ် ပြောပြီးပါပြီ",
+      "speak.check3": "၃ ကြိမ် ပြောပြီးပါပြီ",
+      "speak.tipTitle": "Sunny Ssam ၏ အကြံပြုချက်",
+      "speak.tip": "မေးခွန်းထဲမှ စကားလုံးများကို အတိုင်းသုံးပြီး ဖြေပါ။ ပြီးလျှင် အကြောင်းရင်း သို့မဟုတ် ဆန္ဒကို စာကြောင်းတစ်ကြောင်း ထပ်ထည့်ပါ။",
+      "speak.warnTitle": "သတိရပါ",
+      "speak.warn": "နှုတ်ဖြေအမှတ် ၃ မှတ်အောက် နည်းပါက စာဖြေအမှတ် မည်သို့ပင်ရှိစေ အဆင့် ၀ တွင် ထားရှိပါမည်။ မသိသော မေးခွန်းတွေ့လည်း နှုတ်ဆိတ်မနေပါနှင့် — '죄송하지만 다시 한 번 말씀해 주시겠어요?' ဟု ပြန်မေးပြီး သိသော စကားလုံးများဖြင့် အနည်းဆုံး တစ်ကြောင်း ပြောပါ။",
+      "speak.ttsUnsupported": "ဤဘရောက်ဇာတွင် AI အသံ နားထောင်ခြင်းကို မပံ့ပိုးပါ။ စာကြောင်းများကို မိမိကိုယ်တိုင် အသံထွက်ဖတ်ပါ။",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "၃ ဇန်နဝါရီ ၂၀၂၇ (တနင်္ဂနွေ) Live သင်တန်း · အီးဘုတ် လျှောက်ထားရန်",
+      "apply.desc": "KIIP အကြိုအကဲဖြတ် · အလယ်အကဲဖြတ် · ဘက်စုံအကဲဖြတ်အတွက် ပြင်ဆင်နေသူအားလုံးအတွက် — တစ်ရက်တည်း Live သင်တန်းနှင့် စာမေးပွဲမတိုင်မီ အဓိကအီးဘုတ်။",
+      "apply.date": "၃. ၁. ၂၀၂၇ (တနင်္ဂနွေ) · အပိုင်း ၁ အကြိုအကဲဖြတ် ၁၄:၀၀~၁၅:၃၀ · အပိုင်း ၂ အလယ် & ဘက်စုံ ၁၉:၀၀~၂၀:၃၀ (KST)",
+      "apply.deadline": "လျှောက်ထားရန် နောက်ဆုံးရက်: ၂ ဇန်နဝါရီ ၂၀၂၇ (စနေ) ၁၈:၀၀",
+      "apply.p1name": "အီးဘုတ်တစ်မျိုးတည်း (PDF)",
+      "apply.p1price": "၉,၉၀၀ ဝမ်",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』 (စာမေးပွဲခန်းမထဲ မဝင်မီ နောက်ဆုံး ၃ နာရီ — KIIP အကြိုအကဲဖြတ် မတိုင်မီ အဓိကလမ်းညွှန်)",
+      "apply.p2badge": "အရောင်းရဆုံး",
+      "apply.p2name": "မိန်းပက်ကေ့ချ်",
+      "apply.p2price": "၂၉,၀၀၀ ဝမ်",
+      "apply.p2desc": "Live သင်တန်း + အီးဘုတ် · နှစ်ဦးအတူတက်လျှင် တစ်ဦးလျှင် ၂၅,၀၀၀ ဝမ်",
+      "apply.p3name": "ပရီမီယံ",
+      "apply.p3price": "၅၉,၀၀၀ ဝမ်",
+      "apply.p3desc": "Live သင်တန်း + အီးဘုတ် + နှုတ်ဖြေ/စာရေး ၁:၁ မှတ်ချက် ၁ ကြိမ်",
+      "apply.stepsTitle": "လျှောက်ထားရန် အဆင့် ၃ ဆင့်",
+      "apply.step1": "ကာကာအို Open Chat အခန်းသို့ ဝင်ပါ။",
+      "apply.step2": "စာကြောင်း ၃ ကြောင်း ရေးပါ: အမည် / နိုင်ငံသား / လိုချင်သော ပက်ကေ့ချ်နှင့် အပိုင်း",
+      "apply.step3": "ညွှန်ကြားထားသော ငွေပမာဏကို ပေးသွင်းပါ → ငွေလွှဲပြီးကြောင်း အတည်ပြုပြီးနောက် Zoom လင့်ခ်နှင့် အီးဘုတ်ကို ပို့ပေးပါမည်။ (ငွေပေးသွင်းနည်းကို ကာကာအို Open Chat တွင် ညွှန်ကြားပါမည်။)",
+      "apply.account": "ငွေပေးသွင်းနည်း",
+      "apply.accountValue": "ငွေပေးသွင်းနည်းကို ကာကာအို Open Chat တွင် ညွှန်ကြားပါမည်",
+      "apply.cta": "ကာကာအို Open Chat မှ လျှောက်ထားရန်",
+      "apply.ctaNote": "ခလုတ်ကို နှိပ်ပါက ကာကာအို Open Chat အခန်း (open.kakao.com/o/scqk392i) သို့ ရောက်သွားပါမည်။",
+      "apply.disclaimer": "※ ဤသင်တန်းနှင့် အီးဘုတ်သည် တရားရေးဝန်ကြီးဌာန သို့မဟုတ် ကိုရီးယားလူဝင်မှုကြီးကြပ်ရေးဖောင်ဒေးရှင်းနှင့် မသက်ဆိုင်သော သီးခြားသင်တန်း/စာရွက်စာတမ်းဖြစ်ပြီး အောင်မြင်မှု သို့မဟုတ် အမှတ်ကို အာမမခံပါ။ ※ Sunny Ssam သည် AI ဖြင့် ဖန်တီးထားသော စိတ်ကူးယဉ် ဆရာဇာတ်ကောင်ဖြစ်ပြီး အသံကိုလည်း AI ဖြင့် ဖန်တီးထားပါသည်။",
+      "footer.rights": "© ၂၀၂၆ KIIP Master Sunny Ssam · နမူနာသင်ယူရေးစာမျက်နှာ",
+      "footer.demo": "ဤစာမျက်နှာသည် နမူနာ (Demo) သင်ယူရေးစာမျက်နှာဖြစ်ပါသည်။ ဉာဏ်စမ်းမေးခွန်း ၃ ပုဒ်သည် အသစ်ဖန်တီးထားသော လေ့ကျင့်ခန်းမေးခွန်းများဖြစ်ပါသည်။"
+    },
+    "si": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · අද මිනි ක්විස් සහ ස්වයං හැඳින්වීමේ වාක්‍ය 3",
+      "nav.quiz": "අද ක්විස්",
+      "nav.speak": "කථන පුහුණුව",
+      "nav.apply": "අයදුම් කරන ආකාරය",
+      "hero.eyebrow": "KIIP පූර්ව ඇගයීම · වාචික · මාර්ගගත සජීවී පන්තිය",
+      "hero.title": "කොරියානු භාෂාවෙන් KIIP — Sunny Ssam සමඟ පහසු වේ!",
+      "hero.desc": "දිනකට මිනිත්තු 5ක් පමණයි! අද මිනි ක්විස් ප්‍රශ්න 3ක් විසඳා ස්වයං හැඳින්වීමේ වාක්‍ය 3 උස් හඬින් කියවන්න. භාෂා 12කින් මඟපෙන්වීම — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "අද ක්විස් කරන්න",
+      "hero.btnSpeak": "වාක්‍ය 3ක ස්වයං හැඳින්වීම පුහුණු කරන්න",
+      "hero.badge1": "කොරියානු (මූලික)",
+      "hero.badge2": "භාෂා 12කින්",
+      "hero.photoTag": "AI විසින් නිර්මිත ප්‍රකල්පිත ගුරු චරිතය · AI හඬ",
+      "hero.photoAlt": "KIIP Master Sunny Ssam චරිත රූපය",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "අද මිනි ක්විස් — ප්‍රශ්න 3ක්",
+      "quiz.desc": "පිළිතුරක් තෝරන විට වහාම ලකුණු දමයි. වැරදුණත් කමක් නැහැ — පැහැදිලි කිරීම හොඳින් කියවන්න.",
+      "quiz.reset": "නැවත කරන්න",
+      "quiz.scoreEmpty": "තවම පිළිතුරු දී නැහැ — ප්‍රශ්න 3ට අභියෝග කරන්න!",
+      "quiz.scorePart": "ප්‍රශ්න 3ෙන් {a}ක් සම්පූර්ණයි · නිවැරදි {s}",
+      "quiz.scoreDone": "ප්‍රශ්න 3ම සම්පූර්ණයි! නිවැරදි {s} / 3",
+      "quiz.correct": "නිවැරදියි! ✓",
+      "quiz.wrong": "වැරදියි! නිවැරදි පිළිතුර {n} වේ.",
+      "quiz.explain": "පැහැදිලි කිරීම",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "ස්වයං හැඳින්වීමේ වාක්‍ය 3 උස් හඬින් කියවන්න",
+      "speak.desc": "වාචික පරීක්ෂණයේදී පරිපූර්ණ වාක්‍යයකට වඩා 'එක් වාක්‍යයක් හෝ කථා කිරීම' වැදගත් වේ. පහත හිස්තැන් ඔබේ තොරතුරුවලින් පුරවා තත්පර 30ක් තුළ උස් හඬින් 3 වරක් කියන්න.",
+      "speak.name": "නම",
+      "speak.namePh": "උදා: Rahman",
+      "speak.country": "උපන් රට",
+      "speak.countryPh": "උදා: බංග්ලාදේශය",
+      "speak.job": "දැන් කරන වැඩ",
+      "speak.jobPh": "උදා: 회사원 (සමාගම් සේවකයා)",
+      "speak.wish": "බලාපොරොත්තුව (කොරියාවේ කිරීමට අවශ්‍ය දේ)",
+      "speak.wishPh": "උදා: 오래 살 (දිගු කලක් ජීවත් වීම)",
+      "speak.quick": "ඉක්මන් තේරීම:",
+      "speak.s1label": "වාක්‍ය 1 — ආචාරය + නම + රට",
+      "speak.s2label": "වාක්‍ය 2 — දැන් කරන වැඩ",
+      "speak.s3label": "වාක්‍ය 3 — බලාපොරොත්තුව (තවත් එක් වාක්‍යයක්)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "ආදර්ශ වාක්‍ය අහන්න (AI හඬ)",
+      "speak.timerStart": "තත්පර 30 ටයිමරය අරඹන්න",
+      "speak.timerStop": "ටයිමරය නවත්වන්න",
+      "speak.timerResume": "ඉදිරියට",
+      "speak.timerReset": "යළි සකසන්න",
+      "speak.timerDone": "කාලය අවසන්!",
+      "speak.check1": "1 වරක් කීවා",
+      "speak.check2": "2 වරක් කීවා",
+      "speak.check3": "3 වරක් කීවා",
+      "speak.tipTitle": "Sunny Ssam ගේ ඉඟිය",
+      "speak.tip": "ප්‍රශ්නයේ ඇති වචන එලෙසම තබාගෙන පිළිතුරු දෙන්න. අවසානයේ හේතුවක් හෝ බලාපොරොත්තුවක් ගැන තවත් එක් වාක්‍යයක් එකතු කරන්න.",
+      "speak.warnTitle": "අනිවාර්යයෙන් මතක තබාගන්න",
+      "speak.warn": "වාචික ලකුණු 3ට අඩු නම් ලිඛිත ලකුණු කෙසේ වුවද ඔබ 0 මට්ටමට වැටේ. නොදන්නා ප්‍රශ්නයක් ආවත් නිහඬව නොසිට '죄송하지만 다시 한 번 말씀해 주시겠어요?' යැයි නැවත අසා, දන්නා වචනවලින් හෝ එක් වාක්‍යයක් කියන්න.",
+      "speak.ttsUnsupported": "මෙම බ්‍රවුසරය AI හඬ ශ්‍රවණය සඳහා සහාය නොදක්වයි. වාක්‍ය ඔබම උස් හඬින් කියවන්න.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "2027 ජනවාරි 3 (ඉරිදා) සජීවී පන්තිය · ඊ-පොත් අයදුම්පත",
+      "apply.desc": "KIIP පූර්ව · මධ්‍ය · සමස්ත ඇගයීම් සඳහා සූදානම් වන සැමට — දිනක සජීවී පන්තිය සහ පරීක්ෂණයට පෙර අවසන් මොහොතේ මූලික ඊ-පොත.",
+      "apply.date": "2027. 1. 3. (ඉරිදා) · 1 කොටස පූර්ව ඇගයීම 14:00~15:30 · 2 කොටස මධ්‍ය සහ සමස්ත 19:00~20:30 (KST)",
+      "apply.deadline": "අයදුම්පත් අවසන් දිනය: 2027 ජනවාරි 2 (සෙනසුරාදා) 18:00",
+      "apply.p1name": "ඊ-පොත පමණක් (PDF)",
+      "apply.p1price": "වොන් 9,900",
+      "apply.p1desc": "『시험장 들어가기 전 마지막 3시간 — KIIP 사전평가 직전 핵심 가이드』 (විභාග ශාලාවට ඇතුළු වීමට පෙර අවසන් පැය 3 — KIIP පූර්ව ඇගයීමට පෙර මූලික මාර්ගෝපදේශය)",
+      "apply.p2badge": "වඩාත් ජනප්‍රිය",
+      "apply.p2name": "ප්‍රධාන පැකේජය",
+      "apply.p2price": "වොන් 29,000",
+      "apply.p2desc": "සජීවී පන්තිය + ඊ-පොත · දෙදෙනෙකු එකට නම් එක් අයෙකුට වොන් 25,000",
+      "apply.p3name": "ප්‍රිමියම්",
+      "apply.p3price": "වොන් 59,000",
+      "apply.p3desc": "සජීවී පන්තිය + ඊ-පොත + වාචික/ලිඛිත 1:1 ප්‍රතිචාර 1 වරක්",
+      "apply.stepsTitle": "අයදුම් කරන පියවර 3",
+      "apply.step1": "කැකාඕ විවෘත චැට් කාමරයට එක් වන්න.",
+      "apply.step2": "පේළි 3ක් ලියන්න: නම / ජාතිය / අවශ්‍ය නිෂ්පාදනය සහ කොටස",
+      "apply.step3": "කියන ලද මුදල ගෙවන්න → ගෙවීම තහවුරු වූ පසු Zoom සබැඳිය සහ ඊ-පොත යවන්නෙමු. (ගෙවීම් විස්තර කැකාඕ විවෘත චැට් එකේ දන්වනු ලැබේ.)",
+      "apply.account": "ගෙවීම් තොරතුරු",
+      "apply.accountValue": "ගෙවීම් විස්තර කැකාඕ විවෘත චැට් එකේ දන්වනු ලැබේ",
+      "apply.cta": "කැකාඕ විවෘත චැට් හරහා අයදුම් කරන්න",
+      "apply.ctaNote": "බොත්තම ඔබන විට කැකාඕ විවෘත චැට් කාමරය (open.kakao.com/o/scqk392i) වෙත යයි.",
+      "apply.disclaimer": "※ මෙම පන්තිය සහ ඊ-පොත අධිකරණ අමාත්‍යාංශය හෝ කොරියානු ආගමන පදනම සමඟ සම්බන්ධ නොවන ස්වාධීන පන්තියක්/ද්‍රව්‍යයකි; සමත්වීම හෝ ලකුණු සහතික නොවේ. ※ Sunny Ssam යනු AI මගින් නිර්මිත ප්‍රකල්පිත ගුරු චරිතයකි; හඬ ද AI මගින් නිර්මාණය කර ඇත.",
+      "footer.rights": "© 2026 KIIP Master Sunny Ssam · නියැදි ඉගෙනුම් පිටුව",
+      "footer.demo": "මෙය නියැදි (Demo) ඉගෙනුම් පිටුවකි. ක්විස් ප්‍රශ්න 3 අලුතින් සකසන ලද පුහුණු ප්‍රශ්න වේ."
+    },
+    "mn": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · Өнөөдрийн мини тест & Өөрийгөө танилцуулах 3 өгүүлбэр",
+      "nav.quiz": "Өнөөдрийн тест",
+      "nav.speak": "Ярианы дасгал",
+      "nav.apply": "Бүртгүүлэх заавар",
+      "hero.eyebrow": "KIIP урьдчилсан үнэлгээ · Ярианы шалгалт · Онлайн шууд хичээл",
+      "hero.title": "Солонгос хэлээр KIIP — Sunny Ssam-тай хамт хялбар!",
+      "hero.desc": "Өдөрт ердөө 5 минут! Өнөөдрийн мини тестийн 3 асуултад хариулж, өөрийгөө танилцуулах 3 өгүүлбэрээ чангаар уншина уу. 12 хэлээр тусламж үзүүлнэ — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "Өнөөдрийн тест өгөх",
+      "hero.btnSpeak": "3 өгүүлбэрийн танилцуулга дасгал",
+      "hero.badge1": "Солонгос хэл (үндсэн)",
+      "hero.badge2": "12 хэлээр",
+      "hero.photoTag": "AI-аас бүтээсэн зохиомол багшийн дүр · AI дуу",
+      "hero.photoAlt": "KIIP Master Sunny Ssam дүрийн зураг",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "Өнөөдрийн мини тест — 3 асуулт",
+      "quiz.desc": "Хариултыг сонгоход шууд дүгнэлт өгнө. Буруу байсан ч зүгээр — тайлбарыг заавал уншина уу.",
+      "quiz.reset": "Дахин хийх",
+      "quiz.scoreEmpty": "Одоогоор хариулсан асуулт алга — 3 асуултыг туршаад үзээрэй!",
+      "quiz.scorePart": "3 асуултаас {a}-д хариулсан · зөв {s}",
+      "quiz.scoreDone": "3 асуултад бүгд хариулсан! Зөв {s} / 3",
+      "quiz.correct": "Зөв! ✓",
+      "quiz.wrong": "Буруу байна! Зөв хариулт нь {n}.",
+      "quiz.explain": "Тайлбар",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "Өөрийгөө танилцуулах 3 өгүүлбэрээ чангаар унших",
+      "speak.desc": "Ярианы шалгалтад төгс өгүүлбэрээс илүү 'дор хаяж нэг өгүүлбэр ярих' нь чухал. Доорх хоосон зайг өөрийн мэдээллээр бөглөж, 30 секундын дотор чангаар 3 удаа хэлээрэй.",
+      "speak.name": "Нэр",
+      "speak.namePh": "Жишээ: Рахман",
+      "speak.country": "Төрсөн улс",
+      "speak.countryPh": "Жишээ: Бангладеш",
+      "speak.job": "Одоогийн ажил",
+      "speak.jobPh": "Жишээ: 회사원 (компаний ажилтан)",
+      "speak.wish": "Хүсэл (Солонгост хийхийг хүсч буй зүйл)",
+      "speak.wishPh": "Жишээ: 오래 살 (урт наслах)",
+      "speak.quick": "Хурдан сонголт:",
+      "speak.s1label": "1 өгүүлбэр — Мэндлэх + нэр + улс",
+      "speak.s2label": "2 өгүүлбэр — Одоогийн ажил",
+      "speak.s3label": "3 өгүүлбэр — Хүсэл (нэг өгүүлбэр нэмээд)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "Жишээ өгүүлбэр сонсох (AI дуу)",
+      "speak.timerStart": "30 секундын таймер эхлүүлэх",
+      "speak.timerStop": "Таймерыг зогсоох",
+      "speak.timerResume": "Үргэлжлүүлэх",
+      "speak.timerReset": "Дахин тохируулах",
+      "speak.timerDone": "Цаг дууслаа!",
+      "speak.check1": "1 удаа хэлсэн",
+      "speak.check2": "2 удаа хэлсэн",
+      "speak.check3": "3 удаа хэлсэн",
+      "speak.tipTitle": "Sunny Ssam-ийн зөвлөгөө",
+      "speak.tip": "Асуултын үгийг хэвээр нь ашиглан хариулна уу. Тэгээд төгсгөлд нь шалтгаан эсвэл хүслээ нэмж нэг өгүүлбэр хэлээрэй.",
+      "speak.warnTitle": "Заавал санаарай",
+      "speak.warn": "Ярианы оноо 3 онооноос доош бол бичгийн оноо ямар ч байсан 0-р түвшинд орно. Мэдэхгүй асуулт гарсан ч дуугүй бүү суу — '죄송하지만 다시 한 번 말씀해 주시겠어요?' гэж дахин асуугаад, мэддэг үгээрээ дор хаяж нэг өгүүлбэр хэлээрэй.",
+      "speak.ttsUnsupported": "Энэ хөтөч AI дуу сонсохыг дэмжихгүй байна. Өгүүлбэрүүдийг өөрөө чангаар уншина уу.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "2027 оны 1-р сарын 3 (Ням гараг) шууд хичээл · Цахим номын бүртгэл",
+      "apply.desc": "KIIP урьдчилсан · дунд · нийт үнэлгээнд бэлдэж буй бүх хүнд — нэг өдрийн шууд хичээл болон шалгалтын өмнөх гол цахим ном.",
+      "apply.date": "2027. 1. 3. (Ням гараг) · 1-р хэсэг Урьдчилсан үнэлгээ 14:00~15:30 · 2-р хэсэг Дунд ба нийт 19:00~20:30 (KST)",
+      "apply.deadline": "Бүртгэлийн эцсийн хугацаа: 2027 оны 1-р сарын 2 (Бямба гараг) 18:00",
+      "apply.p1name": "Зөвхөн цахим ном (PDF)",
+      "apply.p1price": "9,900 вон",
+      "apply.p1desc": "“Шалгалтын танхимд орохын өмнөх сүүлийн 3 цаг — KIIP урьдчилсан үнэлгээний яг өмнөх гол хөтөч”",
+      "apply.p2badge": "Хамгийн алдартай",
+      "apply.p2name": "Үндсэн багц",
+      "apply.p2price": "29,000 вон",
+      "apply.p2desc": "Шууд хичээл + цахим ном · 2 хамт ирвэл нэг хүн 25,000 вон",
+      "apply.p3name": "Премиум",
+      "apply.p3price": "59,000 вон",
+      "apply.p3desc": "Шууд хичээл + цахим ном + яриа/бичгийн 1:1 санал хүсэлт 1 удаа",
+      "apply.stepsTitle": "Бүртгүүлэх 3 алхам",
+      "apply.step1": "Какао нээлттэй чатад нэгдэнэ үү.",
+      "apply.step2": "3 мөр бичнэ үү: Нэр / Иргэншил / Хүссэн бүтээгдэхүүн ба хэсэг",
+      "apply.step3": "Зааварчилсан мөнгийг шилжүүлнэ → шилжүүлгийг баталгаажуулсны дараа Zoom холбоос болон цахим номыг илгээнэ. (Төлбөрийн зааврыг Какао нээлттэй чатад мэдээлнэ.)",
+      "apply.account": "Төлбөрийн заавар",
+      "apply.accountValue": "Төлбөрийн зааврыг Какао нээлттэй чатад мэдээлнэ",
+      "apply.cta": "Какао нээлттэй чатаар бүртгүүлэх",
+      "apply.ctaNote": "Товчийг дарвал Какао нээлттэй чат (open.kakao.com/o/scqk392i) руу шилжинэ.",
+      "apply.disclaimer": "※ Энэ хичээл болон цахим ном нь Хууль зүйн яам, Солонгосын цагаачлалын сантай холбоогүй бие даасан хичээл/материал бөгөөд тэнцэх эсвэл оноо авахыг баталгаажуулахгүй. ※ Sunny Ssam нь AI-аар бүтээсэн зохиомол багшийн дүр бөгөөд дуу нь ч AI-аар үүсгэгдсэн.",
+      "footer.rights": "© 2026 KIIP Master Sunny Ssam · Жишээ сургалтын хуудас",
+      "footer.demo": "Энэ хуудас нь жишээ (демо) сургалтын хуудас юм. Тестийн 3 асуулт нь шинээр бэлтгэсэн дасгалын асуулт."
+    },
+    "zh": {
+      "brand": "KIIP Sunny 老师",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Sunny 老师 · 今日迷你测验 & 口语自我介绍 3 句话",
+      "nav.quiz": "今日测验",
+      "nav.speak": "口语练习",
+      "nav.apply": "报名方式",
+      "hero.eyebrow": "KIIP 预评估 · 口语 · 线上直播课",
+      "hero.title": "用韩语学 KIIP，和 Sunny 老师一起变简单！",
+      "hero.desc": "每天 5 分钟！完成今日 3 道迷你测验，并大声跟读口语自我介绍 3 句话。支持 12 种语言：한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский。",
+      "hero.btnQuiz": "做今日测验",
+      "hero.btnSpeak": "练习自我介绍 3 句话",
+      "hero.badge1": "韩语（基础）",
+      "hero.badge2": "支持 12 种语言",
+      "hero.photoTag": "AI 虚拟讲师形象 · AI 语音",
+      "hero.photoAlt": "KIIP Sunny 老师形象图",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "今日迷你测验 3 道题",
+      "quiz.desc": "点选选项立即判分。答错也没关系 —— 一定要读一读解析。",
+      "quiz.reset": "再试一次",
+      "quiz.scoreEmpty": "还没有答过题 —— 来挑战 3 道题吧！",
+      "quiz.scorePart": "已答 {a}/3 题 · 答对 {s} 题",
+      "quiz.scoreDone": "3 题全部完成！答对 {s} / 3",
+      "quiz.correct": "答对了！✓",
+      "quiz.wrong": "很可惜！正确答案是 {n}。",
+      "quiz.explain": "解析",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "口语自我介绍 3 句话跟读",
+      "speak.desc": "口语考试中，‘至少说出一句话’比完美的句子更重要。请把下面的空格填成自己的信息，并在 30 秒内大声说 3 遍。",
+      "speak.name": "姓名",
+      "speak.namePh": "例：Rahman",
+      "speak.country": "来自的国家",
+      "speak.countryPh": "例：孟加拉国",
+      "speak.job": "现在的工作",
+      "speak.jobPh": "例：회사원（公司职员）",
+      "speak.wish": "愿望（在韩国想做的事）",
+      "speak.wishPh": "例：오래 살（长寿）",
+      "speak.quick": "快速选择：",
+      "speak.s1label": "第 1 句 — 问候 + 姓名 + 国家",
+      "speak.s2label": "第 2 句 — 现在的工作",
+      "speak.s3label": "第 3 句 — 愿望（再加一句）",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "听示范句（AI 语音）",
+      "speak.timerStart": "开始 30 秒计时",
+      "speak.timerStop": "暂停计时",
+      "speak.timerResume": "继续",
+      "speak.timerReset": "重置",
+      "speak.timerDone": "时间到！",
+      "speak.check1": "我跟读了 1 遍",
+      "speak.check2": "我跟读了 2 遍",
+      "speak.check3": "我跟读了 3 遍",
+      "speak.tipTitle": "Sunny 老师的小提示",
+      "speak.tip": "回答时保留问题里的词语，最后再补一句理由或愿望。",
+      "speak.warnTitle": "一定要记住",
+      "speak.warn": "口语分数不到 3 分，无论笔试多少分都会被定为 0 级。遇到不会的问题也不要沉默 —— 用 '죄송하지만 다시 한 번 말씀해 주시겠어요?' 反问，再用你会的词说出一句话。",
+      "speak.ttsUnsupported": "此浏览器不支持 AI 语音播放。请自己大声朗读句子。",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "2027 年 1 月 3 日（周日）直播课 · 电子书报名",
+      "apply.desc": "面向所有准备 KIIP 预评估 · 中间评估 · 综合评估的朋友 —— 一天直播课与考前核心电子书。",
+      "apply.date": "2027. 1. 3.（周日）· 第 1 部 预评估 14:00~15:30 · 第 2 部 中间·综合 19:00~20:30（KST）",
+      "apply.deadline": "报名截止：2027 年 1 月 2 日（周六）18:00",
+      "apply.p1name": "仅电子书（PDF）",
+      "apply.p1price": "9,900 韩元",
+      "apply.p1desc": "《进考场前的最后 3 小时 —— KIIP 预评估考前核心指南》",
+      "apply.p2badge": "最受欢迎",
+      "apply.p2name": "主推套餐",
+      "apply.p2price": "29,000 韩元",
+      "apply.p2desc": "直播课 + 电子书 · 2 人同行每人 25,000 韩元",
+      "apply.p3name": "高级版",
+      "apply.p3price": "59,000 韩元",
+      "apply.p3desc": "直播课 + 电子书 + 口语/写作 1:1 批改 1 次",
+      "apply.stepsTitle": "报名 3 步",
+      "apply.step1": "进入 Kakao 开放式聊天室。",
+      "apply.step2": "留下 3 行：姓名 / 国籍 / 想要的产品·场次",
+      "apply.step3": "按提示金额转账 → 确认到账后，我们会发送 Zoom 链接和电子书。（转账方式在 Kakao 开放式聊天中告知。）",
+      "apply.account": "付款说明",
+      "apply.accountValue": "付款说明在 Kakao 开放式聊天中告知",
+      "apply.cta": "通过 Kakao 开放式聊天报名",
+      "apply.ctaNote": "点击按钮会进入 Kakao 开放式聊天室（open.kakao.com/o/scqk392i）。",
+      "apply.disclaimer": "※ 本直播课与电子书是独立课程·资料，与法务部·韩国移民财团无关，不保证合格或分数。※ Sunny 老师是用 AI 制作的虚拟讲师形象，语音也由 AI 生成。",
+      "footer.rights": "© 2026 KIIP Sunny 老师 · 示例学习页面",
+      "footer.demo": "本页面是示例（演示）学习页面。3 道测验题为新编写的练习题。"
+    },
+    "uz": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · Bugungi mini test & 3 jumlada o‘zini tanishtirish",
+      "nav.quiz": "Bugungi test",
+      "nav.speak": "Gapirish mashqi",
+      "nav.apply": "Ro‘yxatdan o‘tish",
+      "hero.eyebrow": "KIIP dastlabki baholash · Og‘zaki imtihon · Onlayn jonli dars",
+      "hero.title": "Koreys tilida KIIP — Sunny Ssam bilan osonroq!",
+      "hero.desc": "Kuniga atigi 5 daqiqa! Bugungi 3 savolli mini testni yeching va 3 jumlada o‘zini tanishtirishni ovoz chiqarib takrorlang. 12 tilda yordam beramiz — 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "Bugungi testni yechish",
+      "hero.btnSpeak": "3 jumlali tanishuv mashqi",
+      "hero.badge1": "Koreys tili (asosiy)",
+      "hero.badge2": "12 tilda",
+      "hero.photoTag": "AI yaratgan virtual o‘qituvchi qahramoni · AI ovoz",
+      "hero.photoAlt": "KIIP Master Sunny Ssam qahramoni rasmi",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "Bugungi mini test — 3 savol",
+      "quiz.desc": "Variantni bossangiz darhol baholanadi. Xato qilsangiz ham mayli — izohni albatta o‘qing.",
+      "quiz.reset": "Qaytadan",
+      "quiz.scoreEmpty": "Hali savol yechilmadi — 3 savolni sinab ko‘ring!",
+      "quiz.scorePart": "3 savoldan {a} tasi yechildi · to‘g‘ri {s} ta",
+      "quiz.scoreDone": "3 savol to‘liq yechildi! To‘g‘ri {s} / 3",
+      "quiz.correct": "To‘g‘ri! ✓",
+      "quiz.wrong": "Afsus! To‘g‘ri javob: {n}.",
+      "quiz.explain": "Izoh",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "3 jumlada o‘zini tanishtirishni ovoz chiqarib takrorlang",
+      "speak.desc": "Og‘zaki imtihonda mukammal jumladan ko‘ra 'hech bo‘lmaganda bitta jumla aytish' muhimroq. Quyidagi bo‘sh joylarni o‘z ma’lumotingiz bilan to‘ldiring va 30 soniya ichida ovoz chiqarib 3 marta ayting.",
+      "speak.name": "Ism",
+      "speak.namePh": "Masalan: Rahman",
+      "speak.country": "Tug‘ilgan mamlakat",
+      "speak.countryPh": "Masalan: Bangladesh",
+      "speak.job": "Hozirgi ish",
+      "speak.jobPh": "Masalan: 회사원 (ofis xodimi)",
+      "speak.wish": "Orzu (Koreyada qilmoqchi bo‘lgan ish)",
+      "speak.wishPh": "Masalan: 오래 살 (uzoq umr ko‘rish)",
+      "speak.quick": "Tez tanlash:",
+      "speak.s1label": "1-jumla — Salomlashish + ism + mamlakat",
+      "speak.s2label": "2-jumla — Hozirgi ish",
+      "speak.s3label": "3-jumla — Orzu (yana bitta jumla)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "Namuna jumlalarni tinglash (AI ovoz)",
+      "speak.timerStart": "30 soniyalik taymerni boshlash",
+      "speak.timerStop": "Taymerni to‘xtatish",
+      "speak.timerResume": "Davom etish",
+      "speak.timerReset": "Qayta o‘rnatish",
+      "speak.timerDone": "Vaqt tugadi!",
+      "speak.check1": "1 marta takrorladim",
+      "speak.check2": "2 marta takrorladim",
+      "speak.check3": "3 marta takrorladim",
+      "speak.tipTitle": "Sunny Ssam maslahati",
+      "speak.tip": "Savoldagi so‘zlarni o‘z holida saqlab javob bering. Oxirida sabab yoki orzu haqida yana bitta jumla qo‘shing!",
+      "speak.warnTitle": "Esda tuting",
+      "speak.warn": "Og‘zaki ball 3 balldan past bo‘lsa, yozma ball qanday bo‘lishidan qat’i nazar, 0-darajaga tushasiz. Bilmaydigan savol chiqsa ham jim turmang — '죄송하지만 다시 한 번 말씀해 주시겠어요?' deb qayta so‘rang va bilgan so‘zlaringiz bilan bo‘lsa ham bitta jumla ayting.",
+      "speak.ttsUnsupported": "Bu brauzer AI ovozni tinglashni qo‘llab-quvvatlamaydi. Jumlalarni o‘zingiz ovoz chiqarib o‘qing.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "2027-yil 3-yanvar (yakshanba) jonli dars · Elektron kitobga yozilish",
+      "apply.desc": "KIIP dastlabki · oraliq · umumiy baholashga tayyorlanayotgan barchaga — bir kunlik jonli dars va imtihon oldidan asosiy elektron kitob.",
+      "apply.date": "2027. 1. 3. (yakshanba) · 1-qism Dastlabki baholash 14:00~15:30 · 2-qism Oraliq va umumiy 19:00~20:30 (KST)",
+      "apply.deadline": "Ro‘yxatdan o‘tish muddati: 2027-yil 2-yanvar (shanba) 18:00",
+      "apply.p1name": "Faqat elektron kitob (PDF)",
+      "apply.p1price": "9 900 von",
+      "apply.p1desc": "“Imtihon xonasiga kirishdan oldingi so‘nggi 3 soat — KIIP dastlabki baholash oldidan asosiy qo‘llanma”",
+      "apply.p2badge": "Eng mashhur",
+      "apply.p2name": "Asosiy paket",
+      "apply.p2price": "29 000 von",
+      "apply.p2desc": "Jonli dars + elektron kitob · 2 kishi birga: har biri 25 000 von",
+      "apply.p3name": "Premium",
+      "apply.p3price": "59 000 von",
+      "apply.p3desc": "Jonli dars + elektron kitob + og‘zaki/yozma 1:1 fikr-mulohaza 1 marta",
+      "apply.stepsTitle": "Ro‘yxatdan o‘tish 3 qadam",
+      "apply.step1": "Kakao ochiq chat xonasiga kiring.",
+      "apply.step2": "3 qator yozing: ism / millat / kerakli mahsulot va qism",
+      "apply.step3": "Aytilgan miqdorni to‘lang → to‘lov tasdiqlangach, Zoom havolasi va elektron kitobni yuboramiz. (To‘lov bo‘yicha ko‘rsatma Kakao ochiq chatda aytiladi.)",
+      "apply.account": "To‘lov bo‘yicha ma’lumot",
+      "apply.accountValue": "To‘lov bo‘yicha ko‘rsatma Kakao ochiq chatda aytiladi",
+      "apply.cta": "Kakao ochiq chat orqali yozilish",
+      "apply.ctaNote": "Tugmani bosganda Kakao ochiq chat xonasiga (open.kakao.com/o/scqk392i) o‘tasiz.",
+      "apply.disclaimer": "※ Ushbu dars va elektron kitob Adliya vazirligi hamda Koreya immigratsiya jamg‘armasiga aloqasi bo‘lmagan mustaqil dars/material bo‘lib, o‘tish yoki ball kafolatlanmaydi. ※ Sunny Ssam — AI yordamida yaratilgan xayoliy o‘qituvchi qahramoni, ovozi ham AI tomonidan yaratilgan.",
+      "footer.rights": "© 2026 KIIP Master Sunny Ssam · Namunali o‘quv sahifasi",
+      "footer.demo": "Bu sahifa namunali (demo) o‘quv sahifasidir. 3 ta test savoli yangi tayyorlangan mashq savollaridir."
+    },
+    "ru": {
+      "brand": "KIIP Master Sunny Ssam",
+      "brand.sub": "KIIP Master Sunny Ssam",
+      "page.title": "KIIP Master Sunny Ssam · Мини-тест дня и самопрезентация из 3 предложений",
+      "nav.quiz": "Тест дня",
+      "nav.speak": "Практика речи",
+      "nav.apply": "Как записаться",
+      "hero.eyebrow": "KIIP · Предварительная оценка · Устный экзамен · Онлайн-урок",
+      "hero.title": "KIIP на корейском — легче вместе с Sunny Ssam!",
+      "hero.desc": "Всего 5 минут в день! Ответьте на 3 вопроса мини-теста и вслух проговорите самопрезентацию из 3 предложений. Доступно на 12 языках: 한국어 · English · বাংলা · नेपाली · Tiếng Việt · ភាសាខ្មែរ · မြန်မာ · සිංහල · Монгол · 中文 · Oʻzbekcha · Русский.",
+      "hero.btnQuiz": "Пройти тест дня",
+      "hero.btnSpeak": "Практика 3 предложений о себе",
+      "hero.badge1": "Корейский (базовый)",
+      "hero.badge2": "На 12 языках",
+      "hero.photoTag": "Виртуальный персонаж-преподаватель на основе ИИ · голос ИИ",
+      "hero.photoAlt": "Изображение персонажа KIIP Master Sunny Ssam",
+      "quiz.kicker": "TODAY'S MINI QUIZ",
+      "quiz.title": "Мини-тест дня — 3 вопроса",
+      "quiz.desc": "Нажмите на вариант — и сразу увидите результат. Ошибаться не страшно — обязательно прочитайте разбор.",
+      "quiz.reset": "Пройти ещё раз",
+      "quiz.scoreEmpty": "Пока нет ответов — попробуйте ответить на 3 вопроса!",
+      "quiz.scorePart": "Отвечено {a} из 3 · верно {s}",
+      "quiz.scoreDone": "Все 3 вопроса пройдены! Верно {s} / 3",
+      "quiz.correct": "Верно! ✓",
+      "quiz.wrong": "Жаль! Правильный ответ: {n}.",
+      "quiz.explain": "Разбор",
+      "speak.kicker": "SPEAKING PRACTICE",
+      "speak.title": "Проговорите самопрезентацию из 3 предложений",
+      "speak.desc": "На устном экзамене важнее не идеальное предложение, а «сказать хотя бы одно предложение». Заполните пропуски своими данными и 3 раза вслух проговорите за 30 секунд.",
+      "speak.name": "Имя",
+      "speak.namePh": "Например: Рахман",
+      "speak.country": "Страна",
+      "speak.countryPh": "Например: Бангладеш",
+      "speak.job": "Чем вы сейчас занимаетесь",
+      "speak.jobPh": "Например: 회사원 (сотрудник компании)",
+      "speak.wish": "Желание (что хотите делать в Корее)",
+      "speak.wishPh": "Например: 오래 살 (долго жить)",
+      "speak.quick": "Быстрый выбор:",
+      "speak.s1label": "1-е предложение — Приветствие + имя + страна",
+      "speak.s2label": "2-е предложение — Чем вы сейчас занимаетесь",
+      "speak.s3label": "3-е предложение — Желание (ещё одно предложение)",
+      "speak.sentence1": "안녕하세요. 저는 {c}에서 온 {n}입니다.",
+      "speak.sentence2": "저는 {j}입니다.",
+      "speak.sentence3": "저는 한국에서 {w}고 싶습니다.",
+      "speak.listen": "Прослушать образец (голос ИИ)",
+      "speak.timerStart": "Запустить таймер на 30 секунд",
+      "speak.timerStop": "Пауза",
+      "speak.timerResume": "Продолжить",
+      "speak.timerReset": "Сброс",
+      "speak.timerDone": "Время вышло!",
+      "speak.check1": "Я повторил(а) 1 раз",
+      "speak.check2": "Я повторил(а) 2 раза",
+      "speak.check3": "Я повторил(а) 3 раза",
+      "speak.tipTitle": "Совет Sunny Ssam",
+      "speak.tip": "Отвечайте, сохраняя слова из вопроса. В конце добавьте ещё одно предложение — причину или желание.",
+      "speak.warnTitle": "Обязательно запомните",
+      "speak.warn": "Если балл за устную часть ниже 3, вы попадёте на 0-й уровень независимо от письменного балла. Если вопрос незнаком, не молчите — переспросите: '죄송하지만 다시 한 번 말씀해 주시겠어요?' и скажите хотя бы одно предложение знакомыми словами.",
+      "speak.ttsUnsupported": "Этот браузер не поддерживает воспроизведение голоса ИИ. Прочитайте предложения вслух сами.",
+      "apply.kicker": "LIVE CLASS & E-BOOK",
+      "apply.title": "3 января 2027 (вс) живой онлайн-урок · Запись на электронную книгу",
+      "apply.desc": "Для всех, кто готовится к предварительной, промежуточной или комплексной оценке KIIP — однодневный онлайн-урок и главная электронная книга перед экзаменом.",
+      "apply.date": "03.01.2027 (вс) · Часть 1 Предварительная оценка 14:00–15:30 · Часть 2 Промежуточная и комплексная 19:00–20:30 (KST)",
+      "apply.deadline": "Запись до: 2 января 2027 (сб) 18:00",
+      "apply.p1name": "Только электронная книга (PDF)",
+      "apply.p1price": "9 900 вон",
+      "apply.p1desc": "«Последние 3 часа перед входом в аудиторию — главный гид перед предварительной оценкой KIIP»",
+      "apply.p2badge": "Самый популярный",
+      "apply.p2name": "Основной пакет",
+      "apply.p2price": "29 000 вон",
+      "apply.p2desc": "Онлайн-урок + электронная книга · вдвоём: по 25 000 вон с каждого",
+      "apply.p3name": "Премиум",
+      "apply.p3price": "59 000 вон",
+      "apply.p3desc": "Онлайн-урок + электронная книга + одна проверка устной/письменной части 1:1",
+      "apply.stepsTitle": "3 шага для записи",
+      "apply.step1": "Зайдите в открытый чат Kakao.",
+      "apply.step2": "Напишите 3 строки: имя / гражданство / нужный продукт и часть",
+      "apply.step3": "Оплатите указанную сумму → после подтверждения оплаты мы пришлём ссылку Zoom и электронную книгу. (Инструкцию по оплате сообщим в открытом чате Kakao.)",
+      "apply.account": "Оплата",
+      "apply.accountValue": "Инструкцию по оплате сообщим в открытом чате Kakao",
+      "apply.cta": "Записаться через открытый чат Kakao",
+      "apply.ctaNote": "Нажмите кнопку, чтобы перейти в открытый чат Kakao (open.kakao.com/o/scqk392i).",
+      "apply.disclaimer": "※ Этот урок и электронная книга — независимые материалы, не связанные с Министерством юстиции или Корейским иммиграционным фондом, и не гарантируют сдачу или баллы. ※ Sunny Ssam — вымышленный персонаж-преподаватель, созданный с помощью ИИ; голос также создан ИИ.",
+      "footer.rights": "© 2026 KIIP Master Sunny Ssam · Демонстрационная учебная страница",
+      "footer.demo": "Это демонстрационная (примерная) учебная страница. 3 вопроса теста — новые тренировочные задания."
     }
   };
 
   const QUIZ = {
-    ko: [
+    "ko": [
       {
-        tag: "어휘 · 1단계",
-        prompt: "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>빈칸에 알맞은 말을 고르세요.",
-        opts: ["은행", "극장", "병원", "시장"],
-        ans: 1,
-        ex: "'영화를 보는 곳'은 극장이에요. 은행은 돈을 바꾸거나 송금하는 곳, 병원은 아플 때 가는 곳, 시장은 물건을 파는 곳이에요. → 장소와 그곳에서 하는 일을 짝으로 외워 두세요."
+        "tag": "어휘 · 1단계",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>빈칸에 알맞은 말을 고르세요.",
+        "opts": [
+          "은행",
+          "극장",
+          "병원",
+          "시장"
+        ],
+        "ans": 1,
+        "ex": "'영화를 보는 곳'은 극장이에요. 은행은 돈을 바꾸거나 송금하는 곳, 병원은 아플 때 가는 곳, 시장은 물건을 파는 곳이에요. → 장소와 그곳에서 하는 일을 짝으로 외워 두세요."
       },
       {
-        tag: "문법 · 2단계",
-        prompt: "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ).",
-        opts: ["안 마셔요", "안 마셔서", "마시지 마세요", "마시고 싶어요"],
-        ans: 0,
-        ex: "'아니요'라고 대답했으니 부정문 '안 마셔요'가 맞아요. '안 마셔서'는 이유, '마시지 마세요'는 금지, '마시고 싶어요'는 바람을 나타내요."
+        "tag": "문법 · 2단계",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ).",
+        "opts": [
+          "안 마셔요",
+          "안 마셔서",
+          "마시지 마세요",
+          "마시고 싶어요"
+        ],
+        "ans": 0,
+        "ex": "'아니요'라고 대답했으니 부정문 '안 마셔요'가 맞아요. '안 마셔서'는 이유, '마시지 마세요'는 금지, '마시고 싶어요'는 바람을 나타내요."
       },
       {
-        tag: "읽기 · 2~3단계",
-        prompt: "다음 안내문을 읽고 맞는 것을 고르세요.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
-        opts: ["도서관은 월요일에도 연다.", "수요일 오후 7시에 도서관에 갈 수 있다.", "토요일 오후 3시에 도서관에 갈 수 있다.", "도서관은 매일 같은 시간에 연다."],
-        ans: 2,
-        ex: "토요일에는 오전 9시부터 오후 5시까지 열어서 오후 3시에 갈 수 있어요(③). 월요일과 공휴일은 쉬어요(① 틀림). 수요일 오후 7시에는 문을 닫아요(② 틀림). 요일마다 여는 시간이 달라요(④ 틀림)."
+        "tag": "읽기 · 2~3단계",
+        "prompt": "다음 안내문을 읽고 맞는 것을 고르세요.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다.",
+          "수요일 오후 7시에 도서관에 갈 수 있다.",
+          "토요일 오후 3시에 도서관에 갈 수 있다.",
+          "도서관은 매일 같은 시간에 연다."
+        ],
+        "ans": 2,
+        "ex": "토요일에는 오전 9시부터 오후 5시까지 열어서 오후 3시에 갈 수 있어요(③). 월요일과 공휴일은 쉬어요(① 틀림). 수요일 오후 7시에는 문을 닫아요(② 틀림). 요일마다 여는 시간이 달라요(④ 틀림)."
       }
     ],
-    bn: [
+    "en": [
       {
-        tag: "শব্দভাণ্ডার · স্তর ১",
-        prompt: "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>খালি জায়গায় কোন শব্দটি বসবে?",
-        opts: ["은행 <span class=\"gloss\">ব্যাংক</span>", "극장 <span class=\"gloss\">সিনেমা হল</span>", "병원 <span class=\"gloss\">হাসপাতাল</span>", "시장 <span class=\"gloss\">বাজার</span>"],
-        ans: 1,
-        ex: "'সিনেমা দেখার জায়গা' হলো 극장 (সিনেমা হল)। 은행=ব্যাংক, 병원=হাসপাতাল, 시장=বাজার। → জায়গা আর সেখানে কী করা হয়, জোড়া মিলিয়ে মনে রাখুন।"
+        "tag": "Vocabulary · Level 1",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>Choose the right word for the blank.",
+        "opts": [
+          "은행 <span class=\"gloss\">bank</span>",
+          "극장 <span class=\"gloss\">movie theater</span>",
+          "병원 <span class=\"gloss\">hospital</span>",
+          "시장 <span class=\"gloss\">market</span>"
+        ],
+        "ans": 1,
+        "ex": "'The place where you watch movies' is 극장 (movie theater). 은행 = bank (where you exchange or send money), 병원 = hospital (where you go when you are sick), 시장 = market (where goods are sold). → Memorize each place together with what people do there."
       },
       {
-        tag: "ব্যাকরণ · স্তর ২",
-        prompt: "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — খালি জায়গায় কোনটি বসবে?",
-        opts: ["안 마셔요 <span class=\"gloss\">খাই না</span>", "안 마셔서 <span class=\"gloss\">না খাওয়ায়</span>", "마시지 마세요 <span class=\"gloss\">খাবেন না (নিষেধ)</span>", "마시고 싶어요 <span class=\"gloss\">খেতে চাই</span>"],
-        ans: 0,
-        ex: "'아니요' (না) বলে উত্তর দেওয়া হয়েছে, তাই নেতিবাচক রূপ '안 마셔요' (খাই না) সঠিক। '안 마셔서'=কারণ, '마시지 마세요'=নিষেধ, '마시고 싶어요'=ইচ্ছা বোঝায়।"
+        "tag": "Grammar · Level 2",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — Choose the right ending for the blank.",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">I don't drink</span>",
+          "안 마셔서 <span class=\"gloss\">because I don't drink</span>",
+          "마시지 마세요 <span class=\"gloss\">don't drink (prohibition)</span>",
+          "마시고 싶어요 <span class=\"gloss\">I want to drink</span>"
+        ],
+        "ans": 0,
+        "ex": "The answer starts with '아니요' (No), so the negative '안 마셔요' (I don't drink) is correct. '안 마셔서' = reason, '마시지 마세요' = prohibition, '마시고 싶어요' = wish."
       },
       {
-        tag: "পড়া · স্তর ২~৩",
-        prompt: "নিচের বিজ্ঞপ্তি পড়ে সঠিক কথাটি বেছে নিন।<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
-        opts: ["도서관은 월요일에도 연다. <span class=\"gloss\">সোমবারেও খোলা।</span>", "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">বুধবার সন্ধ্যা ৭টায় যাওয়া যাবে।</span>", "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">শনিবার দুপুর ৩টায় যাওয়া যাবে।</span>", "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">প্রতিদিন একই সময়ে খোলে।</span>"],
-        ans: 2,
-        ex: "শনিবার সকাল ৯টা থেকে বিকেল ৫টা পর্যন্ত খোলা, তাই বিকেল ৩টায় যাওয়া যায় (③)। সোমবার ও ছুটির দিনে বন্ধ (① ভুল)। বুধবার সন্ধ্যা ৭টায় দরজা বন্ধ হয় (② ভুল)। দিন অনুযায়ী সময় আলাদা (④ ভুল)।"
+        "tag": "Reading · Levels 2–3",
+        "prompt": "Read the notice and choose the correct statement.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">The library is open on Mondays too.</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">You can go to the library at 7 p.m. on Wednesday.</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">You can go to the library at 3 p.m. on Saturday.</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">The library opens at the same time every day.</span>"
+        ],
+        "ans": 2,
+        "ex": "On Saturday it is open from 9 a.m. to 5 p.m., so you can go at 3 p.m. (③). It is closed on Mondays and public holidays (① wrong). It closes at 7 p.m. on Wednesday (② wrong). The opening hours differ by day (④ wrong)."
       }
     ],
-    ne: [
+    "bn": [
       {
-        tag: "शब्दभण्डार · तह १",
-        prompt: "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>खाली ठाउँमा कुन शब्द मिल्छ?",
-        opts: ["은행 <span class=\"gloss\">बैंक</span>", "극장 <span class=\"gloss\">चलचित्र भवन</span>", "병원 <span class=\"gloss\">अस्पताल</span>", "시장 <span class=\"gloss\">बजार</span>"],
-        ans: 1,
-        ex: "'चलचित्र हेर्ने ठाउँ' 극장 (चलचित्र भवन) हो। 은행=बैंक, 병원=अस्पताल, 시장=बजार। → ठाउँ र त्यहाँ गरिने काम जोडी मिलाएर सम्झनुहोस्।"
+        "tag": "শব্দভাণ্ডার · স্তর ১",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>খালি জায়গায় কোন শব্দটি বসবে?",
+        "opts": [
+          "은행 <span class=\"gloss\">ব্যাংক</span>",
+          "극장 <span class=\"gloss\">সিনেমা হল</span>",
+          "병원 <span class=\"gloss\">হাসপাতাল</span>",
+          "시장 <span class=\"gloss\">বাজার</span>"
+        ],
+        "ans": 1,
+        "ex": "'সিনেমা দেখার জায়গা' হলো 극장 (সিনেমা হল)। 은행=ব্যাংক, 병원=হাসপাতাল, 시장=বাজার। → জায়গা আর সেখানে কী করা হয়, জোড়া মিলিয়ে মনে রাখুন।"
       },
       {
-        tag: "व्याकरण · तह २",
-        prompt: "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — खाली ठाउँमा कुन मिल्छ?",
-        opts: ["안 마셔요 <span class=\"gloss\">पिँदिनँ</span>", "안 마셔서 <span class=\"gloss\">नपिएकोले</span>", "마시지 마세요 <span class=\"gloss\">नपिउनुहोस् (निषेध)</span>", "마시고 싶어요 <span class=\"gloss\">पिउन चाहन्छु</span>"],
-        ans: 0,
-        ex: "'아니요' (होइन) भनिएकोले नकारात्मक रूप '안 마셔요' (पिँदिनँ) मिल्छ। '안 마셔서'=कारण, '마시지 마세요'=निषेध, '마시고 싶어요'=इच्छा जनाउँछ।"
+        "tag": "ব্যাকরণ · স্তর ২",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — খালি জায়গায় কোনটি বসবে?",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">খাই না</span>",
+          "안 마셔서 <span class=\"gloss\">না খাওয়ায়</span>",
+          "마시지 마세요 <span class=\"gloss\">খাবেন না (নিষেধ)</span>",
+          "마시고 싶어요 <span class=\"gloss\">খেতে চাই</span>"
+        ],
+        "ans": 0,
+        "ex": "'아니요' (না) বলে উত্তর দেওয়া হয়েছে, তাই নেতিবাচক রূপ '안 마셔요' (খাই না) সঠিক। '안 마셔서'=কারণ, '마시지 마세요'=নিষেধ, '마시고 싶어요'=ইচ্ছা বোঝায়।"
       },
       {
-        tag: "पढाइ · तह २~३",
-        prompt: "तलको सूचना पढेर मिल्ने कुरा छान्नुहोस्।<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
-        opts: ["도서관은 월요일에도 연다. <span class=\"gloss\">सोमबार पनि खुल्छ।</span>", "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">बुधबार बेलुका ७ बजे जान सकिन्छ।</span>", "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">शनिबार दिउँसो ३ बजे जान सकिन्छ।</span>", "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">हरेक दिन उही समय खुल्छ।</span>"],
-        ans: 2,
-        ex: "शनिबार बिहान ९ बजेदेखि बेलुका ५ बजेसम्म खुल्छ, त्यसैले दिउँसो ३ बजे जान सकिन्छ (③)। सोमबार र बिदाका दिन बन्द (① गलत)। बुधबार बेलुका ७ बजे बन्द हुन्छ (② गलत)। दिनअनुसार समय फरक हुन्छ (④ गलत)।"
+        "tag": "পড়া · স্তর ২~৩",
+        "prompt": "নিচের বিজ্ঞপ্তি পড়ে সঠিক কথাটি বেছে নিন।<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">সোমবারেও খোলা।</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">বুধবার সন্ধ্যা ৭টায় যাওয়া যাবে।</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">শনিবার দুপুর ৩টায় যাওয়া যাবে।</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">প্রতিদিন একই সময়ে খোলে।</span>"
+        ],
+        "ans": 2,
+        "ex": "শনিবার সকাল ৯টা থেকে বিকেল ৫টা পর্যন্ত খোলা, তাই বিকেল ৩টায় যাওয়া যায় (③)। সোমবার ও ছুটির দিনে বন্ধ (① ভুল)। বুধবার সন্ধ্যা ৭টায় দরজা বন্ধ হয় (② ভুল)। দিন অনুযায়ী সময় আলাদা (④ ভুল)।"
+      }
+    ],
+    "ne": [
+      {
+        "tag": "शब्दभण्डार · तह १",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>खाली ठाउँमा कुन शब्द मिल्छ?",
+        "opts": [
+          "은행 <span class=\"gloss\">बैंक</span>",
+          "극장 <span class=\"gloss\">चलचित्र भवन</span>",
+          "병원 <span class=\"gloss\">अस्पताल</span>",
+          "시장 <span class=\"gloss\">बजार</span>"
+        ],
+        "ans": 1,
+        "ex": "'चलचित्र हेर्ने ठाउँ' 극장 (चलचित्र भवन) हो। 은행=बैंक, 병원=अस्पताल, 시장=बजार। → ठाउँ र त्यहाँ गरिने काम जोडी मिलाएर सम्झनुहोस्।"
+      },
+      {
+        "tag": "व्याकरण · तह २",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — खाली ठाउँमा कुन मिल्छ?",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">पिँदिनँ</span>",
+          "안 마셔서 <span class=\"gloss\">नपिएकोले</span>",
+          "마시지 마세요 <span class=\"gloss\">नपिउनुहोस् (निषेध)</span>",
+          "마시고 싶어요 <span class=\"gloss\">पिउन चाहन्छु</span>"
+        ],
+        "ans": 0,
+        "ex": "'아니요' (होइन) भनिएकोले नकारात्मक रूप '안 마셔요' (पिँदिनँ) मिल्छ। '안 마셔서'=कारण, '마시지 마세요'=निषेध, '마시고 싶어요'=इच्छा जनाउँछ।"
+      },
+      {
+        "tag": "पढाइ · तह २~३",
+        "prompt": "तलको सूचना पढेर मिल्ने कुरा छान्नुहोस्।<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">सोमबार पनि खुल्छ।</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">बुधबार बेलुका ७ बजे जान सकिन्छ।</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">शनिबार दिउँसो ३ बजे जान सकिन्छ।</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">हरेक दिन उही समय खुल्छ।</span>"
+        ],
+        "ans": 2,
+        "ex": "शनिबार बिहान ९ बजेदेखि बेलुका ५ बजेसम्म खुल्छ, त्यसैले दिउँसो ३ बजे जान सकिन्छ (③)। सोमबार र बिदाका दिन बन्द (① गलत)। बुधबार बेलुका ७ बजे बन्द हुन्छ (② गलत)। दिनअनुसार समय फरक हुन्छ (④ गलत)।"
+      }
+    ],
+    "vi": [
+      {
+        "tag": "Từ vựng · Bậc 1",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>Chọn từ đúng cho chỗ trống.",
+        "opts": [
+          "은행 <span class=\"gloss\">ngân hàng</span>",
+          "극장 <span class=\"gloss\">rạp phim</span>",
+          "병원 <span class=\"gloss\">bệnh viện</span>",
+          "시장 <span class=\"gloss\">chợ</span>"
+        ],
+        "ans": 1,
+        "ex": "'Nơi xem phim' là 극장 (rạp phim). 은행 = ngân hàng (nơi đổi hoặc chuyển tiền), 병원 = bệnh viện (nơi đến khi bị bệnh), 시장 = chợ (nơi bán hàng hóa). → Hãy học mỗi địa điểm đi kèm việc người ta làm ở đó."
+      },
+      {
+        "tag": "Ngữ pháp · Bậc 2",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — Chọn đáp án đúng cho chỗ trống.",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">không uống</span>",
+          "안 마셔서 <span class=\"gloss\">vì không uống</span>",
+          "마시지 마세요 <span class=\"gloss\">đừng uống (cấm)</span>",
+          "마시고 싶어요 <span class=\"gloss\">muốn uống</span>"
+        ],
+        "ans": 0,
+        "ex": "Câu trả lời bắt đầu bằng '아니요' (không), nên dạng phủ định '안 마셔요' (không uống) là đúng. '안 마셔서' = lý do, '마시지 마세요' = cấm đoán, '마시고 싶어요' = mong muốn."
+      },
+      {
+        "tag": "Đọc hiểu · Bậc 2~3",
+        "prompt": "Đọc thông báo sau và chọn câu đúng.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">Thư viện mở cả thứ Hai.</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">Có thể đến thư viện lúc 19 giờ thứ Tư.</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">Có thể đến thư viện lúc 15 giờ thứ Bảy.</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">Thư viện mở cùng giờ mỗi ngày.</span>"
+        ],
+        "ans": 2,
+        "ex": "Thứ Bảy mở từ 9 giờ sáng đến 5 giờ chiều, nên có thể đến lúc 3 giờ chiều (③). Thứ Hai và ngày lễ nghỉ (① sai). Thứ Tư đóng cửa lúc 7 giờ tối (② sai). Giờ mở cửa khác nhau theo ngày (④ sai)."
+      }
+    ],
+    "km": [
+      {
+        "tag": "ពាក្យសព្ទ · កម្រិត ១",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>ជ្រើសរើសពាក្យដែលសមរម្យសម្រាប់ចន្លោះ។",
+        "opts": [
+          "은행 <span class=\"gloss\">ធនាគារ</span>",
+          "극장 <span class=\"gloss\">រោងកុន</span>",
+          "병원 <span class=\"gloss\">មន្ទីរពេទ្យ</span>",
+          "시장 <span class=\"gloss\">ផ្សារ</span>"
+        ],
+        "ans": 1,
+        "ex": "«កន្លែងមើលភាពយន្ត» គឺ 극장 (រោងកុន)។ 은행 = ធនាគារ (កន្លែងប្ដូរ ឬផ្ញើប្រាក់), 병원 = មន្ទីរពេទ្យ (កន្លែងទៅពេលឈឺ), 시장 = ផ្សារ (កន្លែងលក់ទំនិញ)។ → ចងចាំកន្លែងជាមួយនឹងអ្វីដែលគេធ្វើនៅទីនោះ។"
+      },
+      {
+        "tag": "វេយ្យាករណ៍ · កម្រិត ២",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — ជ្រើសរើសចម្លើយដែលសមរម្យ។",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">មិនផឹកទេ</span>",
+          "안 마셔서 <span class=\"gloss\">ព្រោះមិនផឹក</span>",
+          "마시지 마세요 <span class=\"gloss\">កុំផឹក (បម្រាម)</span>",
+          "마시고 싶어요 <span class=\"gloss\">ចង់ផឹក</span>"
+        ],
+        "ans": 0,
+        "ex": "ចម្លើយចាប់ផ្ដើមដោយ '아니요' (ទេ) ដូច្នេះទម្រង់អវិជ្ជមាន '안 마셔요' (មិនផឹក) គឺត្រឹមត្រូវ។ '안 마셔서' = ហេតុ, '마시지 마세요' = បម្រាម, '마시고 싶어요' = បំណងប្រាថ្នា។"
+      },
+      {
+        "tag": "ការអាន · កម្រិត ២~៣",
+        "prompt": "អានសេចក្ដីជូនដំណឹងខាងក្រោម ហើយជ្រើសរើសប្រយោគដែលត្រឹមត្រូវ។<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">បណ្ណាល័យបើកនៅថ្ងៃច័ន្ទដែរ។</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">អាចទៅបណ្ណាល័យបានវេលា ៧ ល្ងាចថ្ងៃពុធ។</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">អាចទៅបណ្ណាល័យបានវេលា ៣ រសៀលថ្ងៃសៅរ៍។</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">បណ្ណាល័យបើកម៉ោងដូចគ្នារាល់ថ្ងៃ។</span>"
+        ],
+        "ans": 2,
+        "ex": "ថ្ងៃសៅរ៍បើកពីម៉ោង ៩ ព្រឹកដល់ ៥ ល្ងាច ដូច្នេះអាចទៅបានវេលា ៣ រសៀល (③)។ ថ្ងៃច័ន្ទ និងថ្ងៃឈប់សម្រាកសាធារណៈសម្រាក (① ខុស)។ ថ្ងៃពុធ ម៉ោង ៧ ល្ងាចទ្វារបិទ (② ខុស)។ ម៉ោងបើកប្រែប្រួលតាមថ្ងៃ (④ ខុស)។"
+      }
+    ],
+    "my": [
+      {
+        "tag": "ဝေါဟာရ · အဆင့် ၁",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>ကွက်လပ်အတွက် သင့်လျော်သော စကားလုံးကို ရွေးပါ။",
+        "opts": [
+          "은행 <span class=\"gloss\">ဘဏ်</span>",
+          "극장 <span class=\"gloss\">ရုပ်ရှင်ရုံ</span>",
+          "병원 <span class=\"gloss\">ဆေးရုံ</span>",
+          "시장 <span class=\"gloss\">ဈေး</span>"
+        ],
+        "ans": 1,
+        "ex": "'ရုပ်ရှင်ကြည့်ရာအရပ်' သည် 극장 (ရုပ်ရှင်ရုံ) ဖြစ်သည်။ 은행 = ဘဏ်, 병원 = ဆေးရုံ, 시장 = ဈေး။ → အရပ်နှင့် ထိုနေရာတွင် လုပ်သောအရာကို တွဲမှတ်ထားပါ။"
+      },
+      {
+        "tag": "သဒ္ဒါ · အဆင့် ၂",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — ကွက်လပ်အတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">မသောက်ပါ</span>",
+          "안 마셔서 <span class=\"gloss\">မသောက်သောကြောင့်</span>",
+          "마시지 마세요 <span class=\"gloss\">မသောက်ပါနှင့် (တားမြစ်)</span>",
+          "마시고 싶어요 <span class=\"gloss\">သောက်ချင်သည်</span>"
+        ],
+        "ans": 0,
+        "ex": "'아니요' (မဟုတ်ပါ) ဖြင့် ဖြေထားသဖြင့် ငြင်းပယ်ပုံ '안 마셔요' (မသောက်ပါ) မှန်သည်။ '안 마셔서' = အကြောင်းရင်း, '마시지 마세요' = တားမြစ်ခြင်း, '마시고 싶어요' = ဆန္ဒ။"
+      },
+      {
+        "tag": "ဖတ်ရှုနားလည်ခြင်း · အဆင့် ၂~၃",
+        "prompt": "အောက်ပါ အသိပေးစာကို ဖတ်ပြီး မှန်ကန်သောစာကြောင်းကို ရွေးပါ။<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">စာကြည့်တိုက်သည် တနင်္လာနေ့တွင်လည်း ဖွင့်သည်။</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">ဗုဒ္ဓဟူးနေ့ ညနေ ၇ နာရီတွင် စာကြည့်တိုက်သို့ သွားနိုင်သည်။</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">စနေနေ့ မွန်းလွဲ ၃ နာရီတွင် စာကြည့်တိုက်သို့ သွားနိုင်သည်။</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">စာကြည့်တိုက်သည် နေ့တိုင်း အချိန်တူဖွင့်သည်။</span>"
+        ],
+        "ans": 2,
+        "ex": "စနေနေ့တွင် နံနက် ၉ နာရီမှ ညနေ ၅ နာရီအထိ ဖွင့်သဖြင့် မွန်းလွဲ ၃ နာရီတွင် သွားနိုင်သည် (③)။ တနင်္လာနှင့် အစိုးရရုံးပိတ်ရက်များတွင် ပိတ်သည် (① မှား)။ ဗုဒ္ဓဟူးနေ့ ညနေ ၇ နာရီတွင် တံခါးပိတ်သည် (② မှား)။ ရက်နေ့အလိုက် ဖွင့်ချိန် ကွဲပြားသည် (④ မှား)။"
+      }
+    ],
+    "si": [
+      {
+        "tag": "වචන මාලාව · මට්ටම 1",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>හිස්තැන සඳහා නිවැරදි වචනය තෝරන්න.",
+        "opts": [
+          "은행 <span class=\"gloss\">බැංකුව</span>",
+          "극장 <span class=\"gloss\">සිනමා ශාලාව</span>",
+          "병원 <span class=\"gloss\">රෝහල</span>",
+          "시장 <span class=\"gloss\">වෙළඳපොළ</span>"
+        ],
+        "ans": 1,
+        "ex": "'චිත්‍රපට නැරඹීමේ ස්ථානය' යනු 극장 (සිනමා ශාලාව) යි. 은행 = බැංකුව (මුදල් හුවමාරු හෝ යැවීම), 병원 = රෝහල (අසනීප වූ විට යන තැන), 시장 = වෙළඳපොළ (භාණ්ඩ විකුණන තැන). → ස්ථානය සහ එහි කරන දේ යුගල වශයෙන් මතක තබාගන්න."
+      },
+      {
+        "tag": "ව්‍යාකරණ · මට්ටම 2",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — හිස්තැන සඳහා නිවැරදි පිළිතුර තෝරන්න.",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">මම බොන්නේ නැහැ</span>",
+          "안 마셔서 <span class=\"gloss\">නොබෝන නිසා</span>",
+          "마시지 마세요 <span class=\"gloss\">බොන්න එපා (තහනම)</span>",
+          "마시고 싶어요 <span class=\"gloss\">බොන්න ඕනේ</span>"
+        ],
+        "ans": 0,
+        "ex": "'아니요' (නැහැ) ලෙස පිළිතුරු දී ඇති නිසා නිෂේධ රූපය '안 마셔요' (මම බොන්නේ නැහැ) නිවැරදියි. '안 마셔서' = හේතුව, '마시지 마세요' = තහනම, '마시고 싶어요' = ආශාව."
+      },
+      {
+        "tag": "කියවීම · මට්ටම 2~3",
+        "prompt": "පහත දැන්වීම කියවා නිවැරදි ප්‍රකාශය තෝරන්න.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">පුස්තකාලය සඳුදාත් විවෘතයි.</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">බදාදා සවස 7ට පුස්තකාලයට යා හැකියි.</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">සෙනසුරාදා දහවල් 3ට පුස්තකාලයට යා හැකියි.</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">පුස්තකාලය දිනපතා එකම වේලාවට විවෘතයි.</span>"
+        ],
+        "ans": 2,
+        "ex": "සෙනසුරාදා උදෑසන 9 සිට සවස 5 දක්වා විවෘත බැවින් පස්වරු 3ට යා හැකියි (③). සඳුදා සහ රජයේ නිවාඩු දින වසා ඇත (① වැරදි). බදාදා සවස 7ට දොර වැසේ (② වැරදි). දින අනුව විවෘත වේලාව වෙනස් වේ (④ වැරදි)."
+      }
+    ],
+    "mn": [
+      {
+        "tag": "Үгийн сан · 1-р түвшин",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>Хоосон зайд тохирох үгийг сонгоно уу.",
+        "opts": [
+          "은행 <span class=\"gloss\">банк</span>",
+          "극장 <span class=\"gloss\">кино театр</span>",
+          "병원 <span class=\"gloss\">эмнэлэг</span>",
+          "시장 <span class=\"gloss\">зах</span>"
+        ],
+        "ans": 1,
+        "ex": "'Кино үздэг газар' нь 극장 (кино театр) юм. 은행 = банк (мөнгө сольж, шилжүүлдэг газар), 병원 = эмнэлэг (өвдсөн үед явдаг газар), 시장 = зах (бараа зардаг газар). → Газрыг тэнд хийдэг үйлдэлтэй нь хослуулан цээжил."
+      },
+      {
+        "tag": "Дүрэм · 2-р түвшин",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — Хоосон зайд тохирох хариултыг сонгоно уу.",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">Би уудаггүй</span>",
+          "안 마셔서 <span class=\"gloss\">Уудаггүй учраас</span>",
+          "마시지 마세요 <span class=\"gloss\">Бүү уу (хориг)</span>",
+          "마시고 싶어요 <span class=\"gloss\">Уухыг хүсэж байна</span>"
+        ],
+        "ans": 0,
+        "ex": "'아니요' (Үгүй) гэж хариулсан тул үгүйсгэх хэлбэр '안 마셔요' (би уудаггүй) зөв. '안 마셔서' = шалтгаан, '마시지 마세요' = хориг, '마시고 싶어요' = хүсэл."
+      },
+      {
+        "tag": "Унших · 2~3-р түвшин",
+        "prompt": "Доорх мэдэгдлийг уншиж зөв мэдэгдлийг сонгоно уу.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">Номын сан даваа гарагт ч нээлттэй.</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">Лхагва гарагт оройн 7 цагт номын санд явж болно.</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">Бямба гарагт өдрийн 3 цагт номын санд явж болно.</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">Номын сан өдөр бүр нэг цагт нээгддэг.</span>"
+        ],
+        "ans": 2,
+        "ex": "Бямба гарагт өглөөний 9 цагаас оройн 5 цаг хүртэл нээлттэй тул өдрийн 3 цагт явж болно (③). Даваа болон амралтын өдөр хаалттай (① буруу). Лхагва гарагт оройн 7 цагт хаалга хаагддаг (② буруу). Өдөр бүр нээлтийн цаг өөр (④ буруу)."
+      }
+    ],
+    "zh": [
+      {
+        "tag": "词汇 · 1 级",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>选择适合空格的词语。",
+        "opts": [
+          "은행 <span class=\"gloss\">银行</span>",
+          "극장 <span class=\"gloss\">电影院</span>",
+          "병원 <span class=\"gloss\">医院</span>",
+          "시장 <span class=\"gloss\">市场</span>"
+        ],
+        "ans": 1,
+        "ex": "‘看电影的地方’是 극장（电影院）。은행 = 银行（换钱或汇款的地方），병원 = 医院（生病时去的地方），시장 = 市场（卖东西的地方）。→ 把场所和在那里做的事成对记忆。"
+      },
+      {
+        "tag": "语法 · 2 级",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — 选择适合空格的选项。",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">不喝</span>",
+          "안 마셔서 <span class=\"gloss\">因为不喝</span>",
+          "마시지 마세요 <span class=\"gloss\">请不要喝（禁止）</span>",
+          "마시고 싶어요 <span class=\"gloss\">想喝</span>"
+        ],
+        "ans": 0,
+        "ex": "回答以 '아니요'（不）开头，所以否定形式 '안 마셔요'（不喝）正确。'안 마셔서' = 原因，'마시지 마세요' = 禁止，'마시고 싶어요' = 愿望。"
+      },
+      {
+        "tag": "阅读 · 2~3 级",
+        "prompt": "阅读下面的通知，选择正确的一项。<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">图书馆周一也开门。</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">周三晚上 7 点可以去图书馆。</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">周六下午 3 点可以去图书馆。</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">图书馆每天同一时间开门。</span>"
+        ],
+        "ans": 2,
+        "ex": "周六上午 9 点到下午 5 点开放，所以下午 3 点可以去（③）。周一和公休日休息（① 错）。周三晚上 7 点关门（② 错）。每天开放时间不同（④ 错）。"
+      }
+    ],
+    "uz": [
+      {
+        "tag": "Lug‘at · 1-daraja",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>Bo‘sh joyga mos so‘zni tanlang.",
+        "opts": [
+          "은행 <span class=\"gloss\">bank</span>",
+          "극장 <span class=\"gloss\">kinoteatr</span>",
+          "병원 <span class=\"gloss\">shifoxona</span>",
+          "시장 <span class=\"gloss\">bozor</span>"
+        ],
+        "ans": 1,
+        "ex": "‘Kino ko‘radigan joy’ — 극장 (kinoteatr). 은행 = bank (pul almashtirish yoki o‘tkazish joyi), 병원 = shifoxona (kasal bo‘lganda boradigan joy), 시장 = bozor (narsa sotiladigan joy). → Joyni u yerda qilinadigan ish bilan juftlab yodlang."
+      },
+      {
+        "tag": "Grammatika · 2-daraja",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — Bo‘sh joyga mos javobni tanlang.",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">ichmayman</span>",
+          "안 마셔서 <span class=\"gloss\">ichmaganim uchun</span>",
+          "마시지 마세요 <span class=\"gloss\">ichmang (taqiq)</span>",
+          "마시고 싶어요 <span class=\"gloss\">ichgim keladi</span>"
+        ],
+        "ans": 0,
+        "ex": "Javob ‘아니요’ (yo‘q) bilan boshlangani uchun inkor shakli ‘안 마셔요’ (ichmayman) to‘g‘ri. ‘안 마셔서’ = sabab, ‘마시지 마세요’ = taqiq, ‘마시고 싶어요’ = orzu."
+      },
+      {
+        "tag": "O‘qish · 2~3-daraja",
+        "prompt": "Quyidagi e’lonni o‘qib, to‘g‘ri fikrni tanlang.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">Kutubxona dushanba kuni ham ochiq.</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">Chorshanba kuni kechki 7 da kutubxonaga borish mumkin.</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">Shanba kuni tushdan keyin 3 da kutubxonaga borish mumkin.</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">Kutubxona har kuni bir xil vaqtda ochiladi.</span>"
+        ],
+        "ans": 2,
+        "ex": "Shanba kuni ertalab 9 dan kechki 5 gacha ochiq, shuning uchun tushdan keyin 3 da borish mumkin (③). Dushanba va dam olish kunlari yopiq (① xato). Chorshanba kechki 7 da eshik yopiladi (② xato). Ochilish vaqti kunga qarab farq qiladi (④ xato)."
+      }
+    ],
+    "ru": [
+      {
+        "tag": "Лексика · 1 уровень",
+        "prompt": "가: 이번 주말에 친구하고 ( )에서 영화를 볼 거예요.<br>Выберите подходящее слово для пропуска.",
+        "opts": [
+          "은행 <span class=\"gloss\">банк</span>",
+          "극장 <span class=\"gloss\">кинотеатр</span>",
+          "병원 <span class=\"gloss\">больница</span>",
+          "시장 <span class=\"gloss\">рынок</span>"
+        ],
+        "ans": 1,
+        "ex": "«Место, где смотрят кино» — это 극장 (кинотеатр). 은행 = банк (где обменивают или переводят деньги), 병원 = больница (куда идут, когда болеют), 시장 = рынок (где продают товары). → Запоминайте место вместе с тем, что там делают."
+      },
+      {
+        "tag": "Грамматика · 2 уровень",
+        "prompt": "가: 아침에 커피를 마셔요?<br>나: 아니요, 아침에는 ( ). — Выберите подходящий вариант.",
+        "opts": [
+          "안 마셔요 <span class=\"gloss\">не пью</span>",
+          "안 마셔서 <span class=\"gloss\">потому что не пью</span>",
+          "마시지 마세요 <span class=\"gloss\">не пейте (запрет)</span>",
+          "마시고 싶어요 <span class=\"gloss\">хочу выпить</span>"
+        ],
+        "ans": 0,
+        "ex": "Ответ начинается с «아니요» (нет), поэтому верна отрицательная форма «안 마셔요» (не пью). «안 마셔서» = причина, «마시지 마세요» = запрет, «마시고 싶어요» = желание."
+      },
+      {
+        "tag": "Чтение · 2–3 уровень",
+        "prompt": "Прочитайте объявление и выберите верное утверждение.<span class=\"notice\">도서관은 월요일과 공휴일에 쉽니다. 수요일에는 오후 7시에 문을 닫습니다. 토요일은 오전 9시부터 오후 5시까지 엽니다.</span>",
+        "opts": [
+          "도서관은 월요일에도 연다. <span class=\"gloss\">Библиотека открыта и в понедельник.</span>",
+          "수요일 오후 7시에 도서관에 갈 수 있다. <span class=\"gloss\">В среду в 19:00 в библиотеку можно прийти.</span>",
+          "토요일 오후 3시에 도서관에 갈 수 있다. <span class=\"gloss\">В субботу в 15:00 в библиотеку можно прийти.</span>",
+          "도서관은 매일 같은 시간에 연다. <span class=\"gloss\">Библиотека открывается каждый день в одно и то же время.</span>"
+        ],
+        "ans": 2,
+        "ex": "В субботу библиотека открыта с 9:00 до 17:00, поэтому в 15:00 можно прийти (③). В понедельник и в праздничные дни она закрыта (① неверно). В среду в 19:00 двери закрываются (② неверно). Время работы зависит от дня недели (④ неверно)."
       }
     ]
   };
 
   const CHIPS = {
-    ko: {
-      jobs: [["학생","학생"],["회사원","회사원"],["주부","주부"],["구직자","구직자"]],
-      wishes: [["오래 살","오래 살"],["한국어를 잘하","한국어를 잘하"],["친구를 많이 사귀","친구를 많이 사귀"],["좋은 직장에 다니","좋은 직장에 다니"]]
+    "ko": {
+      "jobs": [
+        [
+          "학생",
+          "학생"
+        ],
+        [
+          "회사원",
+          "회사원"
+        ],
+        [
+          "주부",
+          "주부"
+        ],
+        [
+          "구직자",
+          "구직자"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니"
+        ]
+      ]
     },
-    bn: {
-      jobs: [["학생","학생 · ছাত্র/ছাত্রী"],["회사원","회사원 · চাকরিজীবী"],["주부","주부 · গৃহিণী"],["구직자","구직자 · কাজ খুঁজছি"]],
-      wishes: [["오래 살","오래 살 · দীর্ঘদিন বাস করা"],["한국어를 잘하","한국어를 잘하 · ভালো কোরিয়ান শেখা"],["친구를 많이 사귀","친구를 많이 사귀 · অনেক বন্ধু বানানো"],["좋은 직장에 다니","좋은 직장에 다니 · ভালো চাকরি পাওয়া"]]
+    "en": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · student"
+        ],
+        [
+          "회사원",
+          "회사원 · office worker"
+        ],
+        [
+          "주부",
+          "주부 · homemaker"
+        ],
+        [
+          "구직자",
+          "구직자 · job seeker"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · live a long life"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · speak Korean well"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · make many friends"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · work at a good job"
+        ]
+      ]
     },
-    ne: {
-      jobs: [["학생","학생 · विद्यार्थी"],["회사원","회사원 · कम्पनी कर्मचारी"],["주부","주부 · गृहिणी"],["구직자","구직자 · काम खोज्दै"]],
-      wishes: [["오래 살","오래 살 · लामो समय बाँच्ने"],["한국어를 잘하","한국어를 잘하 · कोरियाली राम्रो बनाउने"],["친구를 많이 사귀","친구를 많이 사귀 · धेरै साथी बनाउने"],["좋은 직장에 다니","좋은 직장에 다니 · राम्रो जागिर पाउने"]]
+    "bn": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · ছাত্র/ছাত্রী"
+        ],
+        [
+          "회사원",
+          "회사원 · চাকরিজীবী"
+        ],
+        [
+          "주부",
+          "주부 · গৃহিণী"
+        ],
+        [
+          "구직자",
+          "구직자 · কাজ খুঁজছি"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · দীর্ঘদিন বাস করা"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · ভালো কোরিয়ান শেখা"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · অনেক বন্ধু বানানো"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · ভালো চাকরি পাওয়া"
+        ]
+      ]
+    },
+    "ne": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · विद्यार्थी"
+        ],
+        [
+          "회사원",
+          "회사원 · कम्पनी कर्मचारी"
+        ],
+        [
+          "주부",
+          "주부 · गृहिणी"
+        ],
+        [
+          "구직자",
+          "구직자 · काम खोज्दै"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · लामो समय बाँच्ने"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · कोरियाली राम्रो बनाउने"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · धेरै साथी बनाउने"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · राम्रो जागिर पाउने"
+        ]
+      ]
+    },
+    "vi": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · học sinh/sinh viên"
+        ],
+        [
+          "회사원",
+          "회사원 · nhân viên công ty"
+        ],
+        [
+          "주부",
+          "주부 · nội trợ"
+        ],
+        [
+          "구직자",
+          "구직자 · đang tìm việc"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · sống lâu"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · giỏi tiếng Hàn"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · kết nhiều bạn"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · làm ở nơi làm việc tốt"
+        ]
+      ]
+    },
+    "km": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · សិស្ស/និស្សិត"
+        ],
+        [
+          "회사원",
+          "회사원 · បុគ្គលិកក្រុមហ៊ុន"
+        ],
+        [
+          "주부",
+          "주부 · មេផ្ទះ"
+        ],
+        [
+          "구직자",
+          "구직자 · កំពុងរកការងារ"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · រស់បានយូរ"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · ពូកែភាសាកូរ៉េ"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · មានមិត្តច្រើន"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · ធ្វើការនៅកន្លែងល្អ"
+        ]
+      ]
+    },
+    "my": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · ကျောင်းသား/ကျောင်းသူ"
+        ],
+        [
+          "회사원",
+          "회사원 · ကုမ္ပဏီဝန်ထမ်း"
+        ],
+        [
+          "주부",
+          "주부 · အိမ်ထောင်ရှ"
+        ],
+        [
+          "구직자",
+          "구직자 · အလုပ်ရှာနေသူ"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · အသက်ရှည်ရှည်နေရန်"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · ကိုရီးယားစကား ကျွမ်းကျင်ရန်"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · မိတ်ဆွေများစွာ ရရှိရန်"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · အလုပ်ကောင်းတွင် လုပ်ကိုင်ရန်"
+        ]
+      ]
+    },
+    "si": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · සිසුවෙක්/ශිෂ්‍යයෙක්"
+        ],
+        [
+          "회사원",
+          "회사원 · සමාගම් සේවකයෙක්"
+        ],
+        [
+          "주부",
+          "주부 · ගෘහණියක්"
+        ],
+        [
+          "구직자",
+          "구직자 · රැකියාවක් සොයමින්"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · දිගු කලක් ජීවත් වීම"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · කොරියානු භාෂාව හොඳින් දැනගැනීම"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · බොහෝ මිතුරන් ලැබීම"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · හොඳ රැකියාවක නිරත වීම"
+        ]
+      ]
+    },
+    "mn": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · оюутан/сурагч"
+        ],
+        [
+          "회사원",
+          "회사원 · компаний ажилтан"
+        ],
+        [
+          "주부",
+          "주부 · гэрийн эзэгтэй"
+        ],
+        [
+          "구직자",
+          "구직자 · ажил хайж байгаа"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · урт наслах"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · солонгос хэлээ сайн сурах"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · олон найзтай болох"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · сайн ажлын байранд ажиллах"
+        ]
+      ]
+    },
+    "zh": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · 学生"
+        ],
+        [
+          "회사원",
+          "회사원 · 公司职员"
+        ],
+        [
+          "주부",
+          "주부 · 家庭主妇"
+        ],
+        [
+          "구직자",
+          "구직자 · 求职者"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · 长寿"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · 学好韩语"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · 多交朋友"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · 进好公司工作"
+        ]
+      ]
+    },
+    "uz": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · talaba/o‘quvchi"
+        ],
+        [
+          "회사원",
+          "회사원 · ofis xodimi"
+        ],
+        [
+          "주부",
+          "주부 · uy bekasi"
+        ],
+        [
+          "구직자",
+          "구직자 · ish qidirayotgan"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · uzoq umr ko‘rish"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · koreys tilini yaxshi bilish"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · ko‘p do‘st orttirish"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · yaxshi ishda ishlash"
+        ]
+      ]
+    },
+    "ru": {
+      "jobs": [
+        [
+          "학생",
+          "학생 · студент/ученик"
+        ],
+        [
+          "회사원",
+          "회사원 · сотрудник компании"
+        ],
+        [
+          "주부",
+          "주부 · домохозяйка"
+        ],
+        [
+          "구직자",
+          "구직자 · ищу работу"
+        ]
+      ],
+      "wishes": [
+        [
+          "오래 살",
+          "오래 살 · долго жить"
+        ],
+        [
+          "한국어를 잘하",
+          "한국어를 잘하 · хорошо знать корейский"
+        ],
+        [
+          "친구를 많이 사귀",
+          "친구를 많이 사귀 · завести много друзей"
+        ],
+        [
+          "좋은 직장에 다니",
+          "좋은 직장에 다니 · работать на хорошей работе"
+        ]
+      ]
     }
   };
+
+  const LANG_ATTR = {"ko": "ko", "en": "en", "bn": "bn", "ne": "ne", "vi": "vi", "km": "km", "my": "my", "si": "si", "mn": "mn", "zh": "zh-CN", "uz": "uz-Latn", "ru": "ru"};
 
   let lang = "ko";
   const answers = [null, null, null];
@@ -776,7 +2410,7 @@
   /* ---------- Language ---------- */
   function applyLang(l){
     lang = l;
-    document.documentElement.lang = l;
+    document.documentElement.lang = (LANG_ATTR[l] || l);
     try { localStorage.setItem("sunny_lang", l); } catch(e) {}
     document.title = t("page.title");
 
@@ -1002,14 +2636,33 @@
   /* Language buttons */
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){
-      applyLang(b.getAttribute("data-lang"));
+      const l = b.getAttribute("data-lang");
+      applyLang(l);
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", l);
+        window.history.replaceState(null, "", url.toString());
+      } catch(e) {}
     });
   });
 
-  /* Init */
-  let saved = null;
-  try { saved = localStorage.getItem("sunny_lang"); } catch(e) {}
-  if (saved && I18N[saved]) lang = saved;
+  /* Init: ?lang=xx or #lang=xx > saved > browser language > ko */
+  function detectLang(){
+    try {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q && Object.prototype.hasOwnProperty.call(I18N, q)) return q;
+      const m = String(window.location.hash || "").match(/^#lang=([a-z]{2})/i);
+      if (m && Object.prototype.hasOwnProperty.call(I18N, m[1].toLowerCase())) return m[1].toLowerCase();
+    } catch(e) {}
+    let savedLang = null;
+    try { savedLang = localStorage.getItem("sunny_lang"); } catch(e) {}
+    if (savedLang && Object.prototype.hasOwnProperty.call(I18N, savedLang)) return savedLang;
+    const navLang = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    const short = navLang.split("-")[0];
+    if (short && Object.prototype.hasOwnProperty.call(I18N, short)) return short;
+    return "ko";
+  }
+  lang = detectLang();
   applyLang(lang);
 })();
 </script>
