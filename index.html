@@ -630,12 +630,13 @@
           <button type="button" class="set-tab" data-set="1" aria-pressed="false" data-i18n="speak.set2">2세트 · 동네 도서관 이용</button>
         </div>
         <p class="passage" id="passage" lang="ko"></p>
+        <audio id="speakAudio" preload="metadata" playsinline hidden></audio>
         <div class="speak-actions">
           <button type="button" id="pauseToggle" class="btn ghost small" aria-pressed="true"><span id="pauseToggleText">끊어 읽기 표시 ON</span></button>
           <span class="note" data-i18n="speak.pauseHint">'/' 표시가 있는 곳에서 잠깐 쉬어 읽어요.</span>
         </div>
         <div class="speak-actions">
-          <button type="button" id="listenBtn" class="btn primary">🔊 <span data-i18n="speak.listen">AI 음성으로 듣기</span></button>
+          <button type="button" id="listenBtn" class="btn primary">🔊 <span id="listenBtnText" data-i18n="speak.listen">AI 음성으로 듣기</span></button>
           <button type="button" id="timerBtn" class="btn ghost">⏱ <span id="timerBtnText">60초 타이머 시작</span></button>
           <span id="timerDisplay" class="timer" aria-live="off">01:00</span>
           <button type="button" id="timerReset" class="btn ghost small" data-i18n="speak.timerReset">초기화</button>
@@ -5787,6 +5788,7 @@
 
   function renderPassage(){
     if (passageEl) passageEl.textContent = pauseOn ? PASSAGES[passageIdx] : passagePlain();
+    if (hasAudio && !speakAudio.getAttribute("src")) { try { speakAudio.src = speakSrc(); } catch(e){} }
     setTabs.forEach(function(b){
       const on = parseInt(b.getAttribute("data-set"), 10) === passageIdx;
       b.classList.toggle("active", on);
@@ -5803,6 +5805,10 @@
       const idx = parseInt(b.getAttribute("data-set"), 10);
       if (isNaN(idx) || idx === passageIdx) return;
       passageIdx = idx;
+      if (ttsSpeaking){ try { window.speechSynthesis.cancel(); } catch(e){} ttsSpeaking = false; }
+      stopSpeakAudio();
+      setListenUI(false);
+      if (hasAudio && !speakAudioFailed){ try { speakAudio.src = speakSrc(); } catch(e){} }
       renderPassage();
     });
   });
@@ -5814,9 +5820,28 @@
     });
   }
 
-  /* TTS */
+  /* AI voice — high-quality MP3 (same voice as the shorts videos). speechSynthesis is kept only as a fallback. */
+  const listenBtn = document.getElementById("listenBtn");
+  const listenBtnText = document.getElementById("listenBtnText");
+  const speakAudio = document.getElementById("speakAudio");
+  const hasAudio = !!speakAudio && typeof speakAudio.play === "function";
+  let speakAudioFailed = false;
+  let ttsSpeaking = false;
   let koVoice = null;
   const hasTTS = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  function speakSrc(){ return "assets/audio/speak_set" + (passageIdx + 1) + ".mp3"; }
+  function setListenUI(on){
+    if (listenBtnText){
+      const key = on ? "speak.stop" : "speak.listen";
+      listenBtnText.setAttribute("data-i18n", key);
+      listenBtnText.textContent = t(key);
+    }
+    if (listenBtn) listenBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function stopSpeakAudio(){
+    if (!hasAudio) return;
+    try { speakAudio.pause(); speakAudio.currentTime = 0; } catch(e){}
+  }
   function pickVoice(){
     if (!hasTTS) return;
     try {
@@ -5833,9 +5858,10 @@
   function updateTtsNote(){
     const note = document.getElementById("ttsNote");
     if (!note) return;
-    if (!hasTTS) note.textContent = t("speak.ttsUnsupported");
+    if (!hasAudio && !hasTTS) note.textContent = t("speak.ttsUnsupported");
   }
-  document.getElementById("listenBtn").addEventListener("click", function(){
+  /* Fallback: browser speechSynthesis (used only when the MP3 cannot be played) */
+  function speakFallbackTTS(){
     if (!hasTTS){ updateTtsNote(); return; }
     try {
       window.speechSynthesis.cancel();
@@ -5843,10 +5869,49 @@
       u.lang = "ko-KR";
       u.rate = 0.88;
       if (koVoice) u.voice = koVoice;
+      ttsSpeaking = true;
+      u.onend = function(){ ttsSpeaking = false; setListenUI(false); };
+      u.onerror = function(){ ttsSpeaking = false; setListenUI(false); };
+      setListenUI(true);
       window.speechSynthesis.speak(u);
     } catch(err){
-      document.getElementById("ttsNote").textContent = t("speak.ttsUnsupported");
+      ttsSpeaking = false;
+      setListenUI(false);
+      const note = document.getElementById("ttsNote");
+      if (note) note.textContent = t("speak.ttsUnsupported");
     }
+  }
+  if (hasAudio){
+    speakAudio.addEventListener("play", function(){ setListenUI(true); });
+    speakAudio.addEventListener("pause", function(){ if (!speakAudio.ended) setListenUI(false); });
+    speakAudio.addEventListener("ended", function(){ setListenUI(false); });
+    speakAudio.addEventListener("error", function(){ speakAudioFailed = true; setListenUI(false); });
+  }
+  if (listenBtn) listenBtn.addEventListener("click", function(){
+    if (hasAudio && !speakAudioFailed){
+      try { if (hasTTS) window.speechSynthesis.cancel(); } catch(e){}
+      ttsSpeaking = false;
+      const want = speakSrc();
+      const cur = speakAudio.currentSrc || speakAudio.src || "";
+      if (cur.indexOf(want) < 0 || speakAudio.error){ try { speakAudio.src = want; } catch(e){} }
+      if (!speakAudio.paused){ speakAudio.pause(); return; }   /* 재생 중 → 일시정지 */
+      if (speakAudio.ended){ try { speakAudio.currentTime = 0; } catch(e){} }
+      let p = null;
+      try { p = speakAudio.play(); } catch(err){ speakAudioFailed = true; p = null; }
+      if (p && typeof p.then === "function"){
+        p.then(function(){ setListenUI(true); }, function(){ speakAudioFailed = true; setListenUI(false); speakFallbackTTS(); });
+      } else if (speakAudioFailed){
+        setListenUI(false); speakFallbackTTS();
+      } else {
+        setListenUI(true);
+      }
+      return;
+    }
+    if (ttsSpeaking){
+      try { window.speechSynthesis.cancel(); } catch(e){}
+      ttsSpeaking = false; setListenUI(false); return;
+    }
+    speakFallbackTTS();
   });
 
   /* 60-second timer */
