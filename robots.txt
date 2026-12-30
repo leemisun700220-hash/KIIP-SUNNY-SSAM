@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leemisun700220-hash.github.io/KIIP-SUNNY-SSAM/sitemap.xml
